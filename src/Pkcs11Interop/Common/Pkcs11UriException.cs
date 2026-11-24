@@ -29,7 +29,6 @@ namespace Net.Pkcs11Interop.Common
     /// <summary>
     /// Exception that indicates error in PKCS#11 URI parsing or building process
     /// </summary>
-    [Serializable]
     public class Pkcs11UriException : Exception
     {
         /// <summary>
@@ -49,17 +48,6 @@ namespace Net.Pkcs11Interop.Common
         /// <param name="innerException">The exception that is the cause of the current exception</param>
         public Pkcs11UriException(string message, Exception innerException)
             : base(message, innerException)
-        {
-
-        }
-
-        /// <summary>
-        /// Initializes new instance of Pkcs11UriException class with serialized data
-        /// </summary>
-        /// <param name="info">SerializationInfo that holds the serialized object data about the exception being thrown</param>
-        /// <param name="context">StreamingContext that contains contextual information about the source or destination</param>
-        protected Pkcs11UriException(SerializationInfo info, StreamingContext context)
-            : base(info, context)
         {
 
         }

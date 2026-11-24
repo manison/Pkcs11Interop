@@ -238,7 +238,7 @@ namespace Net.Pkcs11Interop.Common
             }
             else
             {
-                throw new UnsupportedPlatformException("Pkcs11Interop is not supported on this platform");
+                throw new PlatformNotSupportedException("Pkcs11Interop is not supported on this platform");
             }
         }
     }
