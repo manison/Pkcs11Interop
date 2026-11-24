@@ -20,10 +20,8 @@
  */
 
 using System;
-using System.IO;
-#if NETSTANDARD2_0
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-#endif
 
 // Note: Code in this file is maintained manually.
 
@@ -152,7 +150,7 @@ namespace Net.Pkcs11Interop.Common
         /// <summary>
         /// Size of native (unmanaged) long type
         /// </summary>
-        private static int _nativeULongSize = 0;
+        private static int _nativeULongSize = Unsafe.SizeOf<CULong>();
 
         /// <summary>
         /// Size of native (unmanaged) long type.
@@ -163,20 +161,6 @@ namespace Net.Pkcs11Interop.Common
         {
             get
             {
-                if (_nativeULongSize != 0)
-                    return _nativeULongSize;
-
-                if (IsLinux || IsMacOsX)
-                {
-                    // CK_ULONG is 4 bytes long on 32-bit Unix and 8 bytes long 64-bit Unix
-                    _nativeULongSize = IntPtr.Size;
-                }
-                else
-                {
-                    // On Windows CK_ULONG is always 4 bytes long
-                    _nativeULongSize = 4;
-                }
-
                 return _nativeULongSize;
             }
             set
@@ -238,8 +222,6 @@ namespace Net.Pkcs11Interop.Common
             if (_isWindows || _isLinux || _isMacOsX)
                 return;
 
-#if NETSTANDARD2_0
-
             if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
             {
                 IsWindows = true;
@@ -258,57 +240,6 @@ namespace Net.Pkcs11Interop.Common
             {
                 throw new UnsupportedPlatformException("Pkcs11Interop is not supported on this platform");
             }
-
-#else
-
-            // Detect platform
-            //
-            // System.Environment.OSVersion.Platform is not used because:
-            // - Mac OS X detection almost never works under Mono
-            // - it is not implemented by .NET Core
-            //
-            // System.Runtime.InteropServices.RuntimeInformation is not used because:
-            // - it is not implemented by full .NET and Mono
-            // - it does not perform platform detection in runtime but uses hardcoded information instead
-            //   See https://github.com/dotnet/corefx/issues/3032 for more info
-            //
-            // Pinvoking of platform specific unmanaged functions is not used because:
-            // - it may cause segmentation fault on unknown platforms
-            //
-            // Following code may look silly but:
-            // - it is 100% managed code
-            // - it works under .NET, Mono and .NET Core
-            // - it works like a charm so far
-
-            string windir = Environment.GetEnvironmentVariable("windir");
-            if (!string.IsNullOrEmpty(windir) && windir.Contains(@"\") && Directory.Exists(windir))
-            {
-                IsWindows = true;
-            }
-            else if (File.Exists(@"/proc/sys/kernel/ostype"))
-            {
-                string osType = File.ReadAllText(@"/proc/sys/kernel/ostype");
-                if (osType.StartsWith("Linux", StringComparison.OrdinalIgnoreCase))
-                {
-                    // Note: Android gets here too
-                    IsLinux = true;
-                }
-                else
-                {
-                    throw new UnsupportedPlatformException(string.Format("Pkcs11Interop is not supported on \"{0}\" platform", osType));
-                }
-            }
-            else if (File.Exists(@"/System/Library/CoreServices/SystemVersion.plist"))
-            {
-                // Note: iOS gets here too
-                IsMacOsX = true;
-            }
-            else
-            {
-                throw new UnsupportedPlatformException("Pkcs11Interop is not supported on this platform");
-            }
-
-#endif
         }
     }
 }
