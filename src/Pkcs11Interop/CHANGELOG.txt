@@ -1,3 +1,7 @@
+Pkcs11Interop 6.0.0 (xxxx-xx-xx)
+ - Target .NET 10 only
+ - Migrate to using NativeLibrary
+
 Pkcs11Interop 5.3.0 (2025-02-02)
  - #253 - Added support for MacCatalyst in MAUI apps
  - #254 - Allow automatic platform detection to be overridden
