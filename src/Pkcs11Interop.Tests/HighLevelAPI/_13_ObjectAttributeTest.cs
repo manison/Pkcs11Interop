@@ -22,17 +22,14 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
 using NUnit.Framework;
-using HLA40 = Net.Pkcs11Interop.HighLevelAPI40;
-using HLA41 = Net.Pkcs11Interop.HighLevelAPI41;
-using HLA80 = Net.Pkcs11Interop.HighLevelAPI80;
-using HLA81 = Net.Pkcs11Interop.HighLevelAPI81;
-using LLA40 = Net.Pkcs11Interop.LowLevelAPI40;
-using LLA41 = Net.Pkcs11Interop.LowLevelAPI41;
-using LLA80 = Net.Pkcs11Interop.LowLevelAPI80;
-using LLA81 = Net.Pkcs11Interop.LowLevelAPI81;
+using HLA0 = Net.Pkcs11Interop.HighLevelAPI0;
+using HLA1 = Net.Pkcs11Interop.HighLevelAPI1;
+using LLA0 = Net.Pkcs11Interop.LowLevelAPI0;
+using LLA1 = Net.Pkcs11Interop.LowLevelAPI1;
 
 // Note: Code in this file is maintained manually.
 
@@ -219,91 +216,45 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
                 Assert.IsTrue(recoveredValue[1].GetValueAsBool() == true);
             }
 
-            if (Platform.NativeULongSize == 4)
+            if (Platform.StructPackingSize == 0)
             {
-                if (Platform.StructPackingSize == 0)
-                {
-                    // There is the same pointer to unmanaged memory in both nestedAttribute1 and recoveredValue[0] instances
-                    // therefore private low level attribute structure needs to be modified to prevent double free.
-                    // This special handling is needed only in this synthetic test and should be avoided in real world application.
-                    HLA40.ObjectAttribute objectAttribute40a = (HLA40.ObjectAttribute)nestedAttribute1;
-                    LLA40.CK_ATTRIBUTE ckAttribute40a = (LLA40.CK_ATTRIBUTE)typeof(HLA40.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(objectAttribute40a);
-                    ckAttribute40a.value = IntPtr.Zero;
-                    ckAttribute40a.valueLen = 0;
-                    typeof(HLA40.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(objectAttribute40a, ckAttribute40a);
+                // There is the same pointer to unmanaged memory in both nestedAttribute1 and recoveredValue[0] instances
+                // therefore private low level attribute structure needs to be modified to prevent double free.
+                // This special handling is needed only in this synthetic test and should be avoided in real world application.
+                HLA0.ObjectAttribute objectAttribute0a = (HLA0.ObjectAttribute)nestedAttribute1;
+                LLA0.CK_ATTRIBUTE ckAttribute0a = (LLA0.CK_ATTRIBUTE)typeof(HLA0.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(objectAttribute0a);
+                ckAttribute0a.value = IntPtr.Zero;
+                ckAttribute0a.valueLen = new CULong(0);
+                typeof(HLA0.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(objectAttribute0a, ckAttribute0a);
 
-                    // There is the same pointer to unmanaged memory in both nestedAttribute2 and recoveredValue[1] instances
-                    // therefore private low level attribute structure needs to be modified to prevent double free.
-                    // This special handling is needed only in this synthetic test and should be avoided in real world application.
-                    HLA40.ObjectAttribute objectAttribute40b = (HLA40.ObjectAttribute)nestedAttribute2;
-                    LLA40.CK_ATTRIBUTE ckAttribute40b = (LLA40.CK_ATTRIBUTE)typeof(HLA40.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(objectAttribute40b);
-                    ckAttribute40b.value = IntPtr.Zero;
-                    ckAttribute40b.valueLen = 0;
-                    typeof(HLA40.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(objectAttribute40b, ckAttribute40b);
-                }
-                else
-                {
-                    // There is the same pointer to unmanaged memory in both nestedAttribute1 and recoveredValue[0] instances
-                    // therefore private low level attribute structure needs to be modified to prevent double free.
-                    // This special handling is needed only in this synthetic test and should be avoided in real world application.
-                    HLA41.ObjectAttribute objectAttribute41a = (HLA41.ObjectAttribute)nestedAttribute1;
-                    LLA41.CK_ATTRIBUTE ckAttribute41a = (LLA41.CK_ATTRIBUTE)typeof(HLA41.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(objectAttribute41a);
-                    ckAttribute41a.value = IntPtr.Zero;
-                    ckAttribute41a.valueLen = 0;
-                    typeof(HLA41.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(objectAttribute41a, ckAttribute41a);
-
-                    // There is the same pointer to unmanaged memory in both nestedAttribute2 and recoveredValue[1] instances
-                    // therefore private low level attribute structure needs to be modified to prevent double free.
-                    // This special handling is needed only in this synthetic test and should be avoided in real world application.
-                    HLA41.ObjectAttribute objectAttribute41b = (HLA41.ObjectAttribute)nestedAttribute2;
-                    LLA41.CK_ATTRIBUTE ckAttribute41b = (LLA41.CK_ATTRIBUTE)typeof(HLA41.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(objectAttribute41b);
-                    ckAttribute41b.value = IntPtr.Zero;
-                    ckAttribute41b.valueLen = 0;
-                    typeof(HLA41.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(objectAttribute41b, ckAttribute41b);
-                }
+                // There is the same pointer to unmanaged memory in both nestedAttribute2 and recoveredValue[1] instances
+                // therefore private low level attribute structure needs to be modified to prevent double free.
+                // This special handling is needed only in this synthetic test and should be avoided in real world application.
+                HLA0.ObjectAttribute objectAttribute0b = (HLA0.ObjectAttribute)nestedAttribute2;
+                LLA0.CK_ATTRIBUTE ckAttribute0b = (LLA0.CK_ATTRIBUTE)typeof(HLA0.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(objectAttribute0b);
+                ckAttribute0b.value = IntPtr.Zero;
+                ckAttribute0b.valueLen = new CULong(0);
+                typeof(HLA0.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(objectAttribute0b, ckAttribute0b);
             }
             else
             {
-                if (Platform.StructPackingSize == 0)
-                {
-                    // There is the same pointer to unmanaged memory in both nestedAttribute1 and recoveredValue[0] instances
-                    // therefore private low level attribute structure needs to be modified to prevent double free.
-                    // This special handling is needed only in this synthetic test and should be avoided in real world application.
-                    HLA80.ObjectAttribute objectAttribute80a = (HLA80.ObjectAttribute)nestedAttribute1;
-                    LLA80.CK_ATTRIBUTE ckAttribute80a = (LLA80.CK_ATTRIBUTE)typeof(HLA80.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(objectAttribute80a);
-                    ckAttribute80a.value = IntPtr.Zero;
-                    ckAttribute80a.valueLen = 0;
-                    typeof(HLA80.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(objectAttribute80a, ckAttribute80a);
+                // There is the same pointer to unmanaged memory in both nestedAttribute1 and recoveredValue[0] instances
+                // therefore private low level attribute structure needs to be modified to prevent double free.
+                // This special handling is needed only in this synthetic test and should be avoided in real world application.
+                HLA1.ObjectAttribute objectAttribute1a = (HLA1.ObjectAttribute)nestedAttribute1;
+                LLA1.CK_ATTRIBUTE ckAttribute1a = (LLA1.CK_ATTRIBUTE)typeof(HLA1.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(objectAttribute1a);
+                ckAttribute1a.value = IntPtr.Zero;
+                ckAttribute1a.valueLen = new CULong(0);
+                typeof(HLA1.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(objectAttribute1a, ckAttribute1a);
 
-                    // There is the same pointer to unmanaged memory in both nestedAttribute2 and recoveredValue[1] instances
-                    // therefore private low level attribute structure needs to be modified to prevent double free.
-                    // This special handling is needed only in this synthetic test and should be avoided in real world application.
-                    HLA80.ObjectAttribute objectAttribute80b = (HLA80.ObjectAttribute)nestedAttribute2;
-                    LLA80.CK_ATTRIBUTE ckAttribute80b = (LLA80.CK_ATTRIBUTE)typeof(HLA80.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(objectAttribute80b);
-                    ckAttribute80b.value = IntPtr.Zero;
-                    ckAttribute80b.valueLen = 0;
-                    typeof(HLA80.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(objectAttribute80b, ckAttribute80b);
-                }
-                else
-                {
-                    // There is the same pointer to unmanaged memory in both nestedAttribute1 and recoveredValue[0] instances
-                    // therefore private low level attribute structure needs to be modified to prevent double free.
-                    // This special handling is needed only in this synthetic test and should be avoided in real world application.
-                    HLA81.ObjectAttribute objectAttribute81a = (HLA81.ObjectAttribute)nestedAttribute1;
-                    LLA81.CK_ATTRIBUTE ckAttribute81a = (LLA81.CK_ATTRIBUTE)typeof(HLA81.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(objectAttribute81a);
-                    ckAttribute81a.value = IntPtr.Zero;
-                    ckAttribute81a.valueLen = 0;
-                    typeof(HLA81.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(objectAttribute81a, ckAttribute81a);
-
-                    // There is the same pointer to unmanaged memory in both nestedAttribute2 and recoveredValue[1] instances
-                    // therefore private low level attribute structure needs to be modified to prevent double free.
-                    // This special handling is needed only in this synthetic test and should be avoided in real world application.
-                    HLA81.ObjectAttribute objectAttribute81b = (HLA81.ObjectAttribute)nestedAttribute2;
-                    LLA81.CK_ATTRIBUTE ckAttribute81b = (LLA81.CK_ATTRIBUTE)typeof(HLA81.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(objectAttribute81b);
-                    ckAttribute81b.value = IntPtr.Zero;
-                    ckAttribute81b.valueLen = 0;
-                    typeof(HLA81.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(objectAttribute81b, ckAttribute81b);
-                }
+                // There is the same pointer to unmanaged memory in both nestedAttribute2 and recoveredValue[1] instances
+                // therefore private low level attribute structure needs to be modified to prevent double free.
+                // This special handling is needed only in this synthetic test and should be avoided in real world application.
+                HLA1.ObjectAttribute objectAttribute1b = (HLA1.ObjectAttribute)nestedAttribute2;
+                LLA1.CK_ATTRIBUTE ckAttribute1b = (LLA1.CK_ATTRIBUTE)typeof(HLA1.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(objectAttribute1b);
+                ckAttribute1b.value = IntPtr.Zero;
+                ckAttribute1b.valueLen = new CULong(0);
+                typeof(HLA1.ObjectAttribute).GetField("_ckAttribute", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(objectAttribute1b, ckAttribute1b);
             }
 
             originalValue = null;

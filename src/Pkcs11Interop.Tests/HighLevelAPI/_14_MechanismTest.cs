@@ -25,14 +25,10 @@ using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
 using Net.Pkcs11Interop.HighLevelAPI.MechanismParams;
 using NUnit.Framework;
-using HLA40 = Net.Pkcs11Interop.HighLevelAPI40;
-using HLA41 = Net.Pkcs11Interop.HighLevelAPI41;
-using HLA80 = Net.Pkcs11Interop.HighLevelAPI80;
-using HLA81 = Net.Pkcs11Interop.HighLevelAPI81;
-using LLA40 = Net.Pkcs11Interop.LowLevelAPI40;
-using LLA41 = Net.Pkcs11Interop.LowLevelAPI41;
-using LLA80 = Net.Pkcs11Interop.LowLevelAPI80;
-using LLA81 = Net.Pkcs11Interop.LowLevelAPI81;
+using HLA0 = Net.Pkcs11Interop.HighLevelAPI0;
+using HLA1 = Net.Pkcs11Interop.HighLevelAPI1;
+using LLA0 = Net.Pkcs11Interop.LowLevelAPI0;
+using LLA1 = Net.Pkcs11Interop.LowLevelAPI1;
 
 // Note: Code in this file is maintained manually.
 
@@ -97,43 +93,21 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
             Assert.IsTrue(mechanism.Type == ConvertUtils.UInt64FromCKM(CKM.CKM_RSA_PKCS));
 
             // We access private Mechanism member just for the testing purposes
-            if (Platform.NativeULongSize == 4)
+            if (Platform.StructPackingSize == 0)
             {
-                if (Platform.StructPackingSize == 0)
-                {
-                    HLA40.Mechanism mechanism40 = (HLA40.Mechanism)mechanism;
-                    LLA40.CK_MECHANISM ckMechanism40 = (LLA40.CK_MECHANISM)typeof(HLA40.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism40);
-                    Assert.IsTrue(ckMechanism40.Mechanism == ConvertUtils.UInt32FromCKM(CKM.CKM_RSA_PKCS));
-                    Assert.IsTrue(ckMechanism40.Parameter == IntPtr.Zero);
-                    Assert.IsTrue(ckMechanism40.ParameterLen == 0);
-                }
-                else
-                {
-                    HLA41.Mechanism mechanism41 = (HLA41.Mechanism)mechanism;
-                    LLA41.CK_MECHANISM ckMechanism41 = (LLA41.CK_MECHANISM)typeof(HLA41.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism41);
-                    Assert.IsTrue(ckMechanism41.Mechanism == ConvertUtils.UInt32FromCKM(CKM.CKM_RSA_PKCS));
-                    Assert.IsTrue(ckMechanism41.Parameter == IntPtr.Zero);
-                    Assert.IsTrue(ckMechanism41.ParameterLen == 0);
-                }
+                HLA0.Mechanism mechanism0 = (HLA0.Mechanism)mechanism;
+                LLA0.CK_MECHANISM ckMechanism0 = (LLA0.CK_MECHANISM)typeof(HLA0.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism0);
+                Assert.IsTrue(ckMechanism0.Mechanism.Value == ConvertUtils.CULongFromCKM(CKM.CKM_RSA_PKCS).Value);
+                Assert.IsTrue(ckMechanism0.Parameter == IntPtr.Zero);
+                Assert.IsTrue(ckMechanism0.ParameterLen.Value == 0);
             }
             else
             {
-                if (Platform.StructPackingSize == 0)
-                {
-                    HLA80.Mechanism mechanism80 = (HLA80.Mechanism)mechanism;
-                    LLA80.CK_MECHANISM ckMechanism80 = (LLA80.CK_MECHANISM)typeof(HLA80.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism80);
-                    Assert.IsTrue(ckMechanism80.Mechanism == ConvertUtils.UInt64FromCKM(CKM.CKM_RSA_PKCS));
-                    Assert.IsTrue(ckMechanism80.Parameter == IntPtr.Zero);
-                    Assert.IsTrue(ckMechanism80.ParameterLen == 0);
-                }
-                else
-                {
-                    HLA81.Mechanism mechanism81 = (HLA81.Mechanism)mechanism;
-                    LLA81.CK_MECHANISM ckMechanism81 = (LLA81.CK_MECHANISM)typeof(HLA81.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism81);
-                    Assert.IsTrue(ckMechanism81.Mechanism == ConvertUtils.UInt64FromCKM(CKM.CKM_RSA_PKCS));
-                    Assert.IsTrue(ckMechanism81.Parameter == IntPtr.Zero);
-                    Assert.IsTrue(ckMechanism81.ParameterLen == 0);
-                }
+                HLA1.Mechanism mechanism1 = (HLA1.Mechanism)mechanism;
+                LLA1.CK_MECHANISM ckMechanism1 = (LLA1.CK_MECHANISM)typeof(HLA1.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism1);
+                Assert.IsTrue(ckMechanism1.Mechanism.Value == ConvertUtils.CULongFromCKM(CKM.CKM_RSA_PKCS).Value);
+                Assert.IsTrue(ckMechanism1.Parameter == IntPtr.Zero);
+                Assert.IsTrue(ckMechanism1.ParameterLen.Value == 0);
             }
         }
 
@@ -152,43 +126,21 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
             Assert.IsTrue(mechanism.Type == ConvertUtils.UInt64FromCKM(CKM.CKM_AES_CBC));
 
             // We access private members here just for the testing purposes
-            if (Platform.NativeULongSize == 4)
+            if (Platform.StructPackingSize == 0)
             {
-                if (Platform.StructPackingSize == 0)
-                {
-                    HLA40.Mechanism mechanism40 = (HLA40.Mechanism)mechanism;
-                    LLA40.CK_MECHANISM ckMechanism40 = (LLA40.CK_MECHANISM)typeof(HLA40.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism40);
-                    Assert.IsTrue(ckMechanism40.Mechanism == ConvertUtils.UInt32FromCKM(CKM.CKM_AES_CBC));
-                    Assert.IsTrue(ckMechanism40.Parameter != IntPtr.Zero);
-                    Assert.IsTrue(Convert.ToInt32(ckMechanism40.ParameterLen) == parameter.Length);
-                }
-                else
-                {
-                    HLA41.Mechanism mechanism41 = (HLA41.Mechanism)mechanism;
-                    LLA41.CK_MECHANISM ckMechanism41 = (LLA41.CK_MECHANISM)typeof(HLA41.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism41);
-                    Assert.IsTrue(ckMechanism41.Mechanism == ConvertUtils.UInt32FromCKM(CKM.CKM_AES_CBC));
-                    Assert.IsTrue(ckMechanism41.Parameter != IntPtr.Zero);
-                    Assert.IsTrue(Convert.ToInt32(ckMechanism41.ParameterLen) == parameter.Length);
-                }
+                HLA0.Mechanism mechanism0 = (HLA0.Mechanism)mechanism;
+                LLA0.CK_MECHANISM ckMechanism0 = (LLA0.CK_MECHANISM)typeof(HLA0.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism0);
+                Assert.IsTrue(ckMechanism0.Mechanism.Value == ConvertUtils.CULongFromCKM(CKM.CKM_AES_CBC).Value);
+                Assert.IsTrue(ckMechanism0.Parameter != IntPtr.Zero);
+                Assert.IsTrue(Convert.ToInt32(ckMechanism0.ParameterLen) == parameter.Length);
             }
             else
             {
-                if (Platform.StructPackingSize == 0)
-                {
-                    HLA80.Mechanism mechanism80 = (HLA80.Mechanism)mechanism;
-                    LLA80.CK_MECHANISM ckMechanism80 = (LLA80.CK_MECHANISM)typeof(HLA80.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism80);
-                    Assert.IsTrue(ckMechanism80.Mechanism == ConvertUtils.UInt64FromCKM(CKM.CKM_AES_CBC));
-                    Assert.IsTrue(ckMechanism80.Parameter != IntPtr.Zero);
-                    Assert.IsTrue(Convert.ToInt32(ckMechanism80.ParameterLen) == parameter.Length);
-                }
-                else
-                {
-                    HLA81.Mechanism mechanism81 = (HLA81.Mechanism)mechanism;
-                    LLA81.CK_MECHANISM ckMechanism81 = (LLA81.CK_MECHANISM)typeof(HLA81.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism81);
-                    Assert.IsTrue(ckMechanism81.Mechanism == ConvertUtils.UInt64FromCKM(CKM.CKM_AES_CBC));
-                    Assert.IsTrue(ckMechanism81.Parameter != IntPtr.Zero);
-                    Assert.IsTrue(Convert.ToInt32(ckMechanism81.ParameterLen) == parameter.Length);
-                }
+                HLA1.Mechanism mechanism1 = (HLA1.Mechanism)mechanism;
+                LLA1.CK_MECHANISM ckMechanism1 = (LLA1.CK_MECHANISM)typeof(HLA1.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism1);
+                Assert.IsTrue(ckMechanism1.Mechanism.Value == ConvertUtils.CULongFromCKM(CKM.CKM_AES_CBC).Value);
+                Assert.IsTrue(ckMechanism1.Parameter != IntPtr.Zero);
+                Assert.IsTrue(Convert.ToInt32(ckMechanism1.ParameterLen.Value) == parameter.Length);
             }
 
             parameter = null;
@@ -198,43 +150,21 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
             Assert.IsTrue(mechanism.Type == ConvertUtils.UInt64FromCKM(CKM.CKM_AES_CBC));
 
             // We access private members here just for the testing purposes
-            if (Platform.NativeULongSize == 4)
+            if (Platform.StructPackingSize == 0)
             {
-                if (Platform.StructPackingSize == 0)
-                {
-                    HLA40.Mechanism mechanism40 = (HLA40.Mechanism)mechanism;
-                    LLA40.CK_MECHANISM ckMechanism40 = (LLA40.CK_MECHANISM)typeof(HLA40.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism40);
-                    Assert.IsTrue(ckMechanism40.Mechanism == ConvertUtils.UInt32FromCKM(CKM.CKM_AES_CBC));
-                    Assert.IsTrue(ckMechanism40.Parameter == IntPtr.Zero);
-                    Assert.IsTrue(ckMechanism40.ParameterLen == 0);
-                }
-                else
-                {
-                    HLA41.Mechanism mechanism41 = (HLA41.Mechanism)mechanism;
-                    LLA41.CK_MECHANISM ckMechanism41 = (LLA41.CK_MECHANISM)typeof(HLA41.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism41);
-                    Assert.IsTrue(ckMechanism41.Mechanism == ConvertUtils.UInt32FromCKM(CKM.CKM_AES_CBC));
-                    Assert.IsTrue(ckMechanism41.Parameter == IntPtr.Zero);
-                    Assert.IsTrue(ckMechanism41.ParameterLen == 0);
-                }
+                HLA0.Mechanism mechanism0 = (HLA0.Mechanism)mechanism;
+                LLA0.CK_MECHANISM ckMechanism0 = (LLA0.CK_MECHANISM)typeof(HLA0.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism0);
+                Assert.IsTrue(ckMechanism0.Mechanism.Value == ConvertUtils.CULongFromCKM(CKM.CKM_AES_CBC).Value);
+                Assert.IsTrue(ckMechanism0.Parameter == IntPtr.Zero);
+                Assert.IsTrue(ckMechanism0.ParameterLen.Value == 0);
             }
             else
             {
-                if (Platform.StructPackingSize == 0)
-                {
-                    HLA80.Mechanism mechanism80 = (HLA80.Mechanism)mechanism;
-                    LLA80.CK_MECHANISM ckMechanism80 = (LLA80.CK_MECHANISM)typeof(HLA80.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism80);
-                    Assert.IsTrue(ckMechanism80.Mechanism == ConvertUtils.UInt64FromCKM(CKM.CKM_AES_CBC));
-                    Assert.IsTrue(ckMechanism80.Parameter == IntPtr.Zero);
-                    Assert.IsTrue(ckMechanism80.ParameterLen == 0);
-                }
-                else
-                {
-                    HLA81.Mechanism mechanism81 = (HLA81.Mechanism)mechanism;
-                    LLA81.CK_MECHANISM ckMechanism81 = (LLA81.CK_MECHANISM)typeof(HLA81.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism81);
-                    Assert.IsTrue(ckMechanism81.Mechanism == ConvertUtils.UInt64FromCKM(CKM.CKM_AES_CBC));
-                    Assert.IsTrue(ckMechanism81.Parameter == IntPtr.Zero);
-                    Assert.IsTrue(ckMechanism81.ParameterLen == 0);
-                }
+                HLA1.Mechanism mechanism1 = (HLA1.Mechanism)mechanism;
+                LLA1.CK_MECHANISM ckMechanism1 = (LLA1.CK_MECHANISM)typeof(HLA1.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism1);
+                Assert.IsTrue(ckMechanism1.Mechanism.Value == ConvertUtils.CULongFromCKM(CKM.CKM_AES_CBC).Value);
+                Assert.IsTrue(ckMechanism1.Parameter == IntPtr.Zero);
+                Assert.IsTrue(ckMechanism1.ParameterLen.Value == 0);
             }
         }
 
@@ -256,43 +186,21 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
             Assert.IsTrue(mechanism.Type == ConvertUtils.UInt64FromCKM(CKM.CKM_XOR_BASE_AND_DATA));
 
             // We access private Mechanism member here just for the testing purposes
-            if (Platform.NativeULongSize == 4)
+            if (Platform.StructPackingSize == 0)
             {
-                if (Platform.StructPackingSize == 0)
-                {
-                    HLA40.Mechanism mechanism40 = (HLA40.Mechanism)mechanism;
-                    LLA40.CK_MECHANISM ckMechanism40 = (LLA40.CK_MECHANISM)typeof(HLA40.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism40);
-                    Assert.IsTrue(ckMechanism40.Mechanism == ConvertUtils.UInt32FromCKM(CKM.CKM_XOR_BASE_AND_DATA));
-                    Assert.IsTrue(ckMechanism40.Parameter != IntPtr.Zero);
-                    Assert.IsTrue(Convert.ToInt32(ckMechanism40.ParameterLen) == UnmanagedMemory.SizeOf(typeof(LLA40.MechanismParams.CK_KEY_DERIVATION_STRING_DATA)));
-                }
-                else
-                {
-                    HLA41.Mechanism mechanism41 = (HLA41.Mechanism)mechanism;
-                    LLA41.CK_MECHANISM ckMechanism41 = (LLA41.CK_MECHANISM)typeof(HLA41.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism41);
-                    Assert.IsTrue(ckMechanism41.Mechanism == ConvertUtils.UInt32FromCKM(CKM.CKM_XOR_BASE_AND_DATA));
-                    Assert.IsTrue(ckMechanism41.Parameter != IntPtr.Zero);
-                    Assert.IsTrue(Convert.ToInt32(ckMechanism41.ParameterLen) == UnmanagedMemory.SizeOf(typeof(LLA41.MechanismParams.CK_KEY_DERIVATION_STRING_DATA)));
-                }
+                HLA0.Mechanism mechanism0 = (HLA0.Mechanism)mechanism;
+                LLA0.CK_MECHANISM ckMechanism0 = (LLA0.CK_MECHANISM)typeof(HLA0.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism0);
+                Assert.IsTrue(ckMechanism0.Mechanism.Value == ConvertUtils.CULongFromCKM(CKM.CKM_XOR_BASE_AND_DATA).Value);
+                Assert.IsTrue(ckMechanism0.Parameter != IntPtr.Zero);
+                Assert.IsTrue(Convert.ToInt32(ckMechanism0.ParameterLen) == UnmanagedMemory.SizeOf(typeof(LLA0.MechanismParams.CK_KEY_DERIVATION_STRING_DATA)));
             }
             else
             {
-                if (Platform.StructPackingSize == 0)
-                {
-                    HLA80.Mechanism mechanism80 = (HLA80.Mechanism)mechanism;
-                    LLA80.CK_MECHANISM ckMechanism80 = (LLA80.CK_MECHANISM)typeof(HLA80.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism80);
-                    Assert.IsTrue(ckMechanism80.Mechanism == ConvertUtils.UInt64FromCKM(CKM.CKM_XOR_BASE_AND_DATA));
-                    Assert.IsTrue(ckMechanism80.Parameter != IntPtr.Zero);
-                    Assert.IsTrue(Convert.ToInt32(ckMechanism80.ParameterLen) == UnmanagedMemory.SizeOf(typeof(LLA80.MechanismParams.CK_KEY_DERIVATION_STRING_DATA)));
-                }
-                else
-                {
-                    HLA81.Mechanism mechanism81 = (HLA81.Mechanism)mechanism;
-                    LLA81.CK_MECHANISM ckMechanism81 = (LLA81.CK_MECHANISM)typeof(HLA81.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism81);
-                    Assert.IsTrue(ckMechanism81.Mechanism == ConvertUtils.UInt64FromCKM(CKM.CKM_XOR_BASE_AND_DATA));
-                    Assert.IsTrue(ckMechanism81.Parameter != IntPtr.Zero);
-                    Assert.IsTrue(Convert.ToInt32(ckMechanism81.ParameterLen) == UnmanagedMemory.SizeOf(typeof(LLA81.MechanismParams.CK_KEY_DERIVATION_STRING_DATA)));
-                }
+                HLA1.Mechanism mechanism1 = (HLA1.Mechanism)mechanism;
+                LLA1.CK_MECHANISM ckMechanism1 = (LLA1.CK_MECHANISM)typeof(HLA1.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism1);
+                Assert.IsTrue(ckMechanism1.Mechanism.Value == ConvertUtils.CULongFromCKM(CKM.CKM_XOR_BASE_AND_DATA).Value);
+                Assert.IsTrue(ckMechanism1.Parameter != IntPtr.Zero);
+                Assert.IsTrue(Convert.ToInt32(ckMechanism1.ParameterLen.Value) == UnmanagedMemory.SizeOf(typeof(LLA1.MechanismParams.CK_KEY_DERIVATION_STRING_DATA)));
             }
         }
     }
