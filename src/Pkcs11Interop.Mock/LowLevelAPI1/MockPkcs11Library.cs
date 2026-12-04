@@ -20,13 +20,13 @@
  */
 
 using System;
+using System.Runtime.InteropServices;
 using Net.Pkcs11Interop.Common;
-using Net.Pkcs11Interop.LowLevelAPI80;
-using NativeULong = System.UInt64;
+using Net.Pkcs11Interop.LowLevelAPI1;
 
-// Note: Code in this file is generated automatically.
+// Note: Code in this file is maintained manually.
 
-namespace Net.Pkcs11Interop.Mock.LowLevelAPI80
+namespace Net.Pkcs11Interop.Mock.LowLevelAPI1
 {
     /// <summary>
     /// Low level PKCS#11 wrapper extended with vendor specific functions of PKCS11-MOCK module.
@@ -84,13 +84,13 @@ namespace Net.Pkcs11Interop.Mock.LowLevelAPI80
         /// </param>
         /// <param name="count">Location that receives the number of sizes</param>
         /// <returns>CKR_ARGUMENTS_BAD, CKR_BUFFER_TOO_SMALL, CKR_OK</returns>
-        public CKR C_GetUnmanagedStructSizeList(NativeULong[] sizeList, ref NativeULong count)
+        public CKR C_GetUnmanagedStructSizeList(CULong[] sizeList, ref CULong count)
         {
             if (this._disposed)
                 throw new ObjectDisposedException(this.GetType().FullName);
 
-            NativeULong rv = _mockDelegates.C_GetUnmanagedStructSizeList(sizeList, ref count);
-            return ConvertUtils.UInt64ToCKR(rv);
+            CULong rv = _mockDelegates.C_GetUnmanagedStructSizeList(sizeList, ref count);
+            return ConvertUtils.CULongToCKR(rv);
         }
 
         /// <summary>
@@ -98,13 +98,13 @@ namespace Net.Pkcs11Interop.Mock.LowLevelAPI80
         /// </summary>
         /// <param name="slotId">The ID of the token's slot</param>
         /// <returns>CKR_CRYPTOKI_NOT_INITIALIZED, CKR_SLOT_ID_INVALID, CKR_OK</returns>
-        public CKR C_EjectToken(NativeULong slotId)
+        public CKR C_EjectToken(CULong slotId)
         {
             if (this._disposed)
                 throw new ObjectDisposedException(this.GetType().FullName);
 
-            NativeULong rv = _mockDelegates.C_EjectToken(slotId);
-            return ConvertUtils.UInt64ToCKR(rv);
+            CULong rv = _mockDelegates.C_EjectToken(slotId);
+            return ConvertUtils.CULongToCKR(rv);
         }
 
         /// <summary>
@@ -112,13 +112,13 @@ namespace Net.Pkcs11Interop.Mock.LowLevelAPI80
         /// </summary>
         /// <param name="session">The session's handle</param>
         /// <returns>CKR_CRYPTOKI_NOT_INITIALIZED, CKR_SESSION_HANDLE_INVALID, CKR_USER_ALREADY_LOGGED_IN, CKR_USER_ANOTHER_ALREADY_LOGGED_IN, CKR_OK</returns>
-        public CKR C_InteractiveLogin(NativeULong session)
+        public CKR C_InteractiveLogin(CULong session)
         {
             if (this._disposed)
                 throw new ObjectDisposedException(this.GetType().FullName);
 
-            NativeULong rv = _mockDelegates.C_InteractiveLogin(session);
-            return ConvertUtils.UInt64ToCKR(rv);
+            CULong rv = _mockDelegates.C_InteractiveLogin(session);
+            return ConvertUtils.CULongToCKR(rv);
         }
     }
 }

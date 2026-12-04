@@ -22,20 +22,19 @@
 using System;
 using System.Runtime.InteropServices;
 using Net.Pkcs11Interop.Common;
-using NativeULong = System.UInt64;
 
 // Note: Code in this file is generated automatically.
 
-namespace Net.Pkcs11Interop.Mock.LowLevelAPI81
+namespace Net.Pkcs11Interop.Mock.LowLevelAPI0
 {
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    internal delegate NativeULong C_GetUnmanagedStructSizeListDelegate(NativeULong[] sizeList, ref NativeULong count);
+    internal delegate CULong C_GetUnmanagedStructSizeListDelegate([Out] CULong[] sizeList, ref CULong count);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    internal delegate NativeULong C_EjectTokenDelegate(NativeULong slotId);
+    internal delegate CULong C_EjectTokenDelegate(CULong slotId);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    internal delegate NativeULong C_InteractiveLoginDelegate(NativeULong session);
+    internal delegate CULong C_InteractiveLoginDelegate(CULong session);
 
     /// <summary>
     /// Holds delegates for vendor specific unmanaged functions of PKCS11-MOCK module.
@@ -48,13 +47,13 @@ namespace Net.Pkcs11Interop.Mock.LowLevelAPI81
         private static class NativeMethods
         {
             [DllImport("__Internal", EntryPoint = "C_GetUnmanagedStructSizeList", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern NativeULong C_GetUnmanagedStructSizeList(NativeULong[] sizeList, ref NativeULong count);
+            internal static extern CULong C_GetUnmanagedStructSizeList(CULong[] sizeList, ref CULong count);
 
             [DllImport("__Internal", EntryPoint = "C_EjectToken", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern NativeULong C_EjectToken(NativeULong slotId);
+            internal static extern CULong C_EjectToken(CULong slotId);
 
             [DllImport("__Internal", EntryPoint = "C_InteractiveLogin", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern NativeULong C_InteractiveLogin(NativeULong session);
+            internal static extern CULong C_InteractiveLogin(CULong session);
         }
 
         /// <summary>

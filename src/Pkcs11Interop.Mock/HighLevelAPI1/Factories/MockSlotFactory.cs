@@ -26,7 +26,7 @@ using Net.Pkcs11Interop.HighLevelAPI.Factories;
 
 // Note: Code in this file is maintained manually.
 
-namespace Net.Pkcs11Interop.Mock.HighLevelAPI41.Factories
+namespace Net.Pkcs11Interop.Mock.HighLevelAPI1.Factories
 {
     /// <summary>
     /// Factory for creation of ISlot instances
@@ -41,7 +41,7 @@ namespace Net.Pkcs11Interop.Mock.HighLevelAPI41.Factories
         /// <param name="slotId">PKCS#11 handle of slot</param>
         public ISlot Create(Pkcs11InteropFactories factories, LowLevelPkcs11Library pkcs11Library, ulong slotId)
         {
-            LowLevelAPI41.MockPkcs11Library p11 = pkcs11Library as LowLevelAPI41.MockPkcs11Library;
+            LowLevelAPI1.MockPkcs11Library p11 = pkcs11Library as LowLevelAPI1.MockPkcs11Library;
             if (p11 == null)
                 throw new ArgumentException("Incorrect type of low level PKCS#11 wrapper");
 

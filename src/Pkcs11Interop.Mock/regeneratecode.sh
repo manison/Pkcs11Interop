@@ -2,81 +2,26 @@
 
 set -e
 
-API=LowLevelAPI40
+API=LowLevelAPI0
 echo "Regenerating $API"
 rm -rf $API || :
-cp -r LowLevelAPI41 $API
+cp -r LowLevelAPI1 $API
 files=`find ./$API -type f`
 for file in $files; do
 	echo "  Processing $file"
 	sed -i -e 's/Code in this file is maintained manually/Code in this file is generated automatically/' $file
-	sed -i -e 's/LowLevelAPI41/'"$API"'/g' $file
+	sed -i -e 's/LowLevelAPI1/'"$API"'/g' $file
 	sed -i -e 's/Pack = 1/Pack = 0/' $file
 done
 
-API=LowLevelAPI80
+API=HighLevelAPI0
 echo "Regenerating $API"
 rm -rf $API || :
-cp -r LowLevelAPI41 $API
+cp -r HighLevelAPI1 $API
 files=`find ./$API -type f`
 for file in $files; do
 	echo "  Processing $file"
 	sed -i -e 's/Code in this file is maintained manually/Code in this file is generated automatically/' $file
-	sed -i -e 's/LowLevelAPI41/'"$API"'/g' $file
-	sed -i -e 's/using NativeULong = System.UInt32;/using NativeULong = System.UInt64;/' $file
-	sed -i -e 's/Pack = 1/Pack = 0/' $file
-	sed -i -e 's/ConvertUtils.UInt32/ConvertUtils.UInt64/g' $file
-done
-
-API=LowLevelAPI81
-echo "Regenerating $API"
-rm -rf $API || :
-cp -r LowLevelAPI41 $API
-files=`find ./$API -type f`
-for file in $files; do
-	echo "  Processing $file"
-	sed -i -e 's/Code in this file is maintained manually/Code in this file is generated automatically/' $file
-	sed -i -e 's/LowLevelAPI41/'"$API"'/g' $file
-	sed -i -e 's/using NativeULong = System.UInt32;/using NativeULong = System.UInt64;/' $file
-	sed -i -e 's/ConvertUtils.UInt32/ConvertUtils.UInt64/g' $file
-done
-
-API=HighLevelAPI40
-echo "Regenerating $API"
-rm -rf $API || :
-cp -r HighLevelAPI41 $API
-files=`find ./$API -type f`
-for file in $files; do
-	echo "  Processing $file"
-	sed -i -e 's/Code in this file is maintained manually/Code in this file is generated automatically/' $file
-	sed -i -e 's/HighLevelAPI41/'"$API"'/g' $file
-	sed -i -e 's/LowLevelAPI41/LowLevelAPI40/g' $file
-done
-
-API=HighLevelAPI80
-echo "Regenerating $API"
-rm -rf $API || :
-cp -r HighLevelAPI41 $API
-files=`find ./$API -type f`
-for file in $files; do
-	echo "  Processing $file"
-	sed -i -e 's/Code in this file is maintained manually/Code in this file is generated automatically/' $file
-	sed -i -e 's/HighLevelAPI41/'"$API"'/g' $file
-	sed -i -e 's/LowLevelAPI41/LowLevelAPI80/g' $file
-	sed -i -e 's/using NativeULong = System.UInt32;/using NativeULong = System.UInt64;/' $file
-	sed -i -e 's/ConvertUtils.UInt32/ConvertUtils.UInt64/g' $file
-done
-
-API=HighLevelAPI81
-echo "Regenerating $API"
-rm -rf $API || :
-cp -r HighLevelAPI41 $API
-files=`find ./$API -type f`
-for file in $files; do
-	echo "  Processing $file"
-	sed -i -e 's/Code in this file is maintained manually/Code in this file is generated automatically/' $file
-	sed -i -e 's/HighLevelAPI41/'"$API"'/g' $file
-	sed -i -e 's/LowLevelAPI41/LowLevelAPI81/g' $file
-	sed -i -e 's/using NativeULong = System.UInt32;/using NativeULong = System.UInt64;/' $file
-	sed -i -e 's/ConvertUtils.UInt32/ConvertUtils.UInt64/g' $file
+	sed -i -e 's/HighLevelAPI1/'"$API"'/g' $file
+	sed -i -e 's/LowLevelAPI1/LowLevelAPI0/g' $file
 done

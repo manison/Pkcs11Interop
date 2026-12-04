@@ -42,20 +42,10 @@ namespace Net.Pkcs11Interop.Mock.HighLevelAPI.Factories
         /// </summary>
         public MockPkcs11LibraryFactory()
         {
-            if (Platform.NativeULongSize == 4)
-            {
-                if (Platform.StructPackingSize == 0)
-                    _factory = new HighLevelAPI40.Factories.MockPkcs11LibraryFactory();
-                else
-                    _factory = new HighLevelAPI41.Factories.MockPkcs11LibraryFactory();
-            }
+            if (Platform.StructPackingSize == 0)
+                _factory = new HighLevelAPI0.Factories.MockPkcs11LibraryFactory();
             else
-            {
-                if (Platform.StructPackingSize == 0)
-                    _factory = new HighLevelAPI80.Factories.MockPkcs11LibraryFactory();
-                else
-                    _factory = new HighLevelAPI81.Factories.MockPkcs11LibraryFactory();
-            }
+                _factory = new HighLevelAPI1.Factories.MockPkcs11LibraryFactory();
         }
 
         /// <summary>

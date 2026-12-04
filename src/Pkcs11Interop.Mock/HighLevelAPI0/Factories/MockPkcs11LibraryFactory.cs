@@ -23,9 +23,9 @@ using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
 using Net.Pkcs11Interop.HighLevelAPI.Factories;
 
-// Note: Code in this file is maintained manually.
+// Note: Code in this file is generated automatically.
 
-namespace Net.Pkcs11Interop.Mock.HighLevelAPI41.Factories
+namespace Net.Pkcs11Interop.Mock.HighLevelAPI0.Factories
 {
     /// <summary>
     /// Factory for creation of IPkcs11Library instances

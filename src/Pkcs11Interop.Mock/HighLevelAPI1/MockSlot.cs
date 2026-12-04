@@ -27,12 +27,12 @@ using NativeULong = System.UInt32;
 
 // Note: Code in this file is maintained manually.
 
-namespace Net.Pkcs11Interop.Mock.HighLevelAPI41
+namespace Net.Pkcs11Interop.Mock.HighLevelAPI1
 {
     /// <summary>
     /// Logical reader that potentially contains a token extended with vendor specific functions of PKCS11-MOCK module.
     /// </summary>
-    public class MockSlot : Net.Pkcs11Interop.HighLevelAPI41.Slot, IMockSlot
+    public class MockSlot : Net.Pkcs11Interop.HighLevelAPI1.Slot, IMockSlot
     {
         /// <summary>
         /// Logger responsible for message logging
@@ -45,7 +45,7 @@ namespace Net.Pkcs11Interop.Mock.HighLevelAPI41
         /// <param name="factories">Factories to be used by Developer and Pkcs11Interop library</param>
         /// <param name="pkcs11Library">Low level PKCS#11 wrapper</param>
         /// <param name="slotId">PKCS#11 handle of slot</param>
-        internal MockSlot(Pkcs11InteropFactories factories, LowLevelAPI41.MockPkcs11Library pkcs11Library, ulong slotId)
+        internal MockSlot(Pkcs11InteropFactories factories, LowLevelAPI1.MockPkcs11Library pkcs11Library, ulong slotId)
             : base(factories, pkcs11Library, slotId)
         {
             _logger.Debug("MockSlot({0})::ctor", _slotId);
@@ -58,7 +58,7 @@ namespace Net.Pkcs11Interop.Mock.HighLevelAPI41
         {
             _logger.Debug("MockSlot({0})::EjectToken", _slotId);
 
-            CKR rv = ((LowLevelAPI41.MockPkcs11Library)_pkcs11Library).C_EjectToken(_slotId);
+            CKR rv = ((LowLevelAPI1.MockPkcs11Library)_pkcs11Library).C_EjectToken(_slotId);
             if (rv != CKR.CKR_OK)
                 throw new Pkcs11Exception("C_EjectToken", rv);
         }

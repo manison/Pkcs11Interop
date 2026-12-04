@@ -21,20 +21,20 @@
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
 using Net.Pkcs11Interop.Logging;
 using Net.Pkcs11Interop.Mock.HighLevelAPI;
-using NativeULong = System.UInt32;
 
 // Note: Code in this file is maintained manually.
 
-namespace Net.Pkcs11Interop.Mock.HighLevelAPI41
+namespace Net.Pkcs11Interop.Mock.HighLevelAPI1
 {
     /// <summary>
     /// High level PKCS#11 wrapper extended with vendor specific functions of PKCS11-MOCK module.
     /// </summary>
-    public class MockPkcs11Library : Net.Pkcs11Interop.HighLevelAPI41.Pkcs11Library, IMockPkcs11Library
+    public class MockPkcs11Library : Net.Pkcs11Interop.HighLevelAPI1.Pkcs11Library, IMockPkcs11Library
     {
         /// <summary>
         /// Logger responsible for message logging
@@ -55,7 +55,7 @@ namespace Net.Pkcs11Interop.Mock.HighLevelAPI41
             try
             {
                 _logger.Info("Loading PKCS#11 library {0}", _libraryPath);
-                _pkcs11Library = new LowLevelAPI41.MockPkcs11Library(libraryPath);
+                _pkcs11Library = new LowLevelAPI1.MockPkcs11Library(libraryPath);
                 Initialize(appType);
             }
             catch
@@ -85,7 +85,7 @@ namespace Net.Pkcs11Interop.Mock.HighLevelAPI41
             try
             {
                 _logger.Info("Loading PKCS#11 library {0}", _libraryPath);
-                _pkcs11Library = new LowLevelAPI41.MockPkcs11Library(libraryPath, (initType == InitType.WithFunctionList));
+                _pkcs11Library = new LowLevelAPI1.MockPkcs11Library(libraryPath, (initType == InitType.WithFunctionList));
                 Initialize(appType);
             }
             catch
@@ -111,22 +111,22 @@ namespace Net.Pkcs11Interop.Mock.HighLevelAPI41
 
             _logger.Debug("MockPkcs11Library({0})::GetUnmanagedStructSizeList", _libraryPath);
 
-            NativeULong sizeCount = 0;
-            CKR rv = ((LowLevelAPI41.MockPkcs11Library)_pkcs11Library).C_GetUnmanagedStructSizeList(null, ref sizeCount);
+            CULong sizeCount = new CULong(0);
+            CKR rv = ((LowLevelAPI1.MockPkcs11Library)_pkcs11Library).C_GetUnmanagedStructSizeList(null, ref sizeCount);
             if (rv != CKR.CKR_OK)
                 throw new Pkcs11Exception("C_GetUnmanagedStructSizeList", rv);
 
-            NativeULong[] sizeList = new NativeULong[sizeCount];
-            rv = ((LowLevelAPI41.MockPkcs11Library)_pkcs11Library).C_GetUnmanagedStructSizeList(sizeList, ref sizeCount);
+            CULong[] sizeList = new CULong[sizeCount.Value];
+            rv = ((LowLevelAPI1.MockPkcs11Library)_pkcs11Library).C_GetUnmanagedStructSizeList(sizeList, ref sizeCount);
             if (rv != CKR.CKR_OK)
                 throw new Pkcs11Exception("C_GetUnmanagedStructSizeList", rv);
 
-            if (sizeList.Length != ConvertUtils.UInt32ToInt32(sizeCount))
-                Array.Resize(ref sizeList, ConvertUtils.UInt32ToInt32(sizeCount));
+            if (sizeList.Length != ConvertUtils.CULongToInt32(sizeCount))
+                Array.Resize(ref sizeList, ConvertUtils.CULongToInt32(sizeCount));
 
             List<ulong> ulongList = new List<ulong>();
-            foreach (NativeULong size in sizeList)
-                ulongList.Add(ConvertUtils.UInt32ToUInt64(size));
+            foreach (CULong size in sizeList)
+                ulongList.Add(ConvertUtils.CULongToUInt64(size));
 
             return ulongList;
         }

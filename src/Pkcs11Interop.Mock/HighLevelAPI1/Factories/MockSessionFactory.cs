@@ -24,9 +24,9 @@ using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
 using Net.Pkcs11Interop.HighLevelAPI.Factories;
 
-// Note: Code in this file is generated automatically.
+// Note: Code in this file is maintained manually.
 
-namespace Net.Pkcs11Interop.Mock.HighLevelAPI80.Factories
+namespace Net.Pkcs11Interop.Mock.HighLevelAPI1.Factories
 {
     /// <summary>
     /// Factory for creation of ISession instances
@@ -41,7 +41,7 @@ namespace Net.Pkcs11Interop.Mock.HighLevelAPI80.Factories
         /// <param name="sessionId">PKCS#11 handle of session</param>
         public ISession Create(Pkcs11InteropFactories factories, LowLevelPkcs11Library pkcs11Library, ulong sessionId)
         {
-            LowLevelAPI80.MockPkcs11Library p11 = pkcs11Library as LowLevelAPI80.MockPkcs11Library;
+            LowLevelAPI1.MockPkcs11Library p11 = pkcs11Library as LowLevelAPI1.MockPkcs11Library;
             if (p11 == null)
                 throw new ArgumentException("Incorrect type of low level PKCS#11 wrapper");
 
