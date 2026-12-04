@@ -20,6 +20,8 @@
  */
 
 using System;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 
 // Note: Code in this file is maintained manually.
 
@@ -54,6 +56,16 @@ namespace Net.Pkcs11Interop.Common
         public static UInt64 UInt64FromCKA(CKA value)
         {
             return Convert.ToUInt64(value);
+        }
+
+        /// <summary>
+        /// Converts CKA to CULong
+        /// </summary>
+        /// <param name="value">CKA that should be converted</param>
+        /// <returns>CULong with value from CKA</returns>
+        public static CULong CULongFromCKA(CKA value)
+        {
+            return new CULong(checked((uint)value));
         }
 
         /// <summary>
@@ -98,6 +110,16 @@ namespace Net.Pkcs11Interop.Common
         public static UInt64 UInt64FromCKC(CKC value)
         {
             return Convert.ToUInt64(value);
+        }
+
+        /// <summary>
+        /// Converts CKC to CULong
+        /// </summary>
+        /// <param name="value">CKC that should be converted</param>
+        /// <returns>CULong with value from CKC</returns>
+        public static CULong CULongFromCKC(CKC value)
+        {
+            return new CULong(checked((uint)value));
         }
 
         /// <summary>
@@ -189,6 +211,16 @@ namespace Net.Pkcs11Interop.Common
         }
 
         /// <summary>
+        /// Converts CKG to CULong
+        /// </summary>
+        /// <param name="value">CKG that should be converted</param>
+        /// <returns>CULong with value from CKG</returns>
+        public static CULong CULongFromCKG(CKG value)
+        {
+            return new CULong(checked((uint)value));
+        }
+
+        /// <summary>
         /// Converts UInt32 to CKG
         /// </summary>
         /// <param name="value">UInt32 that should be converted</param>
@@ -277,6 +309,16 @@ namespace Net.Pkcs11Interop.Common
         }
 
         /// <summary>
+        /// Converts CKK to CULong
+        /// </summary>
+        /// <param name="value">CKK that should be converted</param>
+        /// <returns>CULong with value from CKK</returns>
+        public static CULong CULongFromCKK(CKK value)
+        {
+            return new CULong(checked((uint)value));
+        }
+
+        /// <summary>
         /// Converts UInt32 to CKK
         /// </summary>
         /// <param name="value">UInt32 that should be converted</param>
@@ -321,6 +363,16 @@ namespace Net.Pkcs11Interop.Common
         }
 
         /// <summary>
+        /// Converts CKM to CULong
+        /// </summary>
+        /// <param name="value">CKM that should be converted</param>
+        /// <returns>CULong with value from CKM</returns>
+        public static CULong CULongFromCKM(CKM value)
+        {
+            return new CULong(checked((uint)value));
+        }
+
+        /// <summary>
         /// Converts UInt32 to CKM
         /// </summary>
         /// <param name="value">UInt32 that should be converted</param>
@@ -338,6 +390,16 @@ namespace Net.Pkcs11Interop.Common
         public static CKM UInt64ToCKM(UInt64 value)
         {
             return (CKM)Convert.ToUInt32(value);
+        }
+
+        /// <summary>
+        /// Converts CULong to CKM
+        /// </summary>
+        /// <param name="value">CULong that should be converted</param>
+        /// <returns>CKM with CULong value</returns>
+        public static CKM CULongToCKM(CULong value)
+        {
+            return (CKM)checked((uint)value.Value);
         }
 
         #endregion
@@ -409,6 +471,16 @@ namespace Net.Pkcs11Interop.Common
         }
 
         /// <summary>
+        /// Converts CKO to CULong
+        /// </summary>
+        /// <param name="value">CKO that should be converted</param>
+        /// <returns>CULong with value from CKO</returns>
+        public static CULong CULongFromCKO(CKO value)
+        {
+            return new CULong(checked((uint)value));
+        }
+
+        /// <summary>
         /// Converts UInt32 to CKO
         /// </summary>
         /// <param name="value">UInt32 that should be converted</param>
@@ -426,6 +498,16 @@ namespace Net.Pkcs11Interop.Common
         public static CKO UInt64ToCKO(UInt64 value)
         {
             return (CKO)Convert.ToUInt32(value);
+        }
+
+        /// <summary>
+        /// Converts CULong to CKO
+        /// </summary>
+        /// <param name="value">CULong that should be converted</param>
+        /// <returns>CKO with CULong value</returns>
+        public static CKO CULongToCKO(CULong value)
+        {
+            return (CKO)checked((uint)value.Value);
         }
 
         #endregion
@@ -516,6 +598,16 @@ namespace Net.Pkcs11Interop.Common
             return (CKR)Convert.ToUInt32(value);
         }
 
+        /// <summary>
+        /// Converts CULong to CKR
+        /// </summary>
+        /// <param name="value">CULong that should be converted</param>
+        /// <returns>CKR with CULong value</returns>
+        public static CKR CULongToCKR(CULong value)
+        {
+            return (CKR)checked((uint)value.Value);
+        }
+
         #endregion
 
         #region CKS
@@ -585,6 +677,16 @@ namespace Net.Pkcs11Interop.Common
         }
 
         /// <summary>
+        /// Converts CKU to CULong
+        /// </summary>
+        /// <param name="value">CKU that should be converted</param>
+        /// <returns>CULong with value from CKU</returns>
+        public static CULong CULongFromCKU(CKU value)
+        {
+            return new CULong(checked((uint)value));
+        }
+
+        /// <summary>
         /// Converts UInt32 to CKU
         /// </summary>
         /// <param name="value">UInt32 that should be converted</param>
@@ -646,6 +748,16 @@ namespace Net.Pkcs11Interop.Common
         public static Int32 UInt64ToInt32(UInt64 value)
         {
             return Convert.ToInt32(value);
+        }
+
+        /// <summary>
+        /// Converts CULong to Int32
+        /// </summary>
+        /// <param name="value">CULong that should be converted</param>
+        /// <returns>Int32 with CULong value</returns>
+        public static Int32 CULongToInt32(CULong value)
+        {
+            return checked((int)value.Value);
         }
 
         #endregion
@@ -717,6 +829,16 @@ namespace Net.Pkcs11Interop.Common
         }
 
         /// <summary>
+        /// Converts CULong to UInt64
+        /// </summary>
+        /// <param name="value">CULong that should be converted</param>
+        /// <returns>UInt64 with value from CULong</returns>
+        public static UInt64 UInt64FromCULong(CULong value)
+        {
+            return value.Value;
+        }
+
+        /// <summary>
         /// Converts UInt32 to UInt64
         /// </summary>
         /// <param name="value">UInt32 that should be converted</param>
@@ -734,6 +856,50 @@ namespace Net.Pkcs11Interop.Common
         public static UInt64 UInt64ToUInt64(UInt64 value)
         {
             return Convert.ToUInt64(value);
+        }
+
+        #endregion
+
+        #region CULong
+
+        /// <summary>
+        /// Converts Int32 to CULong
+        /// </summary>
+        /// <param name="value">Int32 that should be converted</param>
+        /// <returns>CULong with value from Int32</returns>
+        public static CULong CULongFromInt32(Int32 value)
+        {
+            return new CULong(checked((uint)value));
+        }
+
+        /// <summary>
+        /// Converts UInt32 to CULong
+        /// </summary>
+        /// <param name="value">UInt32 that should be converted</param>
+        /// <returns>CULong with value from UInt32</returns>
+        public static CULong CULongFromUInt32(UInt32 value)
+        {
+            return new CULong(value);
+        }
+
+        /// <summary>
+        /// Converts UInt64 to CULong
+        /// </summary>
+        /// <param name="value">UInt64 that should be converted</param>
+        /// <returns>CULong with value from UInt64</returns>
+        public static CULong CULongFromUInt64(UInt64 value)
+        {
+            return new CULong(checked((nuint)value));
+        }
+
+        /// <summary>
+        /// Converts CULong to UInt64
+        /// </summary>
+        /// <param name="value">CULong that should be converted</param>
+        /// <returns>UInt64 with CULong value</returns>
+        public static UInt64 CULongToUInt64(CULong value)
+        {
+            return value.Value;
         }
 
         #endregion
@@ -761,6 +927,16 @@ namespace Net.Pkcs11Interop.Common
         }
 
         /// <summary>
+        /// Converts CULong? to UInt64?
+        /// </summary>
+        /// <param name="value">CULong? that should be converted</param>
+        /// <returns>UInt64? with value from CULong?</returns>
+        public static UInt64? UInt64FromCULong(CULong? value)
+        {
+            return (value == null) ? null : (UInt64?)UInt64FromCULong(value.Value);
+        }
+
+        /// <summary>
         /// Converts UInt32 to UInt64
         /// </summary>
         /// <param name="value">UInt32 that should be converted</param>
@@ -779,6 +955,17 @@ namespace Net.Pkcs11Interop.Common
         {
             return (value == null) ? null : (UInt64?)UInt64ToUInt64(value.Value);
         }
+
+        /// <summary>
+        /// Converts UInt64 to CULong
+        /// </summary>
+        /// <param name="value">UInt64 that should be converted</param>
+        /// <returns>CULong with value from UInt64</returns>
+        public static CULong? CULongFromUInt64(UInt64? value)
+        {
+            return (value == null) ? null : CULongFromUInt64(value.Value);
+        }
+
 
         #endregion
 
@@ -811,6 +998,18 @@ namespace Net.Pkcs11Interop.Common
         }
 
         /// <summary>
+        /// Converts byte array to CULong
+        /// </summary>
+        /// <param name='value'>Byte array that should be converted</param>
+        /// <returns>CULong with value from byte array</returns>
+        public static CULong CULongFromBytes(byte[] value)
+        {
+            if ((value == null) || (value.Length != Unsafe.SizeOf<CULong>()))
+                throw new Exception("Unable to convert bytes to CULong");
+            return MemoryMarshal.Read<CULong>(value);
+        }
+
+        /// <summary>
         /// Converts UInt32 to byte array
         /// </summary>
         /// <param name='value'>UInt32 that should be converted</param>
@@ -840,6 +1039,16 @@ namespace Net.Pkcs11Interop.Common
                 throw new Exception(string.Format("Unmanaged size of UInt64 ({0}) does not match the length of produced byte array ({1})", unmanagedSize, bytes.Length));
 
             return bytes;
+        }
+
+        /// <summary>
+        /// Converts CULong to byte array
+        /// </summary>
+        /// <param name='value'>CULong that should be converted</param>
+        /// <returns>Byte array with CULong value</returns>
+        public static byte[] CULongToBytes(CULong value)
+        {
+            return MemoryMarshal.AsBytes(MemoryMarshal.CreateReadOnlySpan(ref value, 1)).ToArray();
         }
 
         #endregion

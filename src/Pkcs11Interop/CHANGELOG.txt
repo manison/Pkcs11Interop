@@ -1,4 +1,7 @@
-Pkcs11Interop 6.0.0 (xxxx-xx-xx)
+Pkcs11Interop 6.1.0 (xxxx-xx-xx)
+ - Migrate to using CULong
+
+Pkcs11Interop 6.0.0 (2026-11-24)
  - Target .NET 10 only
  - Migrate to using NativeLibrary
 

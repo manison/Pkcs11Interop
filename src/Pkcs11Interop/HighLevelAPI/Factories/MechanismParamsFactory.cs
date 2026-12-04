@@ -42,20 +42,10 @@ namespace Net.Pkcs11Interop.HighLevelAPI.Factories
         /// </summary>
         public MechanismParamsFactory()
         {
-            if (Platform.NativeULongSize == 4)
-            {
-                if (Platform.StructPackingSize == 0)
-                    _factory = new HighLevelAPI40.Factories.MechanismParamsFactory();
-                else
-                    _factory = new HighLevelAPI41.Factories.MechanismParamsFactory();
-            }
+            if (Platform.StructPackingSize == 0)
+                _factory = new HighLevelAPI0.Factories.MechanismParamsFactory();
             else
-            {
-                if (Platform.StructPackingSize == 0)
-                    _factory = new HighLevelAPI80.Factories.MechanismParamsFactory();
-                else
-                    _factory = new HighLevelAPI81.Factories.MechanismParamsFactory();
-            }
+                _factory = new HighLevelAPI1.Factories.MechanismParamsFactory();
         }
 
         /// <summary>

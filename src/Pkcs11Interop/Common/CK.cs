@@ -20,6 +20,7 @@
  */
 
 using System;
+using System.Runtime.InteropServices;
 
 // Note: Code in this file is maintained manually.
 
@@ -34,6 +35,11 @@ namespace Net.Pkcs11Interop.Common
         /// The following value is always invalid if used as a session handle or object handle
         /// </summary>
         public const uint CK_INVALID_HANDLE = 0;
+
+        /// <summary>
+        /// The following value is always invalid if used as a session handle or object handle
+        /// </summary>
+        internal static readonly CULong CK_INVALID_HANDLE_CULong = new CULong(0);
 
         /// <summary>
         /// Token and/or library is unable or unwilling to provide information

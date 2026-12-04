@@ -42,20 +42,10 @@ namespace Net.Pkcs11Interop.HighLevelAPI.Factories
         /// </summary>
         public ObjectAttributeFactory()
         {
-            if (Platform.NativeULongSize == 4)
-            {
-                if (Platform.StructPackingSize == 0)
-                    _factory = new HighLevelAPI40.Factories.ObjectAttributeFactory();
-                else
-                    _factory = new HighLevelAPI41.Factories.ObjectAttributeFactory();
-            }
+            if (Platform.StructPackingSize == 0)
+                _factory = new HighLevelAPI0.Factories.ObjectAttributeFactory();
             else
-            {
-                if (Platform.StructPackingSize == 0)
-                    _factory = new HighLevelAPI80.Factories.ObjectAttributeFactory();
-                else
-                    _factory = new HighLevelAPI81.Factories.ObjectAttributeFactory();
-            }
+                _factory = new HighLevelAPI1.Factories.ObjectAttributeFactory();
         }
 
         /// <summary>

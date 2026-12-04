@@ -40,20 +40,10 @@ namespace Net.Pkcs11Interop.HighLevelAPI.Factories
         /// </summary>
         public SlotFactory()
         {
-            if (Platform.NativeULongSize == 4)
-            {
-                if (Platform.StructPackingSize == 0)
-                    _factory = new HighLevelAPI40.Factories.SlotFactory();
-                else
-                    _factory = new HighLevelAPI41.Factories.SlotFactory();
-            }
+            if (Platform.StructPackingSize == 0)
+                _factory = new HighLevelAPI0.Factories.SlotFactory();
             else
-            {
-                if (Platform.StructPackingSize == 0)
-                    _factory = new HighLevelAPI80.Factories.SlotFactory();
-                else
-                    _factory = new HighLevelAPI81.Factories.SlotFactory();
-            }
+                _factory = new HighLevelAPI1.Factories.SlotFactory();
         }
 
         /// <summary>

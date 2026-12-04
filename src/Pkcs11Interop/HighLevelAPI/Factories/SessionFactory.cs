@@ -40,20 +40,10 @@ namespace Net.Pkcs11Interop.HighLevelAPI.Factories
         /// </summary>
         public SessionFactory()
         {
-            if (Platform.NativeULongSize == 4)
-            {
-                if (Platform.StructPackingSize == 0)
-                    _factory = new HighLevelAPI40.Factories.SessionFactory();
-                else
-                    _factory = new HighLevelAPI41.Factories.SessionFactory();
-            }
+            if (Platform.StructPackingSize == 0)
+                _factory = new HighLevelAPI0.Factories.SessionFactory();
             else
-            {
-                if (Platform.StructPackingSize == 0)
-                    _factory = new HighLevelAPI80.Factories.SessionFactory();
-                else
-                    _factory = new HighLevelAPI81.Factories.SessionFactory();
-            }
+                _factory = new HighLevelAPI1.Factories.SessionFactory();
         }
 
         /// <summary>
