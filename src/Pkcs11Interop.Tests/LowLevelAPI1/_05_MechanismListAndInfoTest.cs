@@ -20,6 +20,7 @@
  */
 
 using System;
+using System.Linq;
 using System.Runtime.InteropServices;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI1;
@@ -69,7 +70,12 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
                 rv = pkcs11Library.C_GetMechanismList(slotId, mechanismList, ref mechanismCount);
                 if (rv != CKR.CKR_OK)
                     Assert.Fail(rv.ToString());
-                
+
+                // Unfortunately, zero is valid mechanism (CKM_RSA_PKCS_KEY_PAIR_GEN).
+                // However if we have array full of zeroes, something went bad...
+                bool hasNonZeroMechanism = mechanismList.Any(ckm => (uint)ckm != 0);
+                Assert.IsTrue(hasNonZeroMechanism);
+
                 // Analyze first supported mechanism
                 CK_MECHANISM_INFO mechanismInfo = new CK_MECHANISM_INFO();
                 rv = pkcs11Library.C_GetMechanismInfo(slotId, mechanismList[0], ref mechanismInfo);
