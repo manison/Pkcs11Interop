@@ -29,6 +29,25 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
 {
     #region Delegate definitions
 
+    // CULong C_Encrypt(CULong session, byte[] data, CULong dataLen, byte[] encryptedData, ref CULong encryptedDataLen);
+    using unsafe C_EncryptPointer = delegate* unmanaged[Cdecl]<CULong, byte*, CULong, byte*, ref CULong, CULong>;
+
+    // CULong C_EncryptUpdate(CULong session, byte[] part, CULong partLen, byte[] encryptedPart, ref CULong encryptedPartLen);
+    using unsafe C_EncryptUpdatePointer = delegate* unmanaged[Cdecl]<CULong, byte*, CULong, byte*, ref CULong, CULong>;
+
+    // CULong C_EncryptFinal(CULong session, byte[] lastEncryptedPart, ref CULong lastEncryptedPartLen)
+    using unsafe C_EncryptFinalPointer = delegate* unmanaged[Cdecl]<CULong, byte*, ref CULong, CULong>;
+
+    // CULong C_Decrypt(CULong session, byte[] encryptedData, CULong encryptedDataLen, byte[] data, ref CULong dataLen)
+    using unsafe C_DecryptPointer = delegate* unmanaged[Cdecl]<CULong, byte*, CULong, byte*, ref CULong, CULong>;
+
+    // CULong C_DecryptUpdate(CULong session, byte[] encryptedPart, CULong encryptedPartLen, byte[] part, ref CULong partLen)
+    using unsafe C_DecryptUpdatePointer = delegate* unmanaged[Cdecl]<CULong, byte*, CULong, byte*, ref CULong, CULong>;
+
+    // CULong C_DecryptFinal(CULong session, byte[] lastPart, ref CULong lastPartLen)
+    using unsafe C_DecryptFinalPointer = delegate* unmanaged[Cdecl]<CULong, byte*, ref CULong, CULong>;
+
+
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate CULong C_InitializeDelegate(CK_C_INITIALIZE_ARGS initArgs);
     
@@ -118,28 +137,10 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
     
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate CULong C_EncryptInitDelegate(CULong session, ref CK_MECHANISM mechanism, CULong key);
-    
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    internal delegate CULong C_EncryptDelegate(CULong session, byte[] data, CULong dataLen, byte[] encryptedData, ref CULong encryptedDataLen);
-    
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    internal delegate CULong C_EncryptUpdateDelegate(CULong session, byte[] part, CULong partLen, byte[] encryptedPart, ref CULong encryptedPartLen);
-    
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    internal delegate CULong C_EncryptFinalDelegate(CULong session, byte[] lastEncryptedPart, ref CULong lastEncryptedPartLen);
-    
+
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate CULong C_DecryptInitDelegate(CULong session, ref CK_MECHANISM mechanism, CULong key);
-    
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    internal delegate CULong C_DecryptDelegate(CULong session, byte[] encryptedData, CULong encryptedDataLen, byte[] data, ref CULong dataLen);
-    
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    internal delegate CULong C_DecryptUpdateDelegate(CULong session, byte[] encryptedPart, CULong encryptedPartLen, byte[] part, ref CULong partLen);
-    
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    internal delegate CULong C_DecryptFinalDelegate(CULong session, byte[] lastPart, ref CULong lastPartLen);
-    
+
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate CULong C_DigestInitDelegate(CULong session, ref CK_MECHANISM mechanism);
     
@@ -393,19 +394,19 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
         internal C_EncryptInitDelegate C_EncryptInit = null;
 
         /// <summary>
-        /// Delegate for C_Encrypt
+        /// Pointer for C_Encrypt
         /// </summary>
-        internal C_EncryptDelegate C_Encrypt = null;
+        unsafe internal C_EncryptPointer C_Encrypt = null;
 
         /// <summary>
-        /// Delegate for C_EncryptUpdate
+        /// Pointer for C_EncryptUpdate
         /// </summary>
-        internal C_EncryptUpdateDelegate C_EncryptUpdate = null;
+        unsafe internal C_EncryptUpdatePointer C_EncryptUpdate = null;
 
         /// <summary>
-        /// Delegate for C_EncryptFinal
+        /// Pointer for C_EncryptFinal
         /// </summary>
-        internal C_EncryptFinalDelegate C_EncryptFinal = null;
+        unsafe internal C_EncryptFinalPointer C_EncryptFinal = null;
 
         /// <summary>
         /// Delegate for C_DecryptInit
@@ -413,19 +414,19 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
         internal C_DecryptInitDelegate C_DecryptInit = null;
 
         /// <summary>
-        /// Delegate for C_Decrypt
+        /// Pointer for C_Decrypt
         /// </summary>
-        internal C_DecryptDelegate C_Decrypt = null;
+        unsafe internal C_DecryptPointer C_Decrypt = null;
 
         /// <summary>
-        /// Delegate for C_DecryptUpdate
+        /// Pointer for C_DecryptUpdate
         /// </summary>
-        internal C_DecryptUpdateDelegate C_DecryptUpdate = null;
+        unsafe internal C_DecryptUpdatePointer C_DecryptUpdate = null;
 
         /// <summary>
-        /// Delegate for C_DecryptFinal
+        /// Pointer for C_DecryptFinal
         /// </summary>
-        internal C_DecryptFinalDelegate C_DecryptFinal = null;
+        unsafe internal C_DecryptFinalPointer C_DecryptFinal = null;
 
         /// <summary>
         /// Delegate for C_DigestInit
@@ -737,13 +738,19 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
             C_FindObjects = UnmanagedLibrary.GetDelegateForFunctionPointer<C_FindObjectsDelegate>(ckFunctionList.C_FindObjects);
             C_FindObjectsFinal = UnmanagedLibrary.GetDelegateForFunctionPointer<C_FindObjectsFinalDelegate>(ckFunctionList.C_FindObjectsFinal);
             C_EncryptInit = UnmanagedLibrary.GetDelegateForFunctionPointer<C_EncryptInitDelegate>(ckFunctionList.C_EncryptInit);
-            C_Encrypt = UnmanagedLibrary.GetDelegateForFunctionPointer<C_EncryptDelegate>(ckFunctionList.C_Encrypt);
-            C_EncryptUpdate = UnmanagedLibrary.GetDelegateForFunctionPointer<C_EncryptUpdateDelegate>(ckFunctionList.C_EncryptUpdate);
-            C_EncryptFinal = UnmanagedLibrary.GetDelegateForFunctionPointer<C_EncryptFinalDelegate>(ckFunctionList.C_EncryptFinal);
+            unsafe
+            {
+                C_Encrypt = (C_EncryptPointer)ckFunctionList.C_Encrypt;
+                C_EncryptUpdate = (C_EncryptUpdatePointer)ckFunctionList.C_EncryptUpdate;
+                C_EncryptFinal = (C_EncryptFinalPointer)ckFunctionList.C_EncryptFinal;
+            }
             C_DecryptInit = UnmanagedLibrary.GetDelegateForFunctionPointer<C_DecryptInitDelegate>(ckFunctionList.C_DecryptInit);
-            C_Decrypt = UnmanagedLibrary.GetDelegateForFunctionPointer<C_DecryptDelegate>(ckFunctionList.C_Decrypt);
-            C_DecryptUpdate = UnmanagedLibrary.GetDelegateForFunctionPointer<C_DecryptUpdateDelegate>(ckFunctionList.C_DecryptUpdate);
-            C_DecryptFinal = UnmanagedLibrary.GetDelegateForFunctionPointer<C_DecryptFinalDelegate>(ckFunctionList.C_DecryptFinal);
+            unsafe
+            {
+                C_Decrypt = (C_DecryptPointer)ckFunctionList.C_Decrypt;
+                C_DecryptUpdate = (C_DecryptUpdatePointer)(ckFunctionList.C_DecryptUpdate);
+                C_DecryptFinal = (C_DecryptFinalPointer)(ckFunctionList.C_DecryptFinal);
+            }
             C_DigestInit = UnmanagedLibrary.GetDelegateForFunctionPointer<C_DigestInitDelegate>(ckFunctionList.C_DigestInit);
             C_Digest = UnmanagedLibrary.GetDelegateForFunctionPointer<C_DigestDelegate>(ckFunctionList.C_Digest);
             C_DigestUpdate = UnmanagedLibrary.GetDelegateForFunctionPointer<C_DigestUpdateDelegate>(ckFunctionList.C_DigestUpdate);
