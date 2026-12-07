@@ -58,6 +58,14 @@ namespace Net.Pkcs11Interop.HighLevelAPI
         }
 
         /// <summary>
+        /// Provides access to the low level library.
+        /// </summary>
+        LowLevelPkcs11Library LowLevelPkcs11Library
+        {
+            get;
+        }
+
+        /// <summary>
         /// Closes a session between an application and a token
         /// </summary>
         void CloseSession();

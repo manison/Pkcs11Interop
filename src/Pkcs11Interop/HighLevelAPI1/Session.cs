@@ -71,6 +71,9 @@ namespace Net.Pkcs11Interop.HighLevelAPI1
         /// </summary>
         protected LowLevelAPI1.Pkcs11Library _pkcs11Library = null;
 
+        /// <inheritdoc cref="ISession.LowLevelPkcs11Library"/>
+        public LowLevelPkcs11Library LowLevelPkcs11Library => _pkcs11Library;
+
         /// <summary>
         /// PKCS#11 handle of session
         /// </summary>
