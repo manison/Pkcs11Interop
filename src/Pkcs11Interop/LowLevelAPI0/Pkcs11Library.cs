@@ -20,6 +20,7 @@
  */
 
 using System;
+using System.Net.Security;
 using System.Runtime.InteropServices;
 using Net.Pkcs11Interop.Common;
 
@@ -609,12 +610,27 @@ namespace Net.Pkcs11Interop.LowLevelAPI0
         /// </param>
         /// <param name="encryptedDataLen">Location that holds the length in bytes of the encrypted data</param>
         /// <returns>CKR_ARGUMENTS_BAD, CKR_BUFFER_TOO_SMALL, CKR_CRYPTOKI_NOT_INITIALIZED, CKR_DATA_INVALID, CKR_DATA_LEN_RANGE, CKR_DEVICE_ERROR, CKR_DEVICE_MEMORY, CKR_DEVICE_REMOVED, CKR_FUNCTION_CANCELED, CKR_FUNCTION_FAILED, CKR_GENERAL_ERROR, CKR_HOST_MEMORY, CKR_OK, CKR_OPERATION_NOT_INITIALIZED, CKR_SESSION_CLOSED, CKR_SESSION_HANDLE_INVALID</returns>
-        public CKR C_Encrypt(CULong session, byte[] data, CULong dataLen, byte[] encryptedData, ref CULong encryptedDataLen)
+        public CKR C_Encrypt(CULong session, ReadOnlySpan<byte> data, CULong dataLen, Memory<byte>? encryptedData, ref CULong encryptedDataLen)
         {
             if (this._disposed)
                 throw new ObjectDisposedException(this.GetType().FullName);
 
-            CULong rv = _delegates.C_Encrypt(session, data, dataLen, encryptedData, ref encryptedDataLen);
+            CULong rv;
+            unsafe
+            {
+                fixed (byte* dataPtr = data)
+                {
+                    if (encryptedData is null)
+                        rv = _delegates.C_Encrypt(session, UnmanagedMemory.FixNullMarshalPointer(dataPtr), dataLen, null, ref encryptedDataLen);
+                    else
+                    {
+                        fixed (byte *encryptedDataPtr = encryptedData.Value.Span)
+                        {
+                            rv = _delegates.C_Encrypt(session, UnmanagedMemory.FixNullMarshalPointer(dataPtr), dataLen, UnmanagedMemory.FixNullMarshalPointer(encryptedDataPtr), ref encryptedDataLen);
+                        }
+                    }
+                }
+            }
             return ConvertUtils.CULongToCKR(rv);
         }
 
@@ -630,12 +646,27 @@ namespace Net.Pkcs11Interop.LowLevelAPI0
         /// </param>
         /// <param name="encryptedPartLen">Location that holds the length in bytes of the encrypted data part</param>
         /// <returns>CKR_ARGUMENTS_BAD, CKR_BUFFER_TOO_SMALL, CKR_CRYPTOKI_NOT_INITIALIZED, CKR_DATA_LEN_RANGE, CKR_DEVICE_ERROR, CKR_DEVICE_MEMORY, CKR_DEVICE_REMOVED, CKR_FUNCTION_CANCELED, CKR_FUNCTION_FAILED, CKR_GENERAL_ERROR, CKR_HOST_MEMORY, CKR_OK, CKR_OPERATION_NOT_INITIALIZED, CKR_SESSION_CLOSED, CKR_SESSION_HANDLE_INVALID</returns>
-        public CKR C_EncryptUpdate(CULong session, byte[] part, CULong partLen, byte[] encryptedPart, ref CULong encryptedPartLen)
+        public CKR C_EncryptUpdate(CULong session, ReadOnlySpan<byte> part, CULong partLen, Memory<byte>? encryptedPart, ref CULong encryptedPartLen)
         {
             if (this._disposed)
                 throw new ObjectDisposedException(this.GetType().FullName);
 
-            CULong rv = _delegates.C_EncryptUpdate(session, part, partLen, encryptedPart, ref encryptedPartLen);
+            CULong rv;
+            unsafe
+            {
+                fixed (byte* partPtr = part)
+                {
+                    if (encryptedPart is null)
+                        rv = _delegates.C_EncryptUpdate(session, UnmanagedMemory.FixNullMarshalPointer(partPtr), partLen, null, ref encryptedPartLen);
+                    else
+                    {
+                        fixed (byte* encryptedPartPtr = encryptedPart.Value.Span)
+                        {
+                            rv = _delegates.C_EncryptUpdate(session, UnmanagedMemory.FixNullMarshalPointer(partPtr), partLen, UnmanagedMemory.FixNullMarshalPointer(encryptedPartPtr), ref encryptedPartLen);
+                        }
+                    }
+                }
+            }
             return ConvertUtils.CULongToCKR(rv);
         }
 
@@ -649,12 +680,24 @@ namespace Net.Pkcs11Interop.LowLevelAPI0
         /// </param>
         /// <param name="lastEncryptedPartLen">Location that holds the length of the last encrypted data part</param>
         /// <returns>CKR_ARGUMENTS_BAD, CKR_BUFFER_TOO_SMALL, CKR_CRYPTOKI_NOT_INITIALIZED, CKR_DATA_LEN_RANGE, CKR_DEVICE_ERROR, CKR_DEVICE_MEMORY, CKR_DEVICE_REMOVED, CKR_FUNCTION_CANCELED, CKR_FUNCTION_FAILED, CKR_GENERAL_ERROR, CKR_HOST_MEMORY, CKR_OK, CKR_OPERATION_NOT_INITIALIZED, CKR_SESSION_CLOSED, CKR_SESSION_HANDLE_INVALID</returns>
-        public CKR C_EncryptFinal(CULong session, byte[] lastEncryptedPart, ref CULong lastEncryptedPartLen)
+        public CKR C_EncryptFinal(CULong session, Memory<byte>? lastEncryptedPart, ref CULong lastEncryptedPartLen)
         {
             if (this._disposed)
                 throw new ObjectDisposedException(this.GetType().FullName);
 
-            CULong rv = _delegates.C_EncryptFinal(session, lastEncryptedPart, ref lastEncryptedPartLen);
+            CULong rv;
+            unsafe
+            {
+                if (lastEncryptedPart is null)
+                    rv = _delegates.C_EncryptFinal(session, null, ref lastEncryptedPartLen);
+                else
+                {
+                    fixed (byte* lastEncryptedPartPtr = lastEncryptedPart.Value.Span)
+                    {
+                        rv = _delegates.C_EncryptFinal(session, UnmanagedMemory.FixNullMarshalPointer(lastEncryptedPartPtr), ref lastEncryptedPartLen);
+                    }
+                }
+            }
             return ConvertUtils.CULongToCKR(rv);
         }
 
@@ -686,12 +729,27 @@ namespace Net.Pkcs11Interop.LowLevelAPI0
         /// </param>
         /// <param name="dataLen">Location that holds the length of the decrypted data</param>
         /// <returns>CKR_ARGUMENTS_BAD, CKR_BUFFER_TOO_SMALL, CKR_CRYPTOKI_NOT_INITIALIZED, CKR_DEVICE_ERROR, CKR_DEVICE_MEMORY, CKR_DEVICE_REMOVED, CKR_ENCRYPTED_DATA_INVALID, CKR_ENCRYPTED_DATA_LEN_RANGE, CKR_FUNCTION_CANCELED, CKR_FUNCTION_FAILED, CKR_GENERAL_ERROR, CKR_HOST_MEMORY, CKR_OK, CKR_OPERATION_NOT_INITIALIZED, CKR_SESSION_CLOSED, CKR_SESSION_HANDLE_INVALID, CKR_USER_NOT_LOGGED_IN</returns>
-        public CKR C_Decrypt(CULong session, byte[] encryptedData, CULong encryptedDataLen, byte[] data, ref CULong dataLen)
+        public CKR C_Decrypt(CULong session, ReadOnlySpan<byte> encryptedData, CULong encryptedDataLen, Memory<byte>? data, ref CULong dataLen)
         {
             if (this._disposed)
                 throw new ObjectDisposedException(this.GetType().FullName);
 
-            CULong rv = _delegates.C_Decrypt(session, encryptedData, encryptedDataLen, data, ref dataLen);
+            CULong rv;
+            unsafe
+            {
+                fixed (byte* encryptedDataPtr = encryptedData)
+                {
+                    if (data is null)
+                        rv = _delegates.C_Decrypt(session, UnmanagedMemory.FixNullMarshalPointer(encryptedDataPtr), encryptedDataLen, null, ref dataLen);
+                    else
+                    {
+                        fixed (byte* dataPtr = data.Value.Span)
+                        {
+                            rv = _delegates.C_Decrypt(session, UnmanagedMemory.FixNullMarshalPointer(encryptedDataPtr), encryptedDataLen, UnmanagedMemory.FixNullMarshalPointer(dataPtr), ref dataLen);
+                        }
+                    }
+                }
+            }
             return ConvertUtils.CULongToCKR(rv);
         }
 
@@ -707,12 +765,27 @@ namespace Net.Pkcs11Interop.LowLevelAPI0
         /// </param>
         /// <param name="partLen">Location that holds the length of the decrypted data part</param>
         /// <returns>CKR_ARGUMENTS_BAD, CKR_BUFFER_TOO_SMALL, CKR_CRYPTOKI_NOT_INITIALIZED, CKR_DEVICE_ERROR, CKR_DEVICE_MEMORY, CKR_DEVICE_REMOVED, CKR_ENCRYPTED_DATA_INVALID, CKR_ENCRYPTED_DATA_LEN_RANGE, CKR_FUNCTION_CANCELED, CKR_FUNCTION_FAILED, CKR_GENERAL_ERROR, CKR_HOST_MEMORY, CKR_OK, CKR_OPERATION_NOT_INITIALIZED, CKR_SESSION_CLOSED, CKR_SESSION_HANDLE_INVALID, CKR_USER_NOT_LOGGED_IN</returns>
-        public CKR C_DecryptUpdate(CULong session, byte[] encryptedPart, CULong encryptedPartLen, byte[] part, ref CULong partLen)
+        public CKR C_DecryptUpdate(CULong session, ReadOnlySpan<byte> encryptedPart, CULong encryptedPartLen, Memory<byte>? part, ref CULong partLen)
         {
             if (this._disposed)
                 throw new ObjectDisposedException(this.GetType().FullName);
 
-            CULong rv = _delegates.C_DecryptUpdate(session, encryptedPart, encryptedPartLen, part, ref partLen);
+            CULong rv;
+            unsafe
+            {
+                fixed (byte* encryptedPartPtr = encryptedPart)
+                {
+                    if (part is null)
+                        rv = _delegates.C_DecryptUpdate(session, UnmanagedMemory.FixNullMarshalPointer(encryptedPartPtr), encryptedPartLen, null, ref partLen);
+                    else
+                    {
+                        fixed (byte* partPtr = part.Value.Span)
+                        {
+                            rv = _delegates.C_DecryptUpdate(session, UnmanagedMemory.FixNullMarshalPointer(encryptedPartPtr), encryptedPartLen, UnmanagedMemory.FixNullMarshalPointer(partPtr), ref partLen);
+                        }
+                    }
+                }
+            }
             return ConvertUtils.CULongToCKR(rv);
         }
 
@@ -726,12 +799,24 @@ namespace Net.Pkcs11Interop.LowLevelAPI0
         /// </param>
         /// <param name="lastPartLen">Location that holds the length of the last decrypted data part</param>
         /// <returns>CKR_ARGUMENTS_BAD, CKR_BUFFER_TOO_SMALL, CKR_CRYPTOKI_NOT_INITIALIZED, CKR_DEVICE_ERROR, CKR_DEVICE_MEMORY, CKR_DEVICE_REMOVED, CKR_ENCRYPTED_DATA_INVALID, CKR_ENCRYPTED_DATA_LEN_RANGE, CKR_FUNCTION_CANCELED, CKR_FUNCTION_FAILED, CKR_GENERAL_ERROR, CKR_HOST_MEMORY, CKR_OK, CKR_OPERATION_NOT_INITIALIZED, CKR_SESSION_CLOSED, CKR_SESSION_HANDLE_INVALID, CKR_USER_NOT_LOGGED_IN</returns>
-        public CKR C_DecryptFinal(CULong session, byte[] lastPart, ref CULong lastPartLen)
+        public CKR C_DecryptFinal(CULong session, Memory<byte>? lastPart, ref CULong lastPartLen)
         {
             if (this._disposed)
                 throw new ObjectDisposedException(this.GetType().FullName);
 
-            CULong rv = _delegates.C_DecryptFinal(session, lastPart, ref lastPartLen);
+            CULong rv;
+            unsafe
+            {
+                if (lastPart is null)
+                    rv = _delegates.C_DecryptFinal(session, null, ref lastPartLen);
+                else
+                {
+                    fixed (byte* lastPartPtr = lastPart.Value.Span)
+                    {
+                        rv = _delegates.C_DecryptFinal(session, UnmanagedMemory.FixNullMarshalPointer(lastPartPtr), ref lastPartLen);
+                    }
+                }
+            }
             return ConvertUtils.CULongToCKR(rv);
         }
 

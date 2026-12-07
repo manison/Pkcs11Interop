@@ -232,5 +232,20 @@ namespace Net.Pkcs11Interop.Common
 
             Marshal.PtrToStructure(memory, structure);
         }
+
+        /// <summary>
+        /// Fixes pointer from pinned empty <see cref="Memory{T}"/> to a non-NULL value.
+        /// </summary>
+        /// <param name="ptr">Pointer retrieved by pinning <see cref="Memory{T}"/>.</param>
+        /// <returns>Returns original pointer for non-NULL sources. Returns artificial non-NULL pointer for NULL source pointer.</returns>
+        /// <remarks>
+        /// PKCS#11 interface distinguishes between <c>NULL</c> and non-<c>NULL</c> arguments. However .NET marshals empty <see cref="Memory{T}"/> as
+        /// NULL. To pass empty (non-<c>NULL</c>) buffers correctly to PKCS#11 this helper method
+        /// makes artificial pointer value for <c>NULL</c> pinned pointers.
+        /// </remarks>
+        unsafe internal static byte* FixNullMarshalPointer(byte* ptr)
+        {
+            return ptr == null ? (byte *)0xFFFF_FFF0 : ptr;
+        }
     }
 }
