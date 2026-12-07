@@ -163,14 +163,6 @@ namespace Net.Pkcs11Interop.Common
             {
                 return _nativeULongSize;
             }
-            set
-            {
-                if ((value != 4) && (value != 8))
-                    throw new ArgumentException();
-
-                // Automatic value detection can be overriden if needed
-                _nativeULongSize = value;
-            }
         }
 
         /// <summary>

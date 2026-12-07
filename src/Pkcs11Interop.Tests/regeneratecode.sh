@@ -13,4 +13,4 @@ for file in $files; do
 	sed -i -e 's/LowLevelAPI1/'"$API"'/g' $file
 	sed -i -e 's/Settings.InitArgs1/Settings.InitArgs0/' $file
 done
-sed -i -e 's/(Platform.NativeULongSize != 4 || Platform.StructPackingSize != 1)/(Platform.NativeULongSize != 4 || Platform.StructPackingSize != 0)/' ./$API/Helpers.cs
+sed -i -e 's/(Platform.StructPackingSize != 1)/(Platform.StructPackingSize != 0)/' ./$API/Helpers.cs

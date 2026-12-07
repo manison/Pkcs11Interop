@@ -39,7 +39,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// </summary>
         public static void CheckPlatform()
         {
-            if (Platform.NativeULongSize != 4 || Platform.StructPackingSize != 0)
+            if (Platform.StructPackingSize != 0)
                 Assert.Inconclusive("Test cannot be executed on this platform");
         }
 
