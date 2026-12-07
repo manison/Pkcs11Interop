@@ -23,7 +23,6 @@ using System;
 using System.Runtime.InteropServices;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI0;
-using NUnit.Framework;
 
 // Note: Code in this file is generated automatically.
 
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
     /// <summary>
     /// Pkcs11Library construct, dispose, initialize and finalize tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _01_InitializeTest
     {
         /// <summary>
         /// Basic construct and dispose test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicPkcs11DisposeTest()
         {
             Helpers.CheckPlatform();
@@ -55,7 +54,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Using statement test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_UsingPkcs11DisposeTest()
         {
             Helpers.CheckPlatform();
@@ -71,7 +70,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Example for single-threaded applications.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_SingleThreadedInitializeTest()
         {
             Helpers.CheckPlatform();
@@ -100,7 +99,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Example for multi-threaded applications.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _04_MultiThreadedInitializeTest()
         {
             Helpers.CheckPlatform();
@@ -131,7 +130,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Example for libraries that support C_GetFunctionList()
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _05_Pkcs11WithGetFunctionListTest()
         {
             Helpers.CheckPlatform();
@@ -152,7 +151,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Example for libraries that do not support C_GetFunctionList()
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _06_Pkcs11WithoutGetFunctionListTest()
         {
             Helpers.CheckPlatform();

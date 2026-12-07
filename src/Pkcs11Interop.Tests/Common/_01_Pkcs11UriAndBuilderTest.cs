@@ -22,7 +22,6 @@
 using System;
 using System.Collections.Generic;
 using Net.Pkcs11Interop.Common;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -31,7 +30,7 @@ namespace Net.Pkcs11Interop.Tests.Common
     /// <summary>
     /// Pkcs11Uri and Pkcs11UriBuilder tests with selfexplanatory names
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _01_Pkcs11UriAndBuilderTest
     {
         #region Private variables
@@ -50,7 +49,7 @@ namespace Net.Pkcs11Interop.Tests.Common
 
         #region General uri processing
 
-        [Test()]
+        [TestMethod]
         public void _001_NullUri()
         {
             string uri = null;
@@ -69,7 +68,7 @@ namespace Net.Pkcs11Interop.Tests.Common
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _002_EmptyUri()
         {
             string uri = string.Empty;
@@ -88,7 +87,7 @@ namespace Net.Pkcs11Interop.Tests.Common
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _003_HttpUri()
         {
             string uri = @"http://www.pkcs11interop.net/";
@@ -107,7 +106,7 @@ namespace Net.Pkcs11Interop.Tests.Common
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _004_StringWithoutUri()
         {
             string uri = @"foobar";
@@ -126,7 +125,7 @@ namespace Net.Pkcs11Interop.Tests.Common
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _005_UriWithoutAttributes()
         {
             string uri = @"pkcs11:";
@@ -161,7 +160,7 @@ namespace Net.Pkcs11Interop.Tests.Common
             Assert.IsTrue(pkcs11uri.PinSource == null);
         }
 
-        [Test()]
+        [TestMethod]
         public void _006_UriWithAllKnownAttributes()
         {
             string uri = @"pkcs11:";
@@ -220,7 +219,7 @@ namespace Net.Pkcs11Interop.Tests.Common
             Assert.IsTrue(pkcs11uri.PinSource == "bar");
         }
 
-        [Test()]
+        [TestMethod]
         public void _007_UriWithoutPathAttributes()
         {
             string uri = @"pkcs11:";
@@ -262,7 +261,7 @@ namespace Net.Pkcs11Interop.Tests.Common
             Assert.IsTrue(pkcs11uri.PinSource == "bar");
         }
 
-        [Test()]
+        [TestMethod]
         public void _008_UriWithoutQueryAttributes()
         {
             string uri = @"pkcs11:";
@@ -314,7 +313,7 @@ namespace Net.Pkcs11Interop.Tests.Common
             Assert.IsTrue(pkcs11uri.PinSource == null);
         }
 
-        [Test()]
+        [TestMethod]
         public void _009_UriWithEmptyQuery()
         {
             string uri = @"pkcs11:";
@@ -336,7 +335,7 @@ namespace Net.Pkcs11Interop.Tests.Common
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _010_PathAttributeWithoutEqualsChar()
         {
             string uri = @"pkcs11:library-manufacturer";
@@ -355,7 +354,7 @@ namespace Net.Pkcs11Interop.Tests.Common
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _011_QueryAttributeWithoutEqualsChar()
         {
             string uri = @"pkcs11:?pin-source";
@@ -378,7 +377,7 @@ namespace Net.Pkcs11Interop.Tests.Common
 
         #region Uri extraction
 
-        [Test()]
+        [TestMethod]
         public void _012_UriWithWhiteSpaces()
         {
             string uri = @"pkcs11:
@@ -416,7 +415,7 @@ type=private;object=foo;id=%62%61%72    ?    module-path=foo&module-name=bar&pin
             Assert.IsTrue(pkcs11uri.PinSource == "bar");
         }
 
-        [Test()]
+        [TestMethod]
         public void _013_UriEnclosedByAngleBrackets()
         {
             string uri = @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ut ipsum pretium,
@@ -460,7 +459,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.PinSource == "bar");
         }
 
-        [Test()]
+        [TestMethod]
         public void _014_UriEnclosedByQuotes()
         {
             string uri = @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ut ipsum pretium,
@@ -504,7 +503,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.PinSource == "bar");
         }
 
-        [Test()]
+        [TestMethod]
         public void _015_UnenclosedUri()
         {
             string uri = @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ut ipsum pretium,
@@ -540,7 +539,7 @@ sollicitudin bibendum.";
 
         #region Token
 
-        [Test()]
+        [TestMethod]
         public void _016_TokenWithValidValue()
         {
             string uri = @"pkcs11:token=" + _pk11PathChars + _pctEncodedUnicodeChar;
@@ -582,7 +581,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _017_TokenWithInvalidValue()
         {
             string uri = @"pkcs11:token=foobar" + _unicodeChar;
@@ -601,7 +600,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _018_TokenWithoutValue()
         {
             string uri = @"pkcs11:token=";
@@ -620,7 +619,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.Token == string.Empty);
         }
 
-        [Test()]
+        [TestMethod]
         public void _019_TokenWithMultipleValues()
         {
             string uri = @"pkcs11:token=foo;token=bar";
@@ -643,7 +642,7 @@ sollicitudin bibendum.";
 
         #region Manufacturer
         
-        [Test()]
+        [TestMethod]
         public void _020_ManufacturerWithValidValue()
         {
             string uri = @"pkcs11:manufacturer=" + _pk11PathChars + _pctEncodedUnicodeChar;
@@ -685,7 +684,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _021_ManufacturerWithInvalidValue()
         {
             string uri = @"pkcs11:manufacturer=foobar" + _unicodeChar;
@@ -704,7 +703,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _022_ManufacturerWithoutValue()
         {
             string uri = @"pkcs11:manufacturer=";
@@ -723,7 +722,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.Manufacturer == string.Empty);
         }
 
-        [Test()]
+        [TestMethod]
         public void _023_ManufacturerWithMultipleValues()
         {
             string uri = @"pkcs11:manufacturer=foo;manufacturer=bar";
@@ -746,7 +745,7 @@ sollicitudin bibendum.";
 
         #region Serial
 
-        [Test()]
+        [TestMethod]
         public void _024_SerialWithValidValue()
         {
             string uri = @"pkcs11:serial=" + _pk11PathChars + _pctEncodedUnicodeChar;
@@ -788,7 +787,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _025_SerialWithInvalidValue()
         {
             string uri = @"pkcs11:serial=foobar" + _unicodeChar;
@@ -807,7 +806,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _026_SerialWithoutValue()
         {
             string uri = @"pkcs11:serial=";
@@ -826,7 +825,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.Serial == string.Empty);
         }
 
-        [Test()]
+        [TestMethod]
         public void _027_SerialWithMultipleValues()
         {
             string uri = @"pkcs11:serial=foo;serial=bar";
@@ -849,7 +848,7 @@ sollicitudin bibendum.";
 
         #region Model
 
-        [Test()]
+        [TestMethod]
         public void _028_ModelWithValidValue()
         {
             string uri = @"pkcs11:model=" + _pk11PathChars + _pctEncodedUnicodeChar;
@@ -891,7 +890,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _029_ModelWithInvalidValue()
         {
             string uri = @"pkcs11:model=foobar" + _unicodeChar;
@@ -910,7 +909,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _030_ModelWithoutValue()
         {
             string uri = @"pkcs11:model=";
@@ -929,7 +928,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.Model == string.Empty);
         }
 
-        [Test()]
+        [TestMethod]
         public void _031_ModelWithMultipleValues()
         {
             string uri = @"pkcs11:model=foo;model=bar";
@@ -952,7 +951,7 @@ sollicitudin bibendum.";
         
         #region LibraryManufacturer
 
-        [Test()]
+        [TestMethod]
         public void _032_LibraryManufacturerWithValidValue()
         {
             string uri = @"pkcs11:library-manufacturer=" + _pk11PathChars + _pctEncodedUnicodeChar;
@@ -994,7 +993,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _033_LibraryManufacturerWithInvalidValue()
         {
             string uri = @"pkcs11:library-manufacturer=foobar" + _unicodeChar;
@@ -1013,7 +1012,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _034_LibraryManufacturerWithoutValue()
         {
             string uri = @"pkcs11:library-manufacturer=";
@@ -1032,7 +1031,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.LibraryManufacturer == string.Empty);
         }
 
-        [Test()]
+        [TestMethod]
         public void _035_LibraryManufacturerWithMultipleValues()
         {
             string uri = @"pkcs11:library-manufacturer=foo;library-manufacturer=bar";
@@ -1055,7 +1054,7 @@ sollicitudin bibendum.";
 
         #region LibraryDescription
 
-        [Test()]
+        [TestMethod]
         public void _036_LibraryDescriptionWithValidValue()
         {
             string uri = @"pkcs11:library-description=" + _pk11PathChars + _pctEncodedUnicodeChar;
@@ -1097,7 +1096,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _037_LibraryDescriptionWithInvalidValue()
         {
             string uri = @"pkcs11:library-description=foobar" + _unicodeChar;
@@ -1116,7 +1115,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _038_LibraryDescriptionWithoutValue()
         {
             string uri = @"pkcs11:library-description=";
@@ -1135,7 +1134,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.LibraryDescription == string.Empty);
         }
 
-        [Test()]
+        [TestMethod]
         public void _039_LibraryDescriptionWithMultipleValues()
         {
             string uri = @"pkcs11:library-description=foo;library-description=bar";
@@ -1158,7 +1157,7 @@ sollicitudin bibendum.";
 
         #region LibraryVersion
         
-        [Test()]
+        [TestMethod]
         public void _040_LibraryVersionWithValidValue()
         {
             // Note: The value of the library-version is checked regardless of the value of the checkLengths argument
@@ -1200,7 +1199,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _041_LibraryVersionWithInvalidValue()
         {
             string uri = @"pkcs11:library-version=x.y";
@@ -1229,7 +1228,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _042_LibraryVersionWithoutValue()
         {
             string uri = @"pkcs11:library-version=";
@@ -1258,7 +1257,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _043_LibraryVersionWithoutMajorPart()
         {
             string uri = @"pkcs11:library-version=.1";
@@ -1287,7 +1286,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _044_LibraryVersionWithoutMinorPart()
         {
             string uri = @"pkcs11:library-version=1";
@@ -1306,7 +1305,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.LibraryVersion == "1.0");
         }
 
-        [Test()]
+        [TestMethod]
         public void _045_LibraryVersionWithDotWithoutMinorPart()
         {
             string uri = @"pkcs11:library-version=1.";
@@ -1335,7 +1334,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _046_LibraryVersionWithTwoDots()
         {
             string uri = @"pkcs11:library-version=1.2.3";
@@ -1364,7 +1363,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _047_LibraryVersionWithMultipleValues()
         {
             string uri = @"pkcs11:library-version=1.0;library-version=2.0";
@@ -1387,7 +1386,7 @@ sollicitudin bibendum.";
 
         #region SlotManufacturer
 
-        [Test()]
+        [TestMethod]
         public void _048_SlotManufacturerWithValidValue()
         {
             string uri = @"pkcs11:slot-manufacturer=" + _pk11PathChars + _pctEncodedUnicodeChar;
@@ -1429,7 +1428,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _049_SlotManufacturerWithInvalidValue()
         {
             string uri = @"pkcs11:slot-manufacturer=foobar" + _unicodeChar;
@@ -1448,7 +1447,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _050_SlotManufacturerWithoutValue()
         {
             string uri = @"pkcs11:slot-manufacturer=";
@@ -1467,7 +1466,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.SlotManufacturer == string.Empty);
         }
 
-        [Test()]
+        [TestMethod]
         public void _051_SlotManufacturerWithMultipleValues()
         {
             string uri = @"pkcs11:slot-manufacturer=foo;slot-manufacturer=bar";
@@ -1490,7 +1489,7 @@ sollicitudin bibendum.";
 
         #region SlotDescription
 
-        [Test()]
+        [TestMethod]
         public void _052_SlotDescriptionWithValidValue()
         {
             string uri = @"pkcs11:slot-description=" + _pk11PathChars + _pctEncodedUnicodeChar;
@@ -1532,7 +1531,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _053_SlotDescriptionWithInvalidValue()
         {
             string uri = @"pkcs11:slot-description=foobar" + _unicodeChar;
@@ -1551,7 +1550,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _054_SlotDescriptionWithoutValue()
         {
             string uri = @"pkcs11:slot-description=";
@@ -1570,7 +1569,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.SlotDescription == string.Empty);
         }
 
-        [Test()]
+        [TestMethod]
         public void _055_SlotDescriptionWithMultipleValues()
         {
             string uri = @"pkcs11:slot-description=foo;slot-description=bar";
@@ -1593,7 +1592,7 @@ sollicitudin bibendum.";
 
         #region SlotId
 
-        [Test()]
+        [TestMethod]
         public void _056_SlotIdWithValidValue()
         {
             string uri = @"pkcs11:slot-id=18446744073709551615";
@@ -1625,7 +1624,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.SlotId == 18446744073709551615);
         }
 
-        [Test()]
+        [TestMethod]
         public void _057_SlotIdWithInvalidValue()
         {
             string uri = @"pkcs11:slot-id=foo";
@@ -1659,7 +1658,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _058_SlotIdWithoutValue()
         {
             string uri = @"pkcs11:slot-id=";
@@ -1678,7 +1677,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _059_SlotIdWithMultipleValues()
         {
             string uri = @"pkcs11:slot-id=1;slot-id=2";
@@ -1701,7 +1700,7 @@ sollicitudin bibendum.";
 
         #region Object
 
-        [Test()]
+        [TestMethod]
         public void _060_ObjectDescriptionWithValidValue()
         {
             string uri = @"pkcs11:object=" + _pk11PathChars + _pctEncodedUnicodeChar;
@@ -1733,7 +1732,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.Object == _pk11PathChars + _unicodeChar);
         }
 
-        [Test()]
+        [TestMethod]
         public void _061_ObjectWithInvalidValue()
         {
             string uri = @"pkcs11:object=foobar" + _unicodeChar;
@@ -1752,7 +1751,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _062_ObjectWithoutValue()
         {
             string uri = @"pkcs11:object=";
@@ -1771,7 +1770,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.Object == string.Empty);
         }
 
-        [Test()]
+        [TestMethod]
         public void _063_ObjectWithMultipleValues()
         {
             string uri = @"pkcs11:object=foo;object=bar";
@@ -1794,7 +1793,7 @@ sollicitudin bibendum.";
 
         #region Type
 
-        [Test()]
+        [TestMethod]
         public void _064_KnownTypes()
         {
             string[] uris = new string[]
@@ -1823,7 +1822,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _065_UnknownType()
         {
             string uri = @"pkcs11:type=otp";
@@ -1852,7 +1851,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _066_TypeWithoutValue()
         {
             string uri = @"pkcs11:type=";
@@ -1871,7 +1870,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _067_TypeWithMultipleValues()
         {
             string uri = @"pkcs11:type=public;type=private";
@@ -1894,7 +1893,7 @@ sollicitudin bibendum.";
 
         #region Id
 
-        [Test()]
+        [TestMethod]
         public void _068_IdWithValidValue()
         {
             string uri = @"pkcs11:id=" + _pk11PathChars + _pctEncodedUnicodeChar;
@@ -1938,7 +1937,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(Helpers.ByteArraysMatch(pkcs11uri.Id, ConvertUtils.Utf8StringToBytes(_pk11PathChars + _unicodeChar)));
         }
 
-        [Test()]
+        [TestMethod]
         public void _069_IdWithInvalidValue()
         {
             string uri = @"pkcs11:id=foobar" + _unicodeChar;
@@ -1957,7 +1956,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _070_IdWithInvalidFirstCharInPctEncoding()
         {
             string uri = @"pkcs11:id=%x1";
@@ -1976,7 +1975,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _071_IdWithInvalidSecondCharInPctEncoding()
         {
             string uri = @"pkcs11:id=%1x";
@@ -1995,7 +1994,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _072_IdWithMissingCharsInPctEncoding()
         {
             string uri = @"pkcs11:id=%";
@@ -2014,7 +2013,7 @@ sollicitudin bibendum.";
             }
         }
         
-        [Test()]
+        [TestMethod]
         public void _073_IdWithoutValue()
         {
             string uri = @"pkcs11:id=";
@@ -2033,7 +2032,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.Id != null && pkcs11uri.Id.Length == 0);
         }
 
-        [Test()]
+        [TestMethod]
         public void _074_IdWithMultipleValues()
         {
             string uri = @"pkcs11:id=%01%02%03;id=%04%05%06";
@@ -2056,7 +2055,7 @@ sollicitudin bibendum.";
 
         #region Unknown vendor specific path attribute
 
-        [Test()]
+        [TestMethod]
         public void _075_VendorSpecificPathAttributeWithIncompleteName()
         {
             string uri = @"pkcs11:=" + _pk11PathChars + _pctEncodedUnicodeChar;
@@ -2086,7 +2085,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _076_VendorSpecificPathAttributeWithInvalidName()
         {
             string uri = @"pkcs11:.=" + _pk11PathChars + _pctEncodedUnicodeChar;
@@ -2116,7 +2115,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _077_VendorSpecificPathAttributeWithValidNameAndValue()
         {
             string uri = @"pkcs11:" + _pk11VendorAttrNameChars + "=" + _pk11PathChars + _pctEncodedUnicodeChar;
@@ -2136,7 +2135,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.UnknownPathAttributes[_pk11VendorAttrNameChars] == _pk11PathChars + _unicodeChar);
         }
         
-        [Test()]
+        [TestMethod]
         public void _078_VendorSpecificPathAttributeWithInvalidValue()
         {
             string uri = @"pkcs11:vendor=foobar" + _unicodeChar;
@@ -2155,7 +2154,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _079_VendorSpecificPathAttributeWithoutValue()
         {
             string uri = @"pkcs11:vendor=";
@@ -2175,7 +2174,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.UnknownPathAttributes["vendor"] == string.Empty);
         }
 
-        [Test()]
+        [TestMethod]
         public void _080_VendorSpecificPathAttributeWithMultipleValues()
         {
             string uri = @"pkcs11:vendor=foo;vendor=bar";
@@ -2202,7 +2201,7 @@ sollicitudin bibendum.";
 
         #region PinSource
 
-        [Test()]
+        [TestMethod]
         public void _081_PinSourceWithValidValue()
         {
             string uri = @"pkcs11:?pin-source=" + _pk11QueryChars + _pctEncodedUnicodeChar;
@@ -2221,7 +2220,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.PinSource == _pk11QueryChars + _unicodeChar);
         }
 
-        [Test()]
+        [TestMethod]
         public void _082_PinSourceWithInvalidValue()
         {
             string uri = @"pkcs11:?pin-source=foobar" + _unicodeChar;
@@ -2240,7 +2239,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _083_PinSourceWithoutValue()
         {
             string uri = @"pkcs11:?pin-source=";
@@ -2259,7 +2258,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.PinSource == string.Empty);
         }
 
-        [Test()]
+        [TestMethod]
         public void _084_PinSourceWithMultipleValues()
         {
             string uri = @"pkcs11:?pin-source=foo&pin-source=bar";
@@ -2282,7 +2281,7 @@ sollicitudin bibendum.";
 
         #region PinValue
 
-        [Test()]
+        [TestMethod]
         public void _085_PinValueWithValidValue()
         {
             string uri = @"pkcs11:?pin-value=" + _pk11QueryChars + _pctEncodedUnicodeChar;
@@ -2301,7 +2300,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.PinValue == _pk11QueryChars + _unicodeChar);
         }
 
-        [Test()]
+        [TestMethod]
         public void _086_PinValueWithInvalidValue()
         {
             string uri = @"pkcs11:?pin-value=foobar" + _unicodeChar;
@@ -2320,7 +2319,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _087_PinValueWithoutValue()
         {
             string uri = @"pkcs11:?pin-value=";
@@ -2339,7 +2338,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.PinValue == string.Empty);
         }
 
-        [Test()]
+        [TestMethod]
         public void _088_PinValueWithMultipleValues()
         {
             string uri = @"pkcs11:?pin-value=foo&pin-value=bar";
@@ -2362,7 +2361,7 @@ sollicitudin bibendum.";
 
         #region ModuleName
 
-        [Test()]
+        [TestMethod]
         public void _089_ModuleNameWithValidValue()
         {
             string uri = @"pkcs11:?module-name=" + _pk11QueryChars + _pctEncodedUnicodeChar;
@@ -2381,7 +2380,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.ModuleName == _pk11QueryChars + _unicodeChar);
         }
 
-        [Test()]
+        [TestMethod]
         public void _090_ModuleNameWithInvalidValue()
         {
             string uri = @"pkcs11:?module-name=foobar" + _unicodeChar;
@@ -2400,7 +2399,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _091_ModuleNameWithoutValue()
         {
             string uri = @"pkcs11:?module-name=";
@@ -2419,7 +2418,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.ModuleName == string.Empty);
         }
 
-        [Test()]
+        [TestMethod]
         public void _092_ModuleNameWithMultipleValues()
         {
             string uri = @"pkcs11:?module-name=foo&module-name=bar";
@@ -2442,7 +2441,7 @@ sollicitudin bibendum.";
 
         #region ModulePath
 
-        [Test()]
+        [TestMethod]
         public void _093_ModulePathWithValidValue()
         {
             string uri = @"pkcs11:?module-path=" + _pk11QueryChars + _pctEncodedUnicodeChar;
@@ -2461,7 +2460,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.ModulePath == _pk11QueryChars + _unicodeChar);
         }
 
-        [Test()]
+        [TestMethod]
         public void _094_ModulePathWithInvalidValue()
         {
             string uri = @"pkcs11:?module-path=foobar" + _unicodeChar;
@@ -2480,7 +2479,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _095_ModulePathWithoutValue()
         {
             string uri = @"pkcs11:?module-path=";
@@ -2499,7 +2498,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.ModulePath == string.Empty);
         }
 
-        [Test()]
+        [TestMethod]
         public void _096_ModulePathWithMultipleValues()
         {
             string uri = @"pkcs11:?module-path=foo&module-path=bar";
@@ -2522,7 +2521,7 @@ sollicitudin bibendum.";
 
         #region Unknown vendor specific query attribute
 
-        [Test()]
+        [TestMethod]
         public void _097_VendorSpecificQueryAttributeWithIncompleteName()
         {
             string uri = @"pkcs11:?=" + _pk11QueryChars + _pctEncodedUnicodeChar;
@@ -2552,7 +2551,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _098_VendorSpecificQueryAttributeWithInvalidName()
         {
             string uri = @"pkcs11:?.=" + _pk11QueryChars + _pctEncodedUnicodeChar;
@@ -2582,7 +2581,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _099_VendorSpecificQueryAttributeWithValidNameAndValue()
         {
             string uri = @"pkcs11:?" + _pk11VendorAttrNameChars + "=" + _pk11QueryChars + _pctEncodedUnicodeChar;
@@ -2603,7 +2602,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.UnknownQueryAttributes[_pk11VendorAttrNameChars][0] == _pk11QueryChars + _unicodeChar);
         }
 
-        [Test()]
+        [TestMethod]
         public void _100_VendorSpecificQueryAttributeWithInvalidValue()
         {
             string uri = @"pkcs11:?vendor=foobar" + _unicodeChar;
@@ -2622,7 +2621,7 @@ sollicitudin bibendum.";
             }
         }
 
-        [Test()]
+        [TestMethod]
         public void _101_VendorSpecificQueryAttributeWithoutValue()
         {
             string uri = @"pkcs11:?vendor=";
@@ -2643,7 +2642,7 @@ sollicitudin bibendum.";
             Assert.IsTrue(pkcs11uri.UnknownQueryAttributes["vendor"][0] == string.Empty);
         }
 
-        [Test()]
+        [TestMethod]
         public void _102_VendorSpecificQueryAttributeWithMultipleValues()
         {
             string uri = @"pkcs11:?vendor=foo&vendor=bar";

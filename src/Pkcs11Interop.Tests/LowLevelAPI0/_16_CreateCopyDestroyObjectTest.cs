@@ -22,7 +22,6 @@
 using System;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI0;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is generated automatically.
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
     /// <summary>
     /// C_CreateObject, C_DestroyObject, C_CopyObject and C_GetObjectSize tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _16_CreateCopyDestroyObjectTest
     {
         /// <summary>
         /// C_CreateObject and C_DestroyObject test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_CreateDestroyObjectTest()
         {
             Helpers.CheckPlatform();
@@ -109,7 +108,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// C_CopyObject test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_CopyObjectTest()
         {
             Helpers.CheckPlatform();
@@ -174,7 +173,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// C_GetObjectSize test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_GetObjectSizeTest()
         {
             Helpers.CheckPlatform();

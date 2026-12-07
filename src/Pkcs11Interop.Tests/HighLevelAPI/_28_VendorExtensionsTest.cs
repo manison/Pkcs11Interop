@@ -25,7 +25,6 @@ using System.Reflection;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
 using Net.Pkcs11Interop.Mock.HighLevelAPI;
-using NUnit.Framework;
 using LLA0 = Net.Pkcs11Interop.LowLevelAPI0;
 using LLA1 = Net.Pkcs11Interop.LowLevelAPI1;
 
@@ -36,7 +35,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// Tests the ability to extend classes with a vendor specific functions
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _28_VendorExtensionsTest
     {
         /// <summary>
@@ -47,7 +46,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// C_GetUnmanagedStructSizeList vendor specific function test
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_StructSizeListTest()
         {
             using (IPkcs11Library pkcs11Library = _mockFactories.Pkcs11LibraryFactory.LoadPkcs11Library(_mockFactories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -72,7 +71,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// C_EjectToken vendor specific function test
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_EjectTokenTest()
         {
             using (IPkcs11Library pkcs11Library = _mockFactories.Pkcs11LibraryFactory.LoadPkcs11Library(_mockFactories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -92,7 +91,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// C_InteractiveLogin vendor specific function test
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_InteractiveLoginTest()
         {
             using (IPkcs11Library pkcs11Library = _mockFactories.Pkcs11LibraryFactory.LoadPkcs11Library(_mockFactories, Settings.Pkcs11LibraryPath, Settings.AppType))

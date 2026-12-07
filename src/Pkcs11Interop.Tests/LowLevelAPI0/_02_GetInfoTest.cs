@@ -22,7 +22,6 @@
 using System;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI0;
-using NUnit.Framework;
 
 // Note: Code in this file is generated automatically.
 
@@ -31,13 +30,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
     /// <summary>
     /// C_GetInfo tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _02_GetInfoTest
     {
         /// <summary>
         /// Basic C_GetInfo test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicGetInfoTest()
         {
             Helpers.CheckPlatform();

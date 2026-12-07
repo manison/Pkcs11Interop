@@ -23,7 +23,6 @@ using System;
 using System.Collections.Generic;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// Pkcs11UriUtils tests
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public partial class _27_Pkcs11UriUtilsTest
     {
         /// <summary>
         /// Demonstration of PKCS#11 URI usage in a signature creation application
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_Pkcs11UriInSignatureCreationApplication()
         {
             // PKCS#11 URI can be acquired i.e. from configuration file as a simple string...

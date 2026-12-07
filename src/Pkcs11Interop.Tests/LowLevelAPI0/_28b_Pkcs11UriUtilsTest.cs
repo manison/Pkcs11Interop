@@ -23,7 +23,6 @@ using System;
 using System.Collections.Generic;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI0;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is generated automatically.
@@ -33,13 +32,12 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
     /// <summary>
     /// Pkcs11UriUtils tests
     /// </summary>
-    [TestFixture()]
     public partial class _28_Pkcs11UriUtilsTest
     {
         /// <summary>
         /// LibraryInfo matching against PKCS#11 URI
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_LibraryInfoMatches()
         {
             Helpers.CheckPlatform();
@@ -104,7 +102,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// SlotInfo matching against PKCS#11 URI
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_SlotInfoMatches()
         {
             Helpers.CheckPlatform();
@@ -169,7 +167,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// TokenInfo matching against PKCS#11 URI
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _04_TokenInfoMatches()
         {
             Helpers.CheckPlatform();
@@ -250,7 +248,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// ObjectAttribute matching against PKCS#11 URI
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _05_ObjectAttributesMatches()
         {
             Helpers.CheckPlatform();
@@ -360,7 +358,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// PKCS#11 URI matching slot list extraction
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _06_GetMatchingSlotList()
         {
             Helpers.CheckPlatform();
@@ -435,7 +433,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// PKCS#11 URI matching ObjectAttribute extraction
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _07_GetObjectAttributes()
         {
             Helpers.CheckPlatform();

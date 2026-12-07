@@ -23,7 +23,6 @@ using System;
 using System.IO;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI0;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is generated automatically.
@@ -33,13 +32,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
     /// <summary>
     /// C_DigestInit, C_Digest, C_DigestUpdate, C_DigestFinal and C_DigestKey tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _12_DigestTest
     {
         /// <summary>
         /// C_DigestInit and C_Digest test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_DigestSinglePartTest()
         {
             Helpers.CheckPlatform();
@@ -101,7 +100,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// C_DigestInit, C_DigestUpdate and C_DigestFinal test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_DigestMultiPartTest()
         {
             Helpers.CheckPlatform();
@@ -182,7 +181,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// C_DigestInit, C_DigestKey and C_DigestFinal test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_DigestKeyTest()
         {
             Helpers.CheckPlatform();

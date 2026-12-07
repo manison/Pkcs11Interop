@@ -24,7 +24,6 @@ using System.Runtime.InteropServices;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI0;
 using Net.Pkcs11Interop.LowLevelAPI0.MechanismParams;
-using NUnit.Framework;
 
 // Note: Code in this file is generated automatically.
 
@@ -33,13 +32,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
     /// <summary>
     /// Mechanism tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _15_MechanismTest
     {
         /// <summary>
         /// Mechanism with empty parameter test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_EmptyParameterTest()
         {
             Helpers.CheckPlatform();
@@ -54,7 +53,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Mechanism with byte array parameter test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_ByteArrayParameterTest()
         {
             Helpers.CheckPlatform();
@@ -89,7 +88,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Mechanism with structure as parameter test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_StructureParameterTest()
         {
             Helpers.CheckPlatform();

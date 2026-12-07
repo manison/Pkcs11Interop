@@ -22,7 +22,6 @@
 using System;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI1;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is maintained manually.
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
     /// <summary>
     /// Pkcs11UriUtils tests
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public partial class _28_Pkcs11UriUtilsTest
     {
         /// <summary>
         /// Demonstration of PKCS#11 URI usage in a signature creation application
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_Pkcs11UriInSignatureCreationApplication()
         {
             Helpers.CheckPlatform();

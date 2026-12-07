@@ -21,7 +21,6 @@
 
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -30,13 +29,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// Pkcs11Library constructor, dispose, initialize and finalize tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _01_InitializeTest
     {
         /// <summary>
         /// Basic constructor and dispose test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicPkcs11DisposeTest()
         {
             // Unmanaged PKCS#11 library is usually loaded by the constructor of class implementing IPkcs11Library interface.
@@ -53,7 +52,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Using statement test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_UsingPkcs11DisposeTest()
         {
             // Instance of class implementing IPkcs11Library interface can be used in using statement 
@@ -67,7 +66,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Example for single-threaded applications.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_SingleThreadedInitializeTest()
         {
             // If an application will not be accessing PKCS#11 library from multiple threads simultaneously, 
@@ -81,7 +80,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Example for multi-threaded applications.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _04_MultiThreadedInitializeTest()
         {
             // If an application will be accessing PKCS#11 library from multiple threads simultaneously,
@@ -96,7 +95,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Example for libraries that support C_GetFunctionList()
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _05_Pkcs11WithGetFunctionListTest()
         {
             // Before an application can perform any cryptographic operations with PKCS#11 library 
@@ -112,7 +111,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Example for libraries that do not support C_GetFunctionList()
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _06_Pkcs11WithoutGetFunctionListTest()
         {
             // Before an application can perform any cryptographic operations with PKCS#11 library 

@@ -21,20 +21,19 @@
 
 using System;
 using Net.Pkcs11Interop.LowLevelAPI0;
-using NUnit.Framework;
 
 namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
 {
     /// <summary>
     /// Miscellaneous tests that do not fit any other category
     /// </summary>
-    [TestFixture()]
-    internal class _50_MiscellaneousTests
+    [TestClass]
+    public class _50_MiscellaneousTests
     {
         /// <summary>
         /// Test for CK_VERSION::ToString method.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_CkVersionToStringTest()
         {
             Helpers.CheckPlatform();

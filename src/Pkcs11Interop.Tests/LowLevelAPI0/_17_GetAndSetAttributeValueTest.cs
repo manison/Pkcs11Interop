@@ -22,7 +22,6 @@
 using System;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI0;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is generated automatically.
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
     /// <summary>
     /// C_GetAttributeValue and C_SetAttributeValue tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _17_GetAndSetAttributeValueTest
     {
         /// <summary>
         /// C_GetAttributeValue test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_GetAttributeValueTest()
         {
             Helpers.CheckPlatform();
@@ -121,7 +120,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// C_SetAttributeValue test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_SetAttributeValueTest()
         {
             Helpers.CheckPlatform();

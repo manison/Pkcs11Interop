@@ -22,7 +22,6 @@
 using System.IO;
 using Net.Pkcs11Interop.HighLevelAPI;
 using Net.Pkcs11Interop.Logging;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -31,13 +30,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// Pkcs11InteropLoggerFactory and logging tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _29_LoggingTest
     {
         /// <summary>
         /// Basic logging test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicLoggingTest()
         {
             // Specify path to the log file

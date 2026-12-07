@@ -22,7 +22,6 @@
 using System;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI0;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is generated automatically.
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
     /// <summary>
     /// C_WrapKey and C_UnwrapKey tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _25_WrapAndUnwrapKeyTest
     {
         /// <summary>
         /// Basic C_WrapKey and C_UnwrapKey test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicWrapAndUnwrapKeyTest()
         {
             Helpers.CheckPlatform();

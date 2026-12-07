@@ -22,7 +22,6 @@
 using System;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI0;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is generated automatically.
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
     /// <summary>
     /// C_FindObjectsInit, C_FindObjects and C_FindObjectsFinal tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _18_ObjectFindingTest
     {
         /// <summary>
         /// Basic C_FindObjectsInit, C_FindObjects and C_FindObjectsFinal test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicObjectFindingTest()
         {
             Helpers.CheckPlatform();

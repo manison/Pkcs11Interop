@@ -21,7 +21,6 @@
 
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -30,13 +29,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// SignEncrypt and DecryptVerify tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _23_SignEncryptAndDecryptVerifyTest
     {
         /// <summary>
         /// Basic SignEncrypt and DecryptVerify test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicSignEncryptAndDecryptVerifyTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))

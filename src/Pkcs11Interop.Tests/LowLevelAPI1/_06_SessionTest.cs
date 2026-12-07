@@ -23,7 +23,6 @@ using System;
 using System.Runtime.InteropServices;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI1;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
     /// <summary>
     /// Basic C_OpenSession, C_CloseSession, C_CloseAllSessions and C_GetSessionInfo tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _06_SessionTest
     {
         /// <summary>
         /// Read-only session test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_ReadOnlySessionTest()
         {
             Helpers.CheckPlatform();
@@ -75,7 +74,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
         /// <summary>
         /// Read-write session test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_ReadWriteSessionTest()
         {
             Helpers.CheckPlatform();
@@ -112,7 +111,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
         /// <summary>
         /// C_GetSessionInfo and C_CloseAllSessions test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_SessionInfoTest()
         {
             Helpers.CheckPlatform();

@@ -24,7 +24,6 @@ using System.Reflection;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
 using Net.Pkcs11Interop.HighLevelAPI.MechanismParams;
-using NUnit.Framework;
 using HLA0 = Net.Pkcs11Interop.HighLevelAPI0;
 using HLA1 = Net.Pkcs11Interop.HighLevelAPI1;
 using LLA0 = Net.Pkcs11Interop.LowLevelAPI0;
@@ -37,13 +36,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// Mechanism tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _14_MechanismTest
     {
         /// <summary>
         /// Mechanism dispose test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_DisposeMechanismTest()
         {
             byte[] parameter = new byte[8];
@@ -85,7 +84,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Mechanism with empty parameter test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_EmptyParameterTest()
         {
             // Create mechanism without the parameter
@@ -114,7 +113,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Mechanism with byte array parameter test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_ByteArrayParameterTest()
         {
             byte[] parameter = new byte[16];
@@ -171,7 +170,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Mechanism with object as parameter test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _04_ObjectParameterTest()
         {
             byte[] data = new byte[24];

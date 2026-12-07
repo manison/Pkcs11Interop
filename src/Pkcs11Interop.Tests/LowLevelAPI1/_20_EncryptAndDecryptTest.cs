@@ -24,7 +24,6 @@ using System.IO;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI1;
 using Net.Pkcs11Interop.LowLevelAPI1.MechanismParams;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is maintained manually.
@@ -34,13 +33,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
     /// <summary>
     /// C_EncryptInit, C_Encrypt, C_EncryptUpdate, C_EncryptFinish, C_DecryptInit, C_Decrypt, C_DecryptUpdate and C_DecryptFinish tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _20_EncryptAndDecryptTest
     {
         /// <summary>
         /// C_EncryptInit, C_Encrypt, C_DecryptInit and C_Decrypt test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_EncryptAndDecryptSinglePartTest()
         {
             Helpers.CheckPlatform();
@@ -156,7 +155,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
         /// <summary>
         /// C_EncryptInit, C_EncryptUpdate, C_EncryptFinish, C_DecryptInit, C_DecryptUpdate and C_DecryptFinish test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_EncryptAndDecryptMultiPartTest()
         {
             Helpers.CheckPlatform();
@@ -338,7 +337,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
         /// <summary>
         /// C_EncryptInit, C_Encrypt, C_DecryptInit and C_Decrypt test with CKM_RSA_PKCS_OAEP mechanism.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_EncryptAndDecryptSinglePartOaepTest()
         {
             Helpers.CheckPlatform();

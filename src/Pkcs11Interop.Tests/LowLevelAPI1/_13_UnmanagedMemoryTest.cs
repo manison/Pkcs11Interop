@@ -21,7 +21,6 @@
 
 using System;
 using Net.Pkcs11Interop.Common;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -30,13 +29,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
     /// <summary>
     /// Unmanaged memory tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _13_UnmanagedMemoryTest
     {
         /// <summary>
         /// Allocate, Write, Read and Free test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_AllocateAndFreeTest()
         {
             Helpers.CheckPlatform();

@@ -22,7 +22,6 @@
 using System.Collections.Generic;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -31,13 +30,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// GetSlotList, GetSlotInfo and WaitForSlotEvent tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _03_SlotListInfoAndEventTest
     {
         /// <summary>
         /// GetSlotList test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_SlotListTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -54,7 +53,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// GetSlotInfo test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_BasicSlotListAndInfoTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -77,7 +76,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// WaitForSlotEvent test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_WaitForSlotEventTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))

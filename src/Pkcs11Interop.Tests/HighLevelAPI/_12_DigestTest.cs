@@ -22,7 +22,6 @@
 using System.IO;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -31,13 +30,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// Digesting tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _12_DigestTest
     {
         /// <summary>
         /// Single-part digesting test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_DigestSinglePartTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -65,7 +64,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Multi-part digesting test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_DigestMultiPartTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -98,7 +97,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// DigestKey test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_DigestKeyTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))

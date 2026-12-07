@@ -21,7 +21,6 @@
 
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -30,13 +29,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// Signing and verification (where the data can be recovered from the signature) tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _21_SignAndVerifyRecoverTest
     {
         /// <summary>
         /// Signing and verification test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicSignAndVerifyRecoverTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))

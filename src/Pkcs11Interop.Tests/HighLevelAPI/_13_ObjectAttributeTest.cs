@@ -25,7 +25,6 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
-using NUnit.Framework;
 using HLA0 = Net.Pkcs11Interop.HighLevelAPI0;
 using HLA1 = Net.Pkcs11Interop.HighLevelAPI1;
 using LLA0 = Net.Pkcs11Interop.LowLevelAPI0;
@@ -38,13 +37,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// Object attributes tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _13_ObjectAttributeTest
     {
         /// <summary>
         /// Attribute dispose test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_DisposeAttributeTest()
         {
             // Unmanaged memory for attribute value stored in low level CK_ATTRIBUTE struct
@@ -81,7 +80,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Attribute with empty value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_EmptyAttributeTest()
         {
             // Create attribute without the value
@@ -95,7 +94,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Attribute with ulong value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_ULongAttributeTest()
         {
             ulong value = ConvertUtils.UInt64FromCKO(CKO.CKO_DATA);
@@ -111,7 +110,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Attribute with bool value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _04_BoolAttributeTest()
         {
             bool value = true;
@@ -127,7 +126,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Attribute with string value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _05_StringAttributeTest()
         {
             string value = "Hello world";
@@ -152,7 +151,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Attribute with byte array value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _06_ByteArrayAttributeTest()
         {
             byte[] value = new byte[] { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09 };
@@ -177,7 +176,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Attribute with DateTime (CKA_DATE) value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _07_DateTimeAttributeTest()
         {
             DateTime value = new DateTime(2012, 1, 30, 0, 0, 0, DateTimeKind.Utc);
@@ -193,7 +192,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Attribute with attribute array value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _08_AttributeArrayAttributeTest()
         {
             IObjectAttribute nestedAttribute1 = Settings.Factories.ObjectAttributeFactory.Create(CKA.CKA_TOKEN, true);
@@ -279,7 +278,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Attribute with ulong array value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _09_ULongArrayAttributeTest()
         {
             List<ulong> originalValue = new List<ulong>();
@@ -318,7 +317,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Attribute with mechanism array value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _10_MechanismArrayAttributeTest()
         {
             List<CKM> originalValue = new List<CKM>();

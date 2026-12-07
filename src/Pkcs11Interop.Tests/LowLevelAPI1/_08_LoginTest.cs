@@ -22,7 +22,6 @@
 using System;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI1;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is maintained manually.
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
     /// <summary>
     /// C_Login and C_Logout tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _08_LoginTest
     {
         /// <summary>
         /// Normal user C_Login and C_Logout test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_NormalUserLoginTest()
         {
             Helpers.CheckPlatform();
@@ -83,7 +82,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
         /// <summary>
         /// Security officer C_Login and C_Logout test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_SecurityOfficerLoginTest()
         {
             Helpers.CheckPlatform();

@@ -22,7 +22,6 @@
 using System.Collections.Generic;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -31,13 +30,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// CreateObject, DestroyObject, CopyObject and GetObjectSize tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _15_CreateCopyDestroyObjectTest
     {
         /// <summary>
         /// CreateObject and DestroyObject test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_CreateDestroyObjectTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -75,7 +74,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// CopyObject test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_CopyObjectTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -107,7 +106,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// GetObjectSize test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_GetObjectSizeTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))

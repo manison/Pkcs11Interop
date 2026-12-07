@@ -22,7 +22,6 @@
 using System.Collections.Generic;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -31,13 +30,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// GetAttributeValue and SetAttributeValue tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _16_GetAndSetAttributeValueTest
     {
         /// <summary>
         /// GetAttributeValue test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_GetAttributeValueTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -74,7 +73,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// GetAttributeValue test for invalid type of attribute.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_GetInvalidAttributeValueTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -115,7 +114,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// SetAttributeValue test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_SetAttributeValueTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))

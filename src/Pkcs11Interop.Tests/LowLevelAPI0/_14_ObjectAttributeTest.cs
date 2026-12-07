@@ -22,7 +22,6 @@
 using System;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI0;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is generated automatically.
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
     /// <summary>
     /// Object attributes tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _14_ObjectAttributeTest
     {
         /// <summary>
         /// Attribute with empty value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_EmptyAttributeTest()
         {
             Helpers.CheckPlatform();
@@ -53,7 +52,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Attribute with CULong value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_UintAttributeTest()
         {
             Helpers.CheckPlatform();
@@ -81,7 +80,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Attribute with bool value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_BoolAttributeTest()
         {
             Helpers.CheckPlatform();
@@ -109,7 +108,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Attribute with string value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _04_StringAttributeTest()
         {
             Helpers.CheckPlatform();
@@ -143,7 +142,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Attribute with byte array value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _05_ByteArrayAttributeTest()
         {
             Helpers.CheckPlatform();
@@ -177,7 +176,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Attribute with DateTime (CKA_DATE) value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _06_DateTimeAttributeTest()
         {
             Helpers.CheckPlatform();
@@ -205,7 +204,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Attribute with attribute array value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _07_AttributeArrayAttributeTest()
         {
             Helpers.CheckPlatform();
@@ -271,7 +270,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Attribute with CULong array value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _08_UintArrayAttributeTest()
         {
             Helpers.CheckPlatform();
@@ -317,7 +316,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Attribute with mechanism array value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _09_MechanismArrayAttributeTest()
         {
             Helpers.CheckPlatform();
@@ -363,7 +362,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// Custom attribute with manually set value test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _10_CustomAttributeTest()
         {
             Helpers.CheckPlatform();

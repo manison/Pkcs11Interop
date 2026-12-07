@@ -23,7 +23,6 @@ using System;
 using System.Runtime.InteropServices;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI0;
-using NUnit.Framework;
 
 // Note: Code in this file is generated automatically.
 
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
     /// <summary>
     /// C_GetSlotList, C_GetSlotInfo and C_WaitForSlotEvent tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _03_SlotListInfoAndEventTest
     {
         /// <summary>
         /// C_GetSlotList test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_SlotListTest()
         {
             Helpers.CheckPlatform();
@@ -78,7 +77,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// C_GetSlotInfo test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_BasicSlotListAndInfoTest()
         {
             Helpers.CheckPlatform();
@@ -125,7 +124,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// C_WaitForSlotEvent test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_WaitForSlotEventTest()
         {
             Helpers.CheckPlatform();

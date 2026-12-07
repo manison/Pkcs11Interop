@@ -23,7 +23,6 @@ using System;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI1;
 using Net.Pkcs11Interop.LowLevelAPI1.MechanismParams;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is maintained manually.
@@ -33,13 +32,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
     /// <summary>
     /// C_DeriveKey tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _26_DeriveKeyTest
     {
         /// <summary>
         /// C_DeriveKey test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicDeriveKeyTest()
         {
             Helpers.CheckPlatform();

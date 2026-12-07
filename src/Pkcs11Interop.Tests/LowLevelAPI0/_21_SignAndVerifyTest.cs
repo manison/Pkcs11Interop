@@ -23,7 +23,6 @@ using System;
 using System.IO;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI0;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is generated automatically.
@@ -33,13 +32,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
     /// <summary>
     /// C_SignInit, C_Sign, C_SignUpdate, C_SignFinal, C_VerifyInit, C_Verify, C_VerifyUpdate and C_VerifyFinal tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _21_SignAndVerifyTest
     {
         /// <summary>
         /// C_SignInit, C_Sign, C_VerifyInit and C_Verify test with CKM_RSA_PKCS mechanism.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_SignAndVerifySinglePartTest()
         {
             Helpers.CheckPlatform();
@@ -137,7 +136,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// C_SignInit, C_SignUpdate, C_SignFinal, C_VerifyInit, C_VerifyUpdate and C_VerifyFinal test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_SignAndVerifyMultiPartTest()
         {
             Helpers.CheckPlatform();

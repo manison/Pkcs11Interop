@@ -22,7 +22,6 @@
 using System;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI1;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is maintained manually.
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
     /// <summary>
     /// C_InitToken and C_InitPIN tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _09_InitTokenAndPinTest
     {
         /// <summary>
         /// Basic C_InitToken and C_InitPIN test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicInitTokenAndPinTest()
         {
             Helpers.CheckPlatform();

@@ -22,7 +22,6 @@
 using System.Collections.Generic;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -31,13 +30,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// FindObjectsInit, FindObjects, FindObjectsFinal and FindAllObjects tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _17_ObjectFindingTest
     {
         /// <summary>
         /// Basic FindObjectsInit, FindObjects and FindObjectsFinal test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicObjectFindingTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -83,7 +82,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// FindAllObjects test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_FindAllObjectsTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))

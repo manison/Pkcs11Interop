@@ -1,8 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="MSTest.Sdk/3.10.4">
 
   <PropertyGroup>
     <TargetFrameworks>net10.0</TargetFrameworks>
-    <EnableNUnitRunner>true</EnableNUnitRunner>
     <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
     <OutputType>Exe</OutputType>
   </PropertyGroup>
@@ -12,19 +11,18 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="NUnit" Version="5.0.0" />
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="JunitXml.TestLogger" Version="7.0.1" />
   </ItemGroup>
-  
+
   <ItemGroup>
     <ProjectReference Include="..\Pkcs11Interop.Mock\Pkcs11Interop.Mock.csproj" />
     <ProjectReference Include="..\Pkcs11Interop\Pkcs11Interop.csproj" />
   </ItemGroup>
-  
+
   <ItemGroup>
     <None Update="pkcs11-mock\linux\pkcs11-mock-x64.so">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

@@ -23,7 +23,6 @@ using System;
 using System.Collections.Generic;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -32,13 +31,12 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// Pkcs11UriUtils tests
     /// </summary>
-    [TestFixture()]
     public partial class _27_Pkcs11UriUtilsTest
     {
         /// <summary>
         /// LibraryInfo matching against PKCS#11 URI
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_LibraryInfoMatches()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -90,7 +88,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// SlotInfo matching against PKCS#11 URI
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_SlotInfoMatches()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -144,7 +142,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// TokenInfo matching against PKCS#11 URI
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _04_TokenInfoMatches()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -211,7 +209,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// ObjectAttribute matching against PKCS#11 URI
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _05_ObjectAttributesMatches()
         {
             // Empty URI
@@ -319,7 +317,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// PKCS#11 URI matching slot list extraction
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _06_GetMatchingSlotList()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -370,7 +368,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// PKCS#11 URI matching ObjectAttribute extraction
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _07_GetObjectAttributes()
         {
             string uri = @"pkcs11:object=foo;type=private;id=%01%02%03";

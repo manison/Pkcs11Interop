@@ -21,7 +21,6 @@
 
 using System;
 using Net.Pkcs11Interop.HighLevelAPI;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -30,13 +29,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// GetTokenInfo tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _04_TokenInfoTest
     {
         /// <summary>
         /// Basic GetTokenInfo test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicTokenInfoTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))

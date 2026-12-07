@@ -23,7 +23,6 @@ using System;
 using System.IO;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI1;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is maintained manually.
@@ -33,13 +32,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
     /// <summary>
     /// C_DigestEncryptUpdate and C_DecryptDigestUpdate tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _23_DigestEncryptAndDecryptDigestTest
     {
         /// <summary>
         /// Basic C_DigestEncryptUpdate and C_DecryptDigestUpdate test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicDigestEncryptAndDecryptDigestTest()
         {
             Helpers.CheckPlatform();

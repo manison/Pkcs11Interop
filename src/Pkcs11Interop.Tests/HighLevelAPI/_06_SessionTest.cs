@@ -21,7 +21,6 @@
 
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -30,13 +29,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// OpenSession, CloseSession, CloseAllSessions and GetSessionInfo tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _06_SessionTest
     {
         /// <summary>
         /// Basic OpenSession and CloseSession test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicSessionTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -57,7 +56,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Using statement test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_UsingSessionTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -77,7 +76,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// CloseSession via slot test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_CloseSessionViaSlotTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -98,7 +97,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// CloseAllSessions test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _04_CloseAllSessionsTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -120,7 +119,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Read-only session test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _05_ReadOnlySessionTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -139,7 +138,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Read-write session test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _06_ReadWriteSessionTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -158,7 +157,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// GetSessionInfo test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _07_SessionInfoTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))

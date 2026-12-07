@@ -24,7 +24,6 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI0;
-using NUnit.Framework;
 
 // Note: Code in this file is generated automatically.
 
@@ -33,13 +32,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
     /// <summary>
     /// C_GetMechanismList and C_GetMechanismInfo tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _05_MechanismListAndInfoTest
     {
         /// <summary>
         /// Basic C_GetMechanismList and C_GetMechanismInfo test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicMechanismListAndInfoTest()
         {
             Helpers.CheckPlatform();

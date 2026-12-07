@@ -23,7 +23,6 @@ using System;
 using System.Runtime.InteropServices;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI1;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
     /// <summary>
     /// C_GetTokenInfo tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _04_TokenInfoTest
     {
         /// <summary>
         /// Basic C_GetTokenInfo test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicTokenInfoTest()
         {
             Helpers.CheckPlatform();

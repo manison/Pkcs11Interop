@@ -22,7 +22,6 @@
 using System;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI0;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is generated automatically.
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
     /// <summary>
     /// C_GetFunctionStatus and C_CancelFunction tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _27_LegacyParallelFunctionsTest
     {
         /// <summary>
         /// C_GetFunctionStatus test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_GetFunctionStatusTest()
         {
             Helpers.CheckPlatform();
@@ -78,7 +77,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
         /// <summary>
         /// C_CancelFunction test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_CancelFunctionTest()
         {
             Helpers.CheckPlatform();

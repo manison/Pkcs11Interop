@@ -22,7 +22,6 @@
 using System;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.LowLevelAPI0;
-using NUnit.Framework;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is generated automatically.
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI0
     /// <summary>
     /// C_SignRecoverInit, C_SignRecover, C_VerifyRecoverInit and C_VerifyRecover tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _22_SignAndVerifyRecoverTest
     {
         /// <summary>
         /// Basic C_SignRecoverInit, C_SignRecover, C_VerifyRecoverInit and C_VerifyRecover test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicSignAndVerifyRecoverTest()
         {
             Helpers.CheckPlatform();

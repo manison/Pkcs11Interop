@@ -22,7 +22,6 @@
 using System.Collections.Generic;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -31,13 +30,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// GetMechanismList and GetMechanismInfo tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _05_MechanismListAndInfoTest
     {
         /// <summary>
         /// Basic GetMechanismList and GetMechanismInfo test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_BasicMechanismListAndInfoTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))

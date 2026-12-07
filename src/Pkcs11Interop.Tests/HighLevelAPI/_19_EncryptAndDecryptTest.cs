@@ -23,7 +23,6 @@ using System.IO;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
 using Net.Pkcs11Interop.HighLevelAPI.MechanismParams;
-using NUnit.Framework;
 
 // Note: Code in this file is maintained manually.
 
@@ -32,13 +31,13 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
     /// <summary>
     /// Encryption and decryption tests.
     /// </summary>
-    [TestFixture()]
+    [TestClass]
     public class _19_EncryptAndDecryptTest
     {
         /// <summary>
         /// Single-part encryption and decryption test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _01_EncryptAndDecryptSinglePartTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -83,7 +82,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Multi-part encryption and decryption test.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _02_EncryptAndDecryptMultiPartTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
@@ -146,7 +145,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
         /// <summary>
         /// Single-part encryption and decryption test with CKM_RSA_PKCS_OAEP mechanism.
         /// </summary>
-        [Test()]
+        [TestMethod]
         public void _03_EncryptAndDecryptSinglePartOaepTest()
         {
             using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType))
