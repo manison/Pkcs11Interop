@@ -124,7 +124,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
             {
                 sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA0.CK_ATTRIBUTE))));
                 sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA0.CK_C_INITIALIZE_ARGS))));
-                sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA0.CK_INFO).Assembly.GetType("Net.Pkcs11Interop.LowLevelAPI40.CK_FUNCTION_LIST"))));
+                sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA0.CK_INFO).Assembly.GetType("Net.Pkcs11Interop.LowLevelAPI0.CK_FUNCTION_LIST"))));
                 sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA0.CK_INFO))));
                 sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA0.CK_MECHANISM))));
                 sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA0.CK_MECHANISM_INFO))));

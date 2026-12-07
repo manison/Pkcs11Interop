@@ -131,7 +131,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
                 LLA0.CK_MECHANISM ckMechanism0 = (LLA0.CK_MECHANISM)typeof(HLA0.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism0);
                 Assert.IsTrue(ckMechanism0.Mechanism.Value == ConvertUtils.CULongFromCKM(CKM.CKM_AES_CBC).Value);
                 Assert.IsTrue(ckMechanism0.Parameter != IntPtr.Zero);
-                Assert.IsTrue(Convert.ToInt32(ckMechanism0.ParameterLen) == parameter.Length);
+                Assert.IsTrue(Convert.ToInt32(ckMechanism0.ParameterLen.Value) == parameter.Length);
             }
             else
             {
@@ -191,7 +191,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
                 LLA0.CK_MECHANISM ckMechanism0 = (LLA0.CK_MECHANISM)typeof(HLA0.Mechanism).GetField("_ckMechanism", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(mechanism0);
                 Assert.IsTrue(ckMechanism0.Mechanism.Value == ConvertUtils.CULongFromCKM(CKM.CKM_XOR_BASE_AND_DATA).Value);
                 Assert.IsTrue(ckMechanism0.Parameter != IntPtr.Zero);
-                Assert.IsTrue(Convert.ToInt32(ckMechanism0.ParameterLen) == UnmanagedMemory.SizeOf(typeof(LLA0.MechanismParams.CK_KEY_DERIVATION_STRING_DATA)));
+                Assert.IsTrue(Convert.ToInt32(ckMechanism0.ParameterLen.Value) == UnmanagedMemory.SizeOf(typeof(LLA0.MechanismParams.CK_KEY_DERIVATION_STRING_DATA)));
             }
             else
             {
