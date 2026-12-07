@@ -240,216 +240,6 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
     /// </summary>
     internal class Delegates
     {
-        /// <summary>
-        /// Definition of unmanaged methods (used on iOS)
-        /// </summary>
-        private static class NativeMethods
-        {
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_Initialize(CK_C_INITIALIZE_ARGS initArgs);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_Finalize(IntPtr reserved);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_GetInfo(ref CK_INFO info);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_GetFunctionList(out IntPtr functionList);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_GetSlotList([MarshalAs(UnmanagedType.U1)] bool tokenPresent, CULong[] slotList, ref CULong count);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_GetSlotInfo(CULong slotId, ref CK_SLOT_INFO info);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_GetTokenInfo(CULong slotId, ref CK_TOKEN_INFO info);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_GetMechanismList(CULong slotId, CULong[] mechanismList, ref CULong count);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_GetMechanismInfo(CULong slotId, CULong type, ref CK_MECHANISM_INFO info);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_InitToken(CULong slotId, byte[] pin, CULong pinLen, byte[] label);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_InitPIN(CULong session, byte[] pin, CULong pinLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_SetPIN(CULong session, byte[] oldPin, CULong oldPinLen, byte[] newPin, CULong newPinLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_OpenSession(CULong slotId, CULong flags, IntPtr application, IntPtr notify, ref CULong session);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_CloseSession(CULong session);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_CloseAllSessions(CULong slotId);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_GetSessionInfo(CULong session, ref CK_SESSION_INFO info);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_GetOperationState(CULong session, byte[] operationState, ref CULong operationStateLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_SetOperationState(CULong session, byte[] operationState, CULong operationStateLen, CULong encryptionKey, CULong authenticationKey);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_Login(CULong session, CULong userType, byte[] pin, CULong pinLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_Logout(CULong session);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_CreateObject(CULong session, CK_ATTRIBUTE[] template, CULong count, ref CULong objectId);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_CopyObject(CULong session, CULong objectId, CK_ATTRIBUTE[] template, CULong count, ref CULong newObjectId);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_DestroyObject(CULong session, CULong objectId);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_GetObjectSize(CULong session, CULong objectId, ref CULong size);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_GetAttributeValue(CULong session, CULong objectId, [In, Out] CK_ATTRIBUTE[] template, CULong count);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_SetAttributeValue(CULong session, CULong objectId, CK_ATTRIBUTE[] template, CULong count);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_FindObjectsInit(CULong session, CK_ATTRIBUTE[] template, CULong count);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_FindObjects(CULong session, CULong[] objectId, CULong maxObjectCount, ref CULong objectCount);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_FindObjectsFinal(CULong session);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_EncryptInit(CULong session, ref CK_MECHANISM mechanism, CULong key);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_Encrypt(CULong session, byte[] data, CULong dataLen, byte[] encryptedData, ref CULong encryptedDataLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_EncryptUpdate(CULong session, byte[] part, CULong partLen, byte[] encryptedPart, ref CULong encryptedPartLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_EncryptFinal(CULong session, byte[] lastEncryptedPart, ref CULong lastEncryptedPartLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_DecryptInit(CULong session, ref CK_MECHANISM mechanism, CULong key);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_Decrypt(CULong session, byte[] encryptedData, CULong encryptedDataLen, byte[] data, ref CULong dataLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_DecryptUpdate(CULong session, byte[] encryptedPart, CULong encryptedPartLen, byte[] part, ref CULong partLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_DecryptFinal(CULong session, byte[] lastPart, ref CULong lastPartLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_DigestInit(CULong session, ref CK_MECHANISM mechanism);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_Digest(CULong session, byte[] data, CULong dataLen, byte[] digest, ref CULong digestLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_DigestUpdate(CULong session, byte[] part, CULong partLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_DigestKey(CULong session, CULong key);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_DigestFinal(CULong session, byte[] digest, ref CULong digestLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_SignInit(CULong session, ref CK_MECHANISM mechanism, CULong key);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_Sign(CULong session, byte[] data, CULong dataLen, byte[] signature, ref CULong signatureLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_SignUpdate(CULong session, byte[] part, CULong partLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_SignFinal(CULong session, byte[] signature, ref CULong signatureLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_SignRecoverInit(CULong session, ref CK_MECHANISM mechanism, CULong key);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_SignRecover(CULong session, byte[] data, CULong dataLen, byte[] signature, ref CULong signatureLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_VerifyInit(CULong session, ref CK_MECHANISM mechanism, CULong key);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_Verify(CULong session, byte[] data, CULong dataLen, byte[] signature, CULong signatureLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_VerifyUpdate(CULong session, byte[] part, CULong partLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_VerifyFinal(CULong session, byte[] signature, CULong signatureLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_VerifyRecoverInit(CULong session, ref CK_MECHANISM mechanism, CULong key);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_VerifyRecover(CULong session, byte[] signature, CULong signatureLen, byte[] data, ref CULong dataLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_DigestEncryptUpdate(CULong session, byte[] part, CULong partLen, byte[] encryptedPart, ref CULong encryptedPartLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_DecryptDigestUpdate(CULong session, byte[] encryptedPart, CULong encryptedPartLen, byte[] part, ref CULong partLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_SignEncryptUpdate(CULong session, byte[] part, CULong partLen, byte[] encryptedPart, ref CULong encryptedPartLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_DecryptVerifyUpdate(CULong session, byte[] encryptedPart, CULong encryptedPartLen, byte[] part, ref CULong partLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_GenerateKey(CULong session, ref CK_MECHANISM mechanism, CK_ATTRIBUTE[] template, CULong count, ref CULong key);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_GenerateKeyPair(CULong session, ref CK_MECHANISM mechanism, CK_ATTRIBUTE[] publicKeyTemplate, CULong publicKeyAttributeCount, CK_ATTRIBUTE[] privateKeyTemplate, CULong privateKeyAttributeCount, ref CULong publicKey, ref CULong privateKey);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_WrapKey(CULong session, ref CK_MECHANISM mechanism, CULong wrappingKey, CULong key, byte[] wrappedKey, ref CULong wrappedKeyLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_UnwrapKey(CULong session, ref CK_MECHANISM mechanism, CULong unwrappingKey, byte[] wrappedKey, CULong wrappedKeyLen, CK_ATTRIBUTE[] template, CULong attributeCount, ref CULong key);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_DeriveKey(CULong session, ref CK_MECHANISM mechanism, CULong baseKey, CK_ATTRIBUTE[] template, CULong attributeCount, ref CULong key);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_SeedRandom(CULong session, byte[] seed, CULong seedLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_GenerateRandom(CULong session, byte[] randomData, CULong randomLen);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_GetFunctionStatus(CULong session);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_CancelFunction(CULong session);
-
-            [DllImport("__Internal", CallingConvention = CallingConvention.Cdecl)]
-            internal static extern CULong C_WaitForSlotEvent(CULong flags, ref CULong slot, IntPtr reserved);
-        }
-
         #region Delegate instances
 
         /// <summary>
@@ -801,27 +591,15 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
         /// <param name="useGetFunctionList">Flag indicating whether cryptoki function pointers should be acquired via C_GetFunctionList (true) or via platform native function (false)</param>
         internal Delegates(IntPtr libraryHandle, bool useGetFunctionList)
         {
+            ArgumentOutOfRangeException.ThrowIfZero(libraryHandle);
+
             if (useGetFunctionList)
             {
-                if (libraryHandle != IntPtr.Zero)
-                {
-                    InitializeWithGetFunctionList(libraryHandle);
-                }
-                else
-                {
-                    InitializeWithGetFunctionList();
-                }
+                InitializeWithGetFunctionList(libraryHandle);
             }
             else
             {
-                if (libraryHandle != IntPtr.Zero)
-                {
-                    InitializeWithoutGetFunctionList(libraryHandle);
-                }
-                else
-                {
-                    InitializeWithoutGetFunctionList();
-                }
+                InitializeWithoutGetFunctionList(libraryHandle);
             }
         }
 
@@ -837,21 +615,6 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
             IntPtr functionList = IntPtr.Zero;
 
             CKR rv = ConvertUtils.CULongToCKR(cGetFunctionList(out functionList));
-            if ((rv != CKR.CKR_OK) || (functionList == IntPtr.Zero))
-                throw new Pkcs11Exception("C_GetFunctionList", rv);
-
-            CK_FUNCTION_LIST ckFunctionList = (CK_FUNCTION_LIST)UnmanagedMemory.Read(functionList, typeof(CK_FUNCTION_LIST));
-            Initialize(ckFunctionList);
-        }
-
-        /// <summary>
-        /// Get delegates with C_GetFunctionList function from the statically linked PKCS#11 library
-        /// </summary>
-        private void InitializeWithGetFunctionList()
-        {
-            IntPtr functionList = IntPtr.Zero;
-
-            CKR rv = ConvertUtils.CULongToCKR(NativeMethods.C_GetFunctionList(out functionList));
             if ((rv != CKR.CKR_OK) || (functionList == IntPtr.Zero))
                 throw new Pkcs11Exception("C_GetFunctionList", rv);
 
@@ -936,81 +699,6 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
             ckFunctionList.C_WaitForSlotEvent = UnmanagedLibrary.GetFunctionPointer(libraryHandle, "C_WaitForSlotEvent");
 
             Initialize(ckFunctionList);
-        }
-
-        /// <summary>
-        /// Get delegates without C_GetFunctionList function from the statically linked PKCS#11 library
-        /// </summary>
-        private void InitializeWithoutGetFunctionList()
-        {
-            C_Initialize = NativeMethods.C_Initialize;
-            C_Finalize = NativeMethods.C_Finalize;
-            C_GetInfo = NativeMethods.C_GetInfo;
-            C_GetFunctionList = NativeMethods.C_GetFunctionList;
-            C_GetSlotList = NativeMethods.C_GetSlotList;
-            C_GetSlotInfo = NativeMethods.C_GetSlotInfo;
-            C_GetTokenInfo = NativeMethods.C_GetTokenInfo;
-            C_GetMechanismList = NativeMethods.C_GetMechanismList;
-            C_GetMechanismInfo = NativeMethods.C_GetMechanismInfo;
-            C_InitToken = NativeMethods.C_InitToken;
-            C_InitPIN = NativeMethods.C_InitPIN;
-            C_SetPIN = NativeMethods.C_SetPIN;
-            C_OpenSession = NativeMethods.C_OpenSession;
-            C_CloseSession = NativeMethods.C_CloseSession;
-            C_CloseAllSessions = NativeMethods.C_CloseAllSessions;
-            C_GetSessionInfo = NativeMethods.C_GetSessionInfo;
-            C_GetOperationState = NativeMethods.C_GetOperationState;
-            C_SetOperationState = NativeMethods.C_SetOperationState;
-            C_Login = NativeMethods.C_Login;
-            C_Logout = NativeMethods.C_Logout;
-            C_CreateObject = NativeMethods.C_CreateObject;
-            C_CopyObject = NativeMethods.C_CopyObject;
-            C_DestroyObject = NativeMethods.C_DestroyObject;
-            C_GetObjectSize = NativeMethods.C_GetObjectSize;
-            C_GetAttributeValue = NativeMethods.C_GetAttributeValue;
-            C_SetAttributeValue = NativeMethods.C_SetAttributeValue;
-            C_FindObjectsInit = NativeMethods.C_FindObjectsInit;
-            C_FindObjects = NativeMethods.C_FindObjects;
-            C_FindObjectsFinal = NativeMethods.C_FindObjectsFinal;
-            C_EncryptInit = NativeMethods.C_EncryptInit;
-            C_Encrypt = NativeMethods.C_Encrypt;
-            C_EncryptUpdate = NativeMethods.C_EncryptUpdate;
-            C_EncryptFinal = NativeMethods.C_EncryptFinal;
-            C_DecryptInit = NativeMethods.C_DecryptInit;
-            C_Decrypt = NativeMethods.C_Decrypt;
-            C_DecryptUpdate = NativeMethods.C_DecryptUpdate;
-            C_DecryptFinal = NativeMethods.C_DecryptFinal;
-            C_DigestInit = NativeMethods.C_DigestInit;
-            C_Digest = NativeMethods.C_Digest;
-            C_DigestUpdate = NativeMethods.C_DigestUpdate;
-            C_DigestKey = NativeMethods.C_DigestKey;
-            C_DigestFinal = NativeMethods.C_DigestFinal;
-            C_SignInit = NativeMethods.C_SignInit;
-            C_Sign = NativeMethods.C_Sign;
-            C_SignUpdate = NativeMethods.C_SignUpdate;
-            C_SignFinal = NativeMethods.C_SignFinal;
-            C_SignRecoverInit = NativeMethods.C_SignRecoverInit;
-            C_SignRecover = NativeMethods.C_SignRecover;
-            C_VerifyInit = NativeMethods.C_VerifyInit;
-            C_Verify = NativeMethods.C_Verify;
-            C_VerifyUpdate = NativeMethods.C_VerifyUpdate;
-            C_VerifyFinal = NativeMethods.C_VerifyFinal;
-            C_VerifyRecoverInit = NativeMethods.C_VerifyRecoverInit;
-            C_VerifyRecover = NativeMethods.C_VerifyRecover;
-            C_DigestEncryptUpdate = NativeMethods.C_DigestEncryptUpdate;
-            C_DecryptDigestUpdate = NativeMethods.C_DecryptDigestUpdate;
-            C_SignEncryptUpdate = NativeMethods.C_SignEncryptUpdate;
-            C_DecryptVerifyUpdate = NativeMethods.C_DecryptVerifyUpdate;
-            C_GenerateKey = NativeMethods.C_GenerateKey;
-            C_GenerateKeyPair = NativeMethods.C_GenerateKeyPair;
-            C_WrapKey = NativeMethods.C_WrapKey;
-            C_UnwrapKey = NativeMethods.C_UnwrapKey;
-            C_DeriveKey = NativeMethods.C_DeriveKey;
-            C_SeedRandom = NativeMethods.C_SeedRandom;
-            C_GenerateRandom = NativeMethods.C_GenerateRandom;
-            C_GetFunctionStatus = NativeMethods.C_GetFunctionStatus;
-            C_CancelFunction = NativeMethods.C_CancelFunction;
-            C_WaitForSlotEvent = NativeMethods.C_WaitForSlotEvent;
         }
 
         /// <summary>
