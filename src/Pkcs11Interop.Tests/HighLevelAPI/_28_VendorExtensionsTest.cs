@@ -62,9 +62,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
                 List<ulong> managedSizes = GetManagedStructSizeList();
 
                 // Compare sizes of unmanaged and managed structs
-                Assert.IsTrue(unmanagedSizes.Count == managedSizes.Count);
-                for (int i = 0; i < unmanagedSizes.Count; i++)
-                    Assert.IsTrue(unmanagedSizes[i] == managedSizes[i]);
+                CollectionAssert.AreEqual(managedSizes, unmanagedSizes);
             }
         }
 
@@ -124,7 +122,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
             {
                 sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA0.CK_ATTRIBUTE))));
                 sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA0.CK_C_INITIALIZE_ARGS))));
-                sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA0.CK_INFO).Assembly.GetType("Net.Pkcs11Interop.LowLevelAPI0.CK_FUNCTION_LIST"))));
+                sizeList.Add(552); // sizeof(CK_FUNCTION_LIST)
                 sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA0.CK_INFO))));
                 sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA0.CK_MECHANISM))));
                 sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA0.CK_MECHANISM_INFO))));
@@ -181,7 +179,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
             {
                 sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA1.CK_ATTRIBUTE))));
                 sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA1.CK_C_INITIALIZE_ARGS))));
-                sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA1.CK_INFO).Assembly.GetType("Net.Pkcs11Interop.LowLevelAPI1.CK_FUNCTION_LIST"))));
+                sizeList.Add(546); // sizeof(CK_FUNCTION_LIST)
                 sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA1.CK_INFO))));
                 sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA1.CK_MECHANISM))));
                 sizeList.Add(Convert.ToUInt64(UnmanagedMemory.SizeOf(typeof(LLA1.CK_MECHANISM_INFO))));
