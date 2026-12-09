@@ -38,15 +38,15 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
         {
             Helpers.CheckPlatform();
 
-            CK_VERSION version = new CK_VERSION() { Major = new byte[] { 0x00 }, Minor = new byte[] { 0x00 } };
+            CK_VERSION version = new CK_VERSION() { Major = 0x00, Minor = 0x00 };
 
             for (int i = 0; i <= 255; i++)
             {
-                version.Major[0] = Convert.ToByte(i);
+                version.Major = Convert.ToByte(i);
 
                 for (int j = 0; j <= 255; j++)
                 {
-                    version.Minor[0] = Convert.ToByte(j);
+                    version.Minor = Convert.ToByte(j);
 
                     if (j == 0)
                     {

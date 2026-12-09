@@ -49,7 +49,7 @@ namespace Net.Pkcs11Interop.HighLevelAPI1.MechanismParams
         {
             get
             {
-                return _lowLevelStruct.Major[0];
+                return _lowLevelStruct.Major;
             }
         }
 
@@ -60,7 +60,7 @@ namespace Net.Pkcs11Interop.HighLevelAPI1.MechanismParams
         {
             get
             {
-                return _lowLevelStruct.Minor[0];
+                return _lowLevelStruct.Minor;
             }
         }
 
@@ -71,8 +71,8 @@ namespace Net.Pkcs11Interop.HighLevelAPI1.MechanismParams
         /// <param name='minor'>Minor version number (the hundredths portion of the version)</param>
         public CkVersion(byte major, byte minor)
         {
-            _lowLevelStruct.Major = new byte[] { major };
-            _lowLevelStruct.Minor = new byte[] { minor };
+            _lowLevelStruct.Major = major;
+            _lowLevelStruct.Minor = minor;
         }
         
         #region IMechanismParams

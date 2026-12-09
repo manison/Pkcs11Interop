@@ -60,7 +60,7 @@ namespace Net.Pkcs11Interop.HighLevelAPI1.MechanismParams
                 {
                     CK_VERSION ckVersion = new CK_VERSION();
                     UnmanagedMemory.Read(_lowLevelStruct.Version, ckVersion);
-                    version = new CkVersion(ckVersion.Major[0], ckVersion.Minor[0]);
+                    version = new CkVersion(ckVersion.Major, ckVersion.Minor);
                 }
 
                 return version;

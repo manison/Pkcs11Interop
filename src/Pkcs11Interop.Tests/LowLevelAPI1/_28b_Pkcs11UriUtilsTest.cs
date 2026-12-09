@@ -47,7 +47,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
             CK_INFO libraryInfo = new CK_INFO();
             libraryInfo.ManufacturerId = ConvertUtils.Utf8StringToBytes("foo");
             libraryInfo.LibraryDescription = ConvertUtils.Utf8StringToBytes("bar");
-            libraryInfo.LibraryVersion = new CK_VERSION() { Major = new byte[] { 0x01 }, Minor = new byte[] { 0x00 } };
+            libraryInfo.LibraryVersion = new CK_VERSION() { Major = 0x01, Minor = 0x00 };
             Assert.IsTrue(Pkcs11UriUtils.Matches(pkcs11uri, libraryInfo));
 
             // Empty attribute
@@ -55,7 +55,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
             libraryInfo = new CK_INFO();
             libraryInfo.ManufacturerId = ConvertUtils.Utf8StringToBytes("                                ");
             libraryInfo.LibraryDescription = ConvertUtils.Utf8StringToBytes("bar");
-            libraryInfo.LibraryVersion = new CK_VERSION() { Major = new byte[] { 0x01 }, Minor = new byte[] { 0x00 } };
+            libraryInfo.LibraryVersion = new CK_VERSION() { Major = 0x01, Minor = 0x00 };
             Assert.IsTrue(Pkcs11UriUtils.Matches(pkcs11uri, libraryInfo));
 
             // Unknown path attribute in URI
@@ -63,7 +63,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
             libraryInfo = new CK_INFO();
             libraryInfo.ManufacturerId = ConvertUtils.Utf8StringToBytes("foo");
             libraryInfo.LibraryDescription = ConvertUtils.Utf8StringToBytes("bar");
-            libraryInfo.LibraryVersion = new CK_VERSION() { Major = new byte[] { 0x01 }, Minor = new byte[] { 0x00 } };
+            libraryInfo.LibraryVersion = new CK_VERSION() { Major = 0x01, Minor = 0x00 };
             Assert.IsFalse(Pkcs11UriUtils.Matches(pkcs11uri, libraryInfo));
 
             // All attributes matching
@@ -71,7 +71,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
             libraryInfo = new CK_INFO();
             libraryInfo.ManufacturerId = ConvertUtils.Utf8StringToBytes("foo");
             libraryInfo.LibraryDescription = ConvertUtils.Utf8StringToBytes("bar");
-            libraryInfo.LibraryVersion = new CK_VERSION() { Major = new byte[] { 0x01 }, Minor = new byte[] { 0x00 } };
+            libraryInfo.LibraryVersion = new CK_VERSION() { Major = 0x01, Minor = 0x00 };
             Assert.IsTrue(Pkcs11UriUtils.Matches(pkcs11uri, libraryInfo));
 
             // LibraryManufacturer nonmatching
@@ -79,7 +79,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
             libraryInfo = new CK_INFO();
             libraryInfo.ManufacturerId = ConvertUtils.Utf8StringToBytes("bar");
             libraryInfo.LibraryDescription = ConvertUtils.Utf8StringToBytes("bar");
-            libraryInfo.LibraryVersion = new CK_VERSION() { Major = new byte[] { 0x01 }, Minor = new byte[] { 0x00 } };
+            libraryInfo.LibraryVersion = new CK_VERSION() { Major = 0x01, Minor = 0x00 };
             Assert.IsFalse(Pkcs11UriUtils.Matches(pkcs11uri, libraryInfo));
 
             // LibraryDescription nonmatching
@@ -87,7 +87,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
             libraryInfo = new CK_INFO();
             libraryInfo.ManufacturerId = ConvertUtils.Utf8StringToBytes("foo");
             libraryInfo.LibraryDescription = ConvertUtils.Utf8StringToBytes("foo");
-            libraryInfo.LibraryVersion = new CK_VERSION() { Major = new byte[] { 0x01 }, Minor = new byte[] { 0x00 } };
+            libraryInfo.LibraryVersion = new CK_VERSION() { Major = 0x01, Minor = 0x00 };
             Assert.IsFalse(Pkcs11UriUtils.Matches(pkcs11uri, libraryInfo));
 
             // LibraryVersion nonmatching
@@ -95,7 +95,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
             libraryInfo = new CK_INFO();
             libraryInfo.ManufacturerId = ConvertUtils.Utf8StringToBytes("foo");
             libraryInfo.LibraryDescription = ConvertUtils.Utf8StringToBytes("bar");
-            libraryInfo.LibraryVersion = new CK_VERSION() { Major = new byte[] { 0x00 }, Minor = new byte[] { 0x01 } };
+            libraryInfo.LibraryVersion = new CK_VERSION() { Major = 0x00, Minor = 0x01 };
             Assert.IsFalse(Pkcs11UriUtils.Matches(pkcs11uri, libraryInfo));
         }
 

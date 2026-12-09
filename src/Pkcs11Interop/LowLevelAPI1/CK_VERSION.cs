@@ -35,14 +35,12 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
         /// <summary>
         /// Major version number (the integer portion of the version)
         /// </summary>
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 1)]
-        public byte[] Major;
+        public byte Major;
         
         /// <summary>
         /// Minor version number (the hundredths portion of the version)
         /// </summary>
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 1)]
-        public byte[] Minor;
+        public byte Minor;
 
         /// <summary>
         /// Returns a string that represents the current CK_VERSION structure.
@@ -50,13 +48,13 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
         /// <returns>String that represents the current CK_VERSION structure.</returns>
         public override string ToString()
         {
-            if (Minor[0] == 0x00)
+            if (Minor == 0x00)
             {
-                return string.Format("{0}.{1}", Major[0], Minor[0]);
+                return string.Format("{0}.{1}", Major, Minor);
             }
-            else if (Minor[0] <= 0x63)
+            else if (Minor <= 0x63)
             {
-                return string.Format("{0}.{1:D2}", Major[0], Minor[0]);
+                return string.Format("{0}.{1:D2}", Major, Minor);
             }
             else
             {
