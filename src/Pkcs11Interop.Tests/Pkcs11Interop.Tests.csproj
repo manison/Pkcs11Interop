@@ -10,6 +10,13 @@
     <RootNamespace>Net.Pkcs11Interop.Tests</RootNamespace>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <Pkcs11InteropAPIGeneratorAdditionalReplacements>Settings.InitArgs1/Settings.InitArgs0,(Platform.StructPackingSize != 1)/(Platform.StructPackingSize != 0)</Pkcs11InteropAPIGeneratorAdditionalReplacements>
+  </PropertyGroup>
+  <ItemGroup>
+    <CompilerVisibleProperty Include="Pkcs11InteropAPIGeneratorAdditionalReplacements" />
+  </ItemGroup>
+
   <ItemGroup>
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
   </ItemGroup>
@@ -21,6 +28,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Pkcs11Interop.Mock\Pkcs11Interop.Mock.csproj" />
     <ProjectReference Include="..\Pkcs11Interop\Pkcs11Interop.csproj" />
+    <ProjectReference Include="..\Pkcs11Interop.APISourceGenerator\Pkcs11Interop.APISourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
   <ItemGroup>

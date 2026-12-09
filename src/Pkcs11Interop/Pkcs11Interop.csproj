@@ -23,12 +23,17 @@
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EmitCompilerGeneratedFiles>false</EmitCompilerGeneratedFiles>
   </PropertyGroup>
 
   <ItemGroup Label="PackExtraContent">
     <None Include="LICENSE.txt" pack="true" PackagePath="." />
     <None Include="NOTICE.txt" pack="true" PackagePath="." />
     <None Include="Pkcs11Interop.png" pack="true" PackagePath="." />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Pkcs11Interop.APISourceGenerator\Pkcs11Interop.APISourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
   <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">

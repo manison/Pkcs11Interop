@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Pkcs11Interop\Pkcs11Interop.csproj" />
+    <ProjectReference Include="..\Pkcs11Interop.APISourceGenerator\Pkcs11Interop.APISourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
 </Project>
