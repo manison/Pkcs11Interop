@@ -103,7 +103,7 @@ namespace Net.Pkcs11Interop.Tests.LowLevelAPI1
             // Load and initialize PKCS#11 library specified by URI
             CKR rv = CKR.CKR_OK;
 
-            using (Pkcs11Library pkcs11Library = new Pkcs11Library(pkcs11Uri.ModulePath, true))
+            using (Pkcs11Library pkcs11Library = new Pkcs11Library(pkcs11Uri.ModulePath))
             {
                 rv = pkcs11Library.C_Initialize(Settings.InitArgs1);
                 if ((rv != CKR.CKR_OK) && (rv != CKR.CKR_CRYPTOKI_ALREADY_INITIALIZED))

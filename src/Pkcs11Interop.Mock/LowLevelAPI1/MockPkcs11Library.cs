@@ -57,25 +57,6 @@ namespace Net.Pkcs11Interop.Mock.LowLevelAPI1
         }
 
         /// <summary>
-        /// Loads PCKS#11 library
-        /// </summary>
-        /// <param name="libraryPath">Library name or path</param>
-        /// <param name="useGetFunctionList">Flag indicating whether cryptoki function pointers should be acquired via C_GetFunctionList (true) or via platform native function (false)</param>
-        public MockPkcs11Library(string libraryPath, bool useGetFunctionList)
-            : base(libraryPath, useGetFunctionList)
-        {
-            try
-            {
-                _mockDelegates = new MockDelegates(_libraryHandle);
-            }
-            catch
-            {
-                base.Dispose();
-                throw;
-            }
-        }
-
-        /// <summary>
         /// Obtains a list of unmanaged struct sizes.
         /// </summary>
         /// <param name="sizeList">

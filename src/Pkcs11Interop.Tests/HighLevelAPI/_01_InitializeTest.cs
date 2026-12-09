@@ -91,37 +91,5 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
                 // Do something interesting
             }
         }
-
-        /// <summary>
-        /// Example for libraries that support C_GetFunctionList()
-        /// </summary>
-        [TestMethod]
-        public void _05_Pkcs11WithGetFunctionListTest()
-        {
-            // Before an application can perform any cryptographic operations with PKCS#11 library 
-            // it has to obtain function pointers for all the Cryptoki API routines present in the library.
-            // This can be done either via C_GetFunctionList() function or via platform specific native function - GetProcAddress() on Windows and dlsym() on Unix.
-            // InitType enum can be used to specify which approach should be used.
-            using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType, InitType.WithFunctionList))
-            {
-                // Do something interesting
-            }
-        }
-
-        /// <summary>
-        /// Example for libraries that do not support C_GetFunctionList()
-        /// </summary>
-        [TestMethod]
-        public void _06_Pkcs11WithoutGetFunctionListTest()
-        {
-            // Before an application can perform any cryptographic operations with PKCS#11 library 
-            // it has to obtain function pointers for all the Cryptoki API routines present in the library.
-            // This can be done either via C_GetFunctionList() function or via platform specific native function - GetProcAddress() on Windows and dlsym() on Unix.
-            // InitType enum can be used to specify which approach should be used.
-            using (IPkcs11Library pkcs11Library = Settings.Factories.Pkcs11LibraryFactory.LoadPkcs11Library(Settings.Factories, Settings.Pkcs11LibraryPath, Settings.AppType, InitType.WithoutFunctionList))
-            {
-                // Do something interesting
-            }
-        }
     }
 }

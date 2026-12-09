@@ -122,37 +122,6 @@ namespace Net.Pkcs11Interop.HighLevelAPI1
         }
 
         /// <summary>
-        /// Loads and initializes PCKS#11 library
-        /// </summary>
-        /// <param name="factories">Factories to be used by Developer and Pkcs11Interop library</param>
-        /// <param name="libraryPath">Library name or path</param>
-        /// <param name="appType">Type of application that will be using PKCS#11 library</param>
-        /// <param name="initType">Source of PKCS#11 function pointers</param>
-        public Pkcs11Library(Pkcs11InteropFactories factories, string libraryPath, AppType appType, InitType initType)
-            : this(factories, libraryPath)
-        {
-            _logger.Debug("Pkcs11Library({0})::ctor3", _libraryPath);
-
-            try
-            {
-                _logger.Info("Loading PKCS#11 library {0}", _libraryPath);
-                _pkcs11Library = new LowLevelAPI1.Pkcs11Library(_libraryPath, (initType == InitType.WithFunctionList));
-                Initialize(appType);
-            }
-            catch
-            {
-                if (_pkcs11Library != null)
-                {
-                    _logger.Info("Unloading PKCS#11 library {0}", _libraryPath);
-                    _pkcs11Library.Dispose();
-                    _pkcs11Library = null;
-                }
-
-                throw;
-            }
-        }
-
-        /// <summary>
         /// Initializes PCKS#11 library
         /// </summary>
         /// <param name="appType">Type of application that will be using PKCS#11 library</param>

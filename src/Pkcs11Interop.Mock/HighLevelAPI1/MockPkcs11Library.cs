@@ -71,36 +71,6 @@ namespace Net.Pkcs11Interop.Mock.HighLevelAPI1
         }
 
         /// <summary>
-        /// Loads and initializes PCKS#11 library
-        /// </summary>
-        /// <param name="factories">Factories to be used by Developer and Pkcs11Interop library</param>
-        /// <param name="libraryPath">Library name or path</param>
-        /// <param name="appType">Type of application that will be using PKCS#11 library</param>
-        /// <param name="initType">Source of PKCS#11 function pointers</param>
-        public MockPkcs11Library(Pkcs11InteropFactories factories, string libraryPath, AppType appType, InitType initType)
-            : base(factories, libraryPath)
-        {
-            _logger.Debug("MockPkcs11Library({0})::ctor2", _libraryPath);
-
-            try
-            {
-                _logger.Info("Loading PKCS#11 library {0}", _libraryPath);
-                _pkcs11Library = new LowLevelAPI1.MockPkcs11Library(libraryPath, (initType == InitType.WithFunctionList));
-                Initialize(appType);
-            }
-            catch
-            {
-                if (_pkcs11Library != null)
-                {
-                    _logger.Info("Unloading PKCS#11 library {0}", _libraryPath);
-                    _pkcs11Library.Dispose();
-                    _pkcs11Library = null;
-                }
-                throw;
-            }
-        }
-
-        /// <summary>
         /// Obtains a list of unmanaged struct sizes.
         /// </summary>
         /// <returns>List of unmanaged struct sizes</returns>
