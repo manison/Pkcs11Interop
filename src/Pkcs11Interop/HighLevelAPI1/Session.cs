@@ -3285,6 +3285,78 @@ namespace Net.Pkcs11Interop.HighLevelAPI1
                 throw new Pkcs11Exception("C_CancelFunction", rv);
         }
 
+        #nullable enable
+
+        /// <inheritdoc cref="ISession.EncapsulateKey(IMechanism, IObjectHandle, List{IObjectAttribute})"/>
+        public EncapsulateKeyResult EncapsulateKey(IMechanism mechanism, IObjectHandle publicKeyHandle, List<IObjectAttribute> attributes)
+        {
+            ObjectDisposedException.ThrowIf(_disposed, this);
+
+            _logger.Debug("Session({0})::EncapsulateKey", _sessionId);
+
+            ArgumentNullException.ThrowIfNull(mechanism, nameof(mechanism));
+            ArgumentNullException.ThrowIfNull(publicKeyHandle, nameof(publicKeyHandle));
+
+            CK_MECHANISM ckMechanism = (CK_MECHANISM)mechanism.ToMarshalableStructure();
+            CK_ATTRIBUTE[]? template = AttributeCollectionToTemplate(attributes, out CULong templateLen);
+
+            CULong newKey = CK.CK_INVALID_HANDLE_CULong;
+            byte[] cipherText = new byte[1568]; // 1568 is for ML-KEM-1024, which is max for PKCS#11 3.2. Future might be larger, but they will fall to CKR_BUFFER_TOO_SMALL branch.
+            CULong cipherTextLen = new CULong((uint)cipherText.Length);
+            CKR rv = _pkcs11Library.C_EncapsulateKey(_sessionId, ref ckMechanism, ConvertUtils.CULongFromUInt64(publicKeyHandle.ObjectId), template, templateLen,
+                cipherText, ref cipherTextLen, ref newKey);
+            if (rv == CKR.CKR_BUFFER_TOO_SMALL)
+            {
+                cipherText = new byte[cipherTextLen.Value];
+                rv = _pkcs11Library.C_EncapsulateKey(_sessionId, ref ckMechanism, ConvertUtils.CULongFromUInt64(publicKeyHandle.ObjectId), template, templateLen,
+                    cipherText, ref cipherTextLen, ref newKey);
+            }
+
+            if (rv != CKR.CKR_OK)
+                throw new Pkcs11Exception("C_EncapsulateKey", rv);
+
+            return new EncapsulateKeyResult(new ObjectHandle(newKey), cipherText.AsMemory().Slice(0, checked((int)cipherTextLen.Value)));
+        }
+
+        /// <inheritdoc cref="ISession.DecapsulateKey(IMechanism, IObjectHandle, List{IObjectAttribute}, ReadOnlySpan{byte})"/>
+        public IObjectHandle DecapsulateKey(IMechanism mechanism, IObjectHandle privateKeyHandle, List<IObjectAttribute> attributes, ReadOnlySpan<byte> cipherText)
+        {
+            ObjectDisposedException.ThrowIf(_disposed, this);
+
+            _logger.Debug("Session({0})::DecapsulateKey", _sessionId);
+
+            ArgumentNullException.ThrowIfNull(mechanism, nameof(mechanism));
+            ArgumentNullException.ThrowIfNull(privateKeyHandle, nameof(privateKeyHandle));
+
+            CK_MECHANISM ckMechanism = (CK_MECHANISM)mechanism.ToMarshalableStructure();
+            CK_ATTRIBUTE[]? template = AttributeCollectionToTemplate(attributes, out CULong templateLen);
+
+            CULong newKey = CK.CK_INVALID_HANDLE_CULong;
+            CKR rv = _pkcs11Library.C_DecapsulateKey(_sessionId, ref ckMechanism, ConvertUtils.CULongFromUInt64(privateKeyHandle.ObjectId), template, templateLen,
+                cipherText, ConvertUtils.CULongFromInt32(cipherText.Length), ref newKey);
+            if (rv != CKR.CKR_OK)
+                throw new Pkcs11Exception("C_DecapsulateKey", rv);
+
+            return new ObjectHandle(newKey);
+        }
+
+        private static CK_ATTRIBUTE[]? AttributeCollectionToTemplate(List<IObjectAttribute>? attributes, out CULong templateLen)
+        {
+            CK_ATTRIBUTE[]? template = null;
+            templateLen = new CULong(0);
+            if (attributes != null)
+            {
+                template = new CK_ATTRIBUTE[attributes.Count];
+                for (int i = 0; i < attributes.Count; i++)
+                    template[i] = (CK_ATTRIBUTE)attributes[i].ToMarshalableStructure();
+                templateLen = ConvertUtils.CULongFromInt32(attributes.Count);
+            }
+            return template;
+        }
+
+#nullable restore
+
+
         #region IDisposable
 
         /// <summary>

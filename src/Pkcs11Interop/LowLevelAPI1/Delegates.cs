@@ -47,6 +47,12 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
     // CULong C_DecryptFinal(CULong session, byte[] lastPart, ref CULong lastPartLen)
     using unsafe C_DecryptFinalPointer = delegate* unmanaged[Cdecl]<CULong, byte*, ref CULong, CULong>;
 
+    // CULong C_EncapsulateKey(CULong session, ref CK_MECHANISM mechanism, CULong publicKey, CK_ATTRIBUTE[] template, CULong count, byte[] cipherText, ref CULong cipherTextLen, ref CULong key)
+    using unsafe C_EncapsulateKeyPointer = delegate* unmanaged[Cdecl]<CULong, ref CK_MECHANISM, CULong, CK_ATTRIBUTE[], CULong, byte*, ref CULong, ref CULong, CULong>;
+
+    // CULong C_DecapsulateKey(CULong session, ref CK_MECHANISM mechanism, CULong privateKey, CK_ATTRIBUTE[] template, CULong count, byte[] cipherText, CULong cipherTextLen, ref CULong key)
+    using unsafe C_DecapsulateKeyPointer = delegate* unmanaged[Cdecl]<CULong, ref CK_MECHANISM, CULong, CK_ATTRIBUTE[], CULong, byte*, CULong, ref CULong, CULong>;
+
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate CULong C_InitializeDelegate(CK_C_INITIALIZE_ARGS initArgs);
@@ -583,6 +589,16 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
         /// </summary>
         internal C_WaitForSlotEventDelegate C_WaitForSlotEvent = null;
 
+        /// <summary>
+        /// Pointer for C_EncapsulateKey
+        /// </summary>
+        unsafe internal C_EncapsulateKeyPointer C_EncapsulateKey;
+
+        /// <summary>
+        /// Pointer for C_EncapsulateKey
+        /// </summary>
+        unsafe internal C_DecapsulateKeyPointer C_DecapsulateKey;
+
         #endregion
 
         /// <summary>
@@ -654,7 +670,7 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
 
             if (bestInterfaceIndex == -1)
             {
-                throw new NotSupportedException("PKCS#11 module has no supported interface.");
+                throw new NotSupportedException("PKCS#11 library has no supported interface.");
             }
 
             Initialize((CK_FUNCTION_LIST *)interfaces[bestInterfaceIndex].FunctionList);
@@ -702,6 +718,7 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
         private unsafe void Initialize(CK_FUNCTION_LIST *ckFunctionList)
         {
             nint* functions = (nint*)&ckFunctionList->FirstFunction;
+            int version = PackVersion(ckFunctionList->version.Major, ckFunctionList->version.Minor);
             C_Initialize = UnmanagedLibrary.GetDelegateForFunctionPointer<C_InitializeDelegate>(functions[(int)FunctionIndex.C_Initialize]);
             C_Finalize = UnmanagedLibrary.GetDelegateForFunctionPointer<C_FinalizeDelegate>(functions[(int)FunctionIndex.C_Finalize]);
             C_GetInfo = UnmanagedLibrary.GetDelegateForFunctionPointer<C_GetInfoDelegate>(functions[(int)FunctionIndex.C_GetInfo]);
@@ -770,6 +787,10 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
             C_GetFunctionStatus = UnmanagedLibrary.GetDelegateForFunctionPointer<C_GetFunctionStatusDelegate>(functions[(int)FunctionIndex.C_GetFunctionStatus]);
             C_CancelFunction = UnmanagedLibrary.GetDelegateForFunctionPointer<C_CancelFunctionDelegate>(functions[(int)FunctionIndex.C_CancelFunction]);
             C_WaitForSlotEvent = UnmanagedLibrary.GetDelegateForFunctionPointer<C_WaitForSlotEventDelegate>(functions[(int)FunctionIndex.C_WaitForSlotEvent]);
+            if (version < 0x0302)
+                return;
+            C_EncapsulateKey = (C_EncapsulateKeyPointer)(functions[(int)FunctionIndex.C_EncapsulateKey]);
+            C_DecapsulateKey = (C_DecapsulateKeyPointer)(functions[(int)FunctionIndex.C_DecapsulateKey]);
         }
     }
 }

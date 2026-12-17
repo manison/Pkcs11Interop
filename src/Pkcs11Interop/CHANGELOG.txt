@@ -4,6 +4,7 @@ Pkcs11Interop 6.2.0 (xxxx-xx-xx)
   - Consolidate ULong naming convention
   - Added ISession utility extension methods
   - Added new definitions from PKCS#11 v3.0 and v3.2
+  - Support KEM encapsulation/decapsulation operations
 
 Pkcs11Interop 6.1.0 (2026-12-04)
  - Migrate to using CULong
