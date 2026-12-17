@@ -23,6 +23,8 @@ using System;
 
 // Note: Code in this file is maintained manually.
 
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
+
 namespace Net.Pkcs11Interop.Common
 {
     /// <summary>
@@ -50,11 +52,13 @@ namespace Net.Pkcs11Interop.Common
         /// </summary>
         CKA_LABEL = 0x00000003,
 
+        CKA_UNIQUE_ID = 0x00000004,
+
         /// <summary>
         /// Description of the application that manages the object [string]
         /// </summary>
         CKA_APPLICATION = 0x00000010,
-        
+
         /// <summary>
         /// Value of the object [byte array]
         /// </summary>
@@ -109,7 +113,7 @@ namespace Net.Pkcs11Interop.Common
         /// Java MIDP security domain [uint]
         /// </summary>
         CKA_JAVA_MIDP_SECURITY_DOMAIN = 0x00000088,
-        
+
         /// <summary>
         /// If not empty this attribute gives the URL where the complete certificate can be obtained [string]
         /// </summary>
@@ -204,7 +208,7 @@ namespace Net.Pkcs11Interop.Common
         /// Start date for the certificate/key [DateTime]
         /// </summary>
         CKA_START_DATE = 0x00000110,
-        
+
         /// <summary>
         /// End date for the certificate/key [DateTime]
         /// </summary>
@@ -229,27 +233,27 @@ namespace Net.Pkcs11Interop.Common
         /// Private exponent d [byte array]
         /// </summary>
         CKA_PRIVATE_EXPONENT = 0x00000123,
-        
+
         /// <summary>
         /// Prime p [byte array]
         /// </summary>
         CKA_PRIME_1 = 0x00000124,
-        
+
         /// <summary>
         /// Prime q [byte array]
         /// </summary>
         CKA_PRIME_2 = 0x00000125,
-        
+
         /// <summary>
         /// Private exponent d modulo p-1 [byte array]
         /// </summary>
         CKA_EXPONENT_1 = 0x00000126,
-        
+
         /// <summary>
         /// Private exponent d modulo q-1 [byte array]
         /// </summary>
         CKA_EXPONENT_2 = 0x00000127,
-        
+
         /// <summary>
         /// CRT coefficient q^-1 mod p [byte array]
         /// </summary>
@@ -264,17 +268,17 @@ namespace Net.Pkcs11Interop.Common
         /// Prime p (512 to 1024 bits, in steps of 64 bits) [byte array]
         /// </summary>
         CKA_PRIME = 0x00000130,
-        
+
         /// <summary>
         /// Subprime q (160 bits) [byte array]
         /// </summary>
         CKA_SUBPRIME = 0x00000131,
-        
+
         /// <summary>
         /// Base g [byte array]
         /// </summary>
         CKA_BASE = 0x00000132,
-        
+
         /// <summary>
         /// Length of the prime value [uint]
         /// </summary>
@@ -289,7 +293,7 @@ namespace Net.Pkcs11Interop.Common
         /// Length in bits of private value x [uint]
         /// </summary>
         CKA_VALUE_BITS = 0x00000160,
-        
+
         /// <summary>
         /// Length in bytes of key value [uint]
         /// </summary>
@@ -304,7 +308,7 @@ namespace Net.Pkcs11Interop.Common
         /// True only if key was either generated locally (i.e., on the token) or created as a copy of a key which had its CKA_LOCAL attribute set to true [bool]
         /// </summary>
         CKA_LOCAL = 0x00000163,
-        
+
         /// <summary>
         /// True if key has never had the CKA_EXTRACTABLE attribute set to true [bool]
         /// </summary>
@@ -314,12 +318,12 @@ namespace Net.Pkcs11Interop.Common
         /// True if key has always had the CKA_SENSITIVE attribute set to true [bool]
         /// </summary>
         CKA_ALWAYS_SENSITIVE = 0x00000165,
-        
+
         /// <summary>
         /// Identifier of the mechanism used to generate the key material [CKM/uint]
         /// </summary>
         CKA_KEY_GEN_MECHANISM = 0x00000166,
-        
+
         /// <summary>
         /// True if object can be modified [bool]
         /// </summary>
@@ -338,6 +342,7 @@ namespace Net.Pkcs11Interop.Common
         /// <summary>
         /// DER-encoding of an ANSI X9.62 Parameters value [byte array]
         /// </summary>
+        [Obsolete("This attribute has been deprecated. Use CKA_EC_PARAMS instead.")]
         CKA_ECDSA_PARAMS = 0x00000180,
 
         /// <summary>
@@ -353,11 +358,13 @@ namespace Net.Pkcs11Interop.Common
         /// <summary>
         /// True if the key requires a secondary authentication to take place before its use it allowed [bool]
         /// </summary>
+        [Obsolete]
         CKA_SECONDARY_AUTH = 0x00000200,
 
         /// <summary>
         /// Mask indicating the current state of the secondary authentication PIN [uint]
         /// </summary>
+        [Obsolete]
         CKA_AUTH_PIN_FLAGS = 0x00000201,
 
         /// <summary>
@@ -374,7 +381,7 @@ namespace Net.Pkcs11Interop.Common
         /// The attribute template to match against any keys wrapped using this wrapping key. Keys that do not match cannot be wrapped. [List of ObjectAttribute / CK_ATTRIBUTE array]
         /// </summary>
         CKA_WRAP_TEMPLATE = (CKF.CKF_ARRAY_ATTRIBUTE | 0x00000211),
-        
+
         /// <summary>
         /// The attribute template to apply to any keys unwrapped using this wrapping key. Any user supplied template is applied after this template as if the object has already been created. [List of ObjectAttribute / CK_ATTRIBUTE array]
         /// </summary>
@@ -559,6 +566,58 @@ namespace Net.Pkcs11Interop.Common
         /// A list of mechanisms allowed to be used with this key [List of CKM / List of uint / CKM array / uint array]
         /// </summary>
         CKA_ALLOWED_MECHANISMS = (CKF.CKF_ARRAY_ATTRIBUTE | 0x00000600),
+
+        CKA_PROFILE_ID = 0x00000601,
+        CKA_X2RATCHET_BAG = 0x00000602,
+        CKA_X2RATCHET_BAGSIZE = 0x00000603,
+        CKA_X2RATCHET_BOBS1STMSG = 0x00000604,
+        CKA_X2RATCHET_CKR = 0x00000605,
+        CKA_X2RATCHET_CKS = 0x00000606,
+        CKA_X2RATCHET_DHP = 0x00000607,
+        CKA_X2RATCHET_DHR = 0x00000608,
+        CKA_X2RATCHET_DHS = 0x00000609,
+        CKA_X2RATCHET_HKR = 0x0000060A,
+        CKA_X2RATCHET_HKS = 0x0000060B,
+        CKA_X2RATCHET_ISALICE = 0x0000060C,
+        CKA_X2RATCHET_NHKR = 0x0000060D,
+        CKA_X2RATCHET_NHKS = 0x0000060E,
+        CKA_X2RATCHET_NR = 0x0000060F,
+        CKA_X2RATCHET_NS = 0x00000610,
+        CKA_X2RATCHET_PNS = 0x00000611,
+        CKA_X2RATCHET_RK = 0x00000612,
+        CKA_HSS_LEVELS = 0x00000617,
+        CKA_HSS_LMS_TYPE = 0x00000618,
+        CKA_HSS_LMOTS_TYPE = 0x00000619,
+        CKA_HSS_LMS_TYPES = 0x0000061A,
+        CKA_HSS_LMOTS_TYPES = 0x0000061B,
+        CKA_HSS_KEYS_REMAINING = 0x0000061C,
+        CKA_PARAMETER_SET = 0x0000061D,
+        CKA_OBJECT_VALIDATION_FLAGS = 0x0000061E,
+        CKA_VALIDATION_TYPE = 0x0000061F,
+        CKA_VALIDATION_VERSION = 0x00000620,
+        CKA_VALIDATION_LEVEL = 0x00000621,
+        CKA_VALIDATION_MOD,E_ID = 0x00000622,
+        CKA_VALIDATION_FLAG = 0x00000623,
+        CKA_VALIDATION_AUTHORITY_TYPE = 0x00000624,
+        CKA_VALIDATION_COUNTRY = 0x00000625,
+        CKA_VALIDATION_CERTIFICATE_IDENTIFIER = 0x00000626,
+        CKA_VALIDATION_CERTIFICATE_URI = 0x00000627,
+        CKA_VALIDATION_VENDOR_URI = 0x00000628,
+        CKA_VALIDATION_PROFILE = 0x00000629,
+        CKA_ENCAPSULATE_TEMPLATE = 0x0000062A,
+        CKA_DECAPSULATE_TEMPLATE = 0x0000062B,
+        CKA_TRUST_SERVER_AUTH = 0x0000062C,
+        CKA_TRUST_CLIENT_AUTH = 0x0000062D,
+        CKA_TRUST_CODE_SIGNING = 0x0000062E,
+        CKA_TRUST_EMAIL_PROTECTION = 0x0000062F,
+        CKA_TRUST_IPSEC_IKE = 0x00000630,
+        CKA_TRUST_TIME_STAMPING = 0x00000631,
+        CKA_TRUST_OCSP_SIGNING = 0x00000632,
+        CKA_ENCAPSULATE = 0x00000633,
+        CKA_DECAPSULATE = 0x00000634,
+        CKA_HASH_OF_CERTIFICATE = 0x00000635,
+        CKA_PUBLIC_CRC64_VALUE = 0x00000636,
+        CKA_SEED = 0x00000637,
 
         /// <summary>
         /// Permanently reserved for token vendors

@@ -23,6 +23,8 @@ using System;
 
 // Note: Code in this file is maintained manually.
 
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
+
 namespace Net.Pkcs11Interop.Common
 {
     /// <summary>
@@ -105,6 +107,8 @@ namespace Net.Pkcs11Interop.Common
         /// </summary>
         CKM_SHA1_RSA_PKCS_PSS = 0x0000000E,
 
+        CKM_ML_KEM_KEY_PAIR_GEN = 0x0000000F,
+
         /// <summary>
         /// The DSA key pair generation mechanism
         /// </summary>
@@ -140,6 +144,15 @@ namespace Net.Pkcs11Interop.Common
         /// </summary>
         CKM_DSA_SHA512 = 0x00000016,
 
+        CKM_ML_KEM = 0x00000017,
+        CKM_DSA_SHA3_224 = 0x00000018,
+        CKM_DSA_SHA3_256 = 0x00000019,
+        CKM_DSA_SHA3_384 = 0x0000001A,
+        CKM_DSA_SHA3_512 = 0x0000001B,
+        CKM_ML_DSA_KEY_PAIR_GEN = 0x0000001C,
+        CKM_ML_DSA = 0x0000001D,
+        CKM_HASH_ML_DSA = 0x0000001F,
+
         /// <summary>
         /// The PKCS #3 Diffie-Hellman key pair generation mechanism
         /// </summary>
@@ -149,6 +162,18 @@ namespace Net.Pkcs11Interop.Common
         /// The PKCS #3 Diffie-Hellman key derivation mechanism
         /// </summary>
         CKM_DH_PKCS_DERIVE = 0x00000021,
+        CKM_HASH_ML_DSA_SHA224 = 0x00000023,
+        CKM_HASH_ML_DSA_SHA256 = 0x00000024,
+        CKM_HASH_ML_DSA_SHA384 = 0x00000025,
+        CKM_HASH_ML_DSA_SHA512 = 0x00000026,
+        CKM_HASH_ML_DSA_SHA3_224 = 0x00000027,
+        CKM_HASH_ML_DSA_SHA3_256 = 0x00000028,
+        CKM_HASH_ML_DSA_SHA3_384 = 0x00000029,
+        CKM_HASH_ML_DSA_SHA3_512 = 0x0000002A,
+        CKM_HASH_ML_DSA_SHAKE128 = 0x0000002B,
+        CKM_HASH_ML_DSA_SHAKE256 = 0x0000002C,
+        CKM_SLH_DSA_KEY_PAIR_GEN = 0x0000002D,
+        CKM_SLH_DSA = 0x0000002E,
 
         /// <summary>
         /// The X9.42 Diffie-Hellman key pair generation mechanism
@@ -169,12 +194,23 @@ namespace Net.Pkcs11Interop.Common
         /// The X9.42 Diffie-Hellman Menezes-Qu-Vanstone (MQV) key derivation mechanism
         /// </summary>
         CKM_X9_42_MQV_DERIVE = 0x00000033,
+        CKM_HASH_SLH_DSA = 0x00000034,
+        CKM_HASH_SLH_DSA_SHA224 = 0x00000036,
+        CKM_HASH_SLH_DSA_SHA256 = 0x00000037,
+        CKM_HASH_SLH_DSA_SHA384 = 0x00000038,
+        CKM_HASH_SLH_DSA_SHA512 = 0x00000039,
+        CKM_HASH_SLH_DSA_SHA3_224 = 0x0000003A,
+        CKM_HASH_SLH_DSA_SHA3_256 = 0x0000003B,
+        CKM_HASH_SLH_DSA_SHA3_384 = 0x0000003C,
+        CKM_HASH_SLH_DSA_SHA3_512 = 0x0000003D,
+        CKM_HASH_SLH_DSA_SHAKE128 = 0x0000003E,
+        CKM_HASH_SLH_DSA_SHAKE256 = 0x0000003F,
 
         /// <summary>
         /// PKCS #1 v1.5 RSA signature with SHA-256 mechanism
         /// </summary>
         CKM_SHA256_RSA_PKCS = 0x00000040,
-        
+
         /// <summary>
         /// PKCS #1 v1.5 RSA signature with SHA-384 mechanism
         /// </summary>
@@ -270,6 +306,17 @@ namespace Net.Pkcs11Interop.Common
         /// </summary>
         CKM_SHA512_T_KEY_DERIVATION = 0x00000053,
 
+        CKM_TLS12_EXTENDED_MASTER_KEY_DERIVE = 0x00000056,
+        CKM_TLS12_EXTENDED_MASTER_KEY_DERIVE_DH = 0x00000057,
+        CKM_SHA3_256_RSA_PKCS = 0x00000060,
+        CKM_SHA3_384_RSA_PKCS = 0x00000061,
+        CKM_SHA3_512_RSA_PKCS = 0x00000062,
+        CKM_SHA3_256_RSA_PKCS_PSS = 0x00000063,
+        CKM_SHA3_384_RSA_PKCS_PSS = 0x00000064,
+        CKM_SHA3_512_RSA_PKCS_PSS = 0x00000065,
+        CKM_SHA3_224_RSA_PKCS = 0x00000066,
+        CKM_SHA3_224_RSA_PKCS_PSS = 0x00000067,
+
         /// <summary>
         /// The RC2 key generation mechanism
         /// </summary>
@@ -289,7 +336,7 @@ namespace Net.Pkcs11Interop.Common
         /// Special case of general-length RC2-MAC mechanism
         /// </summary>
         CKM_RC2_MAC = 0x00000103,
-        
+
         /// <summary>
         /// General-length RC2-MAC mechanism based on data authentication as defined in FIPS PUB 113
         /// </summary>
@@ -334,7 +381,7 @@ namespace Net.Pkcs11Interop.Common
         /// General-length DES-MAC mechanism based on data authentication as defined in FIPS PUB 113
         /// </summary>
         CKM_DES_MAC_GENERAL = 0x00000124,
-        
+
         /// <summary>
         /// DES-CBC encryption mechanism with cipher-block chaining mode (CBC) and PKCS#7 padding
         /// </summary>
@@ -344,7 +391,7 @@ namespace Net.Pkcs11Interop.Common
         /// Double-length DES key generation mechanism
         /// </summary>
         CKM_DES2_KEY_GEN = 0x00000130,
-        
+
         /// <summary>
         /// Triple-length DES key generation mechanism
         /// </summary>
@@ -600,11 +647,28 @@ namespace Net.Pkcs11Interop.Common
         /// </summary>
         CKM_ACTI_KEY_GEN = 0x000002A1,
 
+        CKM_SHA3_256 = 0x000002B0,
+        CKM_SHA3_256_HMAC = 0x000002B1,
+        CKM_SHA3_256_HMAC_GENERAL = 0x000002B2,
+        CKM_SHA3_256_KEY_GEN = 0x000002B3,
+        CKM_SHA3_224 = 0x000002B5,
+        CKM_SHA3_224_HMAC = 0x000002B6,
+        CKM_SHA3_224_HMAC_GENERAL = 0x000002B7,
+        CKM_SHA3_224_KEY_GEN = 0x000002B8,
+        CKM_SHA3_384 = 0x000002C0,
+        CKM_SHA3_384_HMAC = 0x000002C1,
+        CKM_SHA3_384_HMAC_GENERAL = 0x000002C2,
+        CKM_SHA3_384_KEY_GEN = 0x000002C3,
+        CKM_SHA3_512 = 0x000002D0,
+        CKM_SHA3_512_HMAC = 0x000002D1,
+        CKM_SHA3_512_HMAC_GENERAL = 0x000002D2,
+        CKM_SHA3_512_KEY_GEN = 0x000002D3,
+
         /// <summary>
         /// CAST key generation mechanism
         /// </summary>
         CKM_CAST_KEY_GEN = 0x00000300,
-        
+
         /// <summary>
         /// CAST-ECB encryption mechanism with electronic codebook mode (ECB)
         /// </summary>
@@ -629,7 +693,7 @@ namespace Net.Pkcs11Interop.Common
         /// CAST-CBC encryption mechanism with cipher-block chaining mode (CBC) and PKCS#7 padding
         /// </summary>
         CKM_CAST_CBC_PAD = 0x00000305,
-        
+
         /// <summary>
         /// CAST3 key generation mechanism
         /// </summary>
@@ -644,7 +708,7 @@ namespace Net.Pkcs11Interop.Common
         /// CAST3-CBC encryption mechanism with cipher-block chaining mode (CBC)
         /// </summary>
         CKM_CAST3_CBC = 0x00000312,
-        
+
         /// <summary>
         /// Special case of general-length CAST3-MAC mechanism
         /// </summary>
@@ -659,10 +723,11 @@ namespace Net.Pkcs11Interop.Common
         /// CAST3-CBC encryption mechanism with cipher-block chaining mode (CBC) and PKCS#7 padding
         /// </summary>
         CKM_CAST3_CBC_PAD = 0x00000315,
-        
+
         /// <summary>
         /// CAST128 key generation mechanism
         /// </summary>
+        [Obsolete("This mechanism has been deprecated. Use CKM_CAST128_KEY_GEN instead.")]
         CKM_CAST5_KEY_GEN = 0x00000320,
 
         /// <summary>
@@ -673,6 +738,7 @@ namespace Net.Pkcs11Interop.Common
         /// <summary>
         /// CAST128-ECB encryption mechanism with electronic codebook mode (ECB)
         /// </summary>
+        [Obsolete("This mechanism has been deprecated. Use CKM_CAST128_ECB instead.")]
         CKM_CAST5_ECB = 0x00000321,
 
         /// <summary>
@@ -683,6 +749,7 @@ namespace Net.Pkcs11Interop.Common
         /// <summary>
         /// CAST128-CBC encryption mechanism with cipher-block chaining mode (CBC)
         /// </summary>
+        [Obsolete("This mechanism has been deprecated. Use CKM_CAST128_CBC instead.")]
         CKM_CAST5_CBC = 0x00000322,
 
         /// <summary>
@@ -693,6 +760,7 @@ namespace Net.Pkcs11Interop.Common
         /// <summary>
         /// Special case of general-length CAST128-MAC mechanism
         /// </summary>
+        [Obsolete("This mechanism has been deprecated. Use CKM_CAST128_MAC instead.")]
         CKM_CAST5_MAC = 0x00000323,
 
         /// <summary>
@@ -703,6 +771,7 @@ namespace Net.Pkcs11Interop.Common
         /// <summary>
         /// General-length CAST128-MAC mechanism based on data authentication as defined in FIPS PUB 113
         /// </summary>
+        [Obsolete("This mechanism has been deprecated. Use CKM_CAST128_MAC_GENERAL instead.")]
         CKM_CAST5_MAC_GENERAL = 0x00000324,
 
         /// <summary>
@@ -713,13 +782,14 @@ namespace Net.Pkcs11Interop.Common
         /// <summary>
         /// CAST128-CBC encryption mechanism with cipher-block chaining mode (CBC) and PKCS#7 padding
         /// </summary>
+        [Obsolete("This mechanism has been deprecated. Use CKM_CAST128_CBC_PAD instead.")]
         CKM_CAST5_CBC_PAD = 0x00000325,
 
         /// <summary>
         /// CAST128-CBC encryption mechanism with cipher-block chaining mode (CBC) and PKCS#7 padding
         /// </summary>
         CKM_CAST128_CBC_PAD = 0x00000325,
-        
+
         /// <summary>
         /// RC5 key generation mechanism
         /// </summary>
@@ -749,7 +819,7 @@ namespace Net.Pkcs11Interop.Common
         /// RC5-CBC encryption mechanism with cipher-block chaining mode (CBC) and PKCS#7 padding
         /// </summary>
         CKM_RC5_CBC_PAD = 0x00000335,
-        
+
         /// <summary>
         /// IDEA key generation mechanism
         /// </summary>
@@ -779,7 +849,7 @@ namespace Net.Pkcs11Interop.Common
         /// IDEA-CBC encryption mechanism with cipher-block chaining mode (CBC) and PKCS#7 padding
         /// </summary>
         CKM_IDEA_CBC_PAD = 0x00000345,
-        
+
         /// <summary>
         /// The generic secret key generation mechanism
         /// </summary>
@@ -801,7 +871,7 @@ namespace Net.Pkcs11Interop.Common
         CKM_CONCATENATE_DATA_AND_BASE = 0x00000363,
 
         /// <summary>
-        /// Key derivation mechanism that 
+        /// Key derivation mechanism that
         /// </summary>
         CKM_XOR_BASE_AND_DATA = 0x00000364,
 
@@ -814,7 +884,7 @@ namespace Net.Pkcs11Interop.Common
         /// Mechanism for pre_master key generation in SSL 3.0
         /// </summary>
         CKM_SSL3_PRE_MASTER_KEY_GEN = 0x00000370,
-        
+
         /// <summary>
         /// Mechanism for master key derivation in SSL 3.0
         /// </summary>
@@ -884,21 +954,34 @@ namespace Net.Pkcs11Interop.Common
         /// SHA-256 key derivation mechanism
         /// </summary>
         CKM_SHA256_KEY_DERIVATION = 0x00000393,
-        
+
         /// <summary>
         /// SHA-384 key derivation mechanism
         /// </summary>
         CKM_SHA384_KEY_DERIVATION = 0x00000394,
-        
+
         /// <summary>
         /// SHA-512 key derivation mechanism
         /// </summary>
         CKM_SHA512_KEY_DERIVATION = 0x00000395,
-        
+
         /// <summary>
         /// SHA-224 key derivation mechanism
         /// </summary>
         CKM_SHA224_KEY_DERIVATION = 0x00000396,
+
+        CKM_SHA3_256_KEY_DERIVATION = 0x00000397,
+        CKM_SHA3_256_KEY_DERIVE = 0x00000397,
+        CKM_SHA3_224_KEY_DERIVATION = 0x00000398,
+        CKM_SHA3_224_KEY_DERIVE = 0x00000398,
+        CKM_SHA3_384_KEY_DERIVATION = 0x00000399,
+        CKM_SHA3_384_KEY_DERIVE = 0x00000399,
+        CKM_SHA3_512_KEY_DERIVATION = 0x0000039A,
+        CKM_SHA3_512_KEY_DERIVE = 0x0000039A,
+        CKM_SHAKE_128_KEY_DERIVATION = 0x0000039B,
+        CKM_SHAKE_128_KEY_DERIVE = 0x0000039B,
+        CKM_SHAKE_256_KEY_DERIVATION = 0x0000039C,
+        CKM_SHAKE_256_KEY_DERIVE = 0x0000039C,
 
         /// <summary>
         /// MD2-PBE for DES-CBC mechanism used for generating a DES secret key and an IV from a password and a salt value by using the MD2 digest algorithm and an iteration count. This functionality is defined in PKCS#5 as PBKDF1.
@@ -923,6 +1006,7 @@ namespace Net.Pkcs11Interop.Common
         /// <summary>
         /// MD5-PBE for CAST128-CBC (CAST5-CBC) mechanism used for generating a CAST128 (CAST5) secret key and an IV from a password and a salt value by using the MD5 digest algorithm and an iteration count.
         /// </summary>
+        [Obsolete("This mechanism has been deprecated. Use CKM_PBE_MD5_CAST128_CBC instead.")]
         CKM_PBE_MD5_CAST5_CBC = 0x000003A4,
 
         /// <summary>
@@ -933,6 +1017,7 @@ namespace Net.Pkcs11Interop.Common
         /// <summary>
         /// SHA-1-PBE for CAST128-CBC (CAST5-CBC) mechanism used for generating a CAST128 (CAST5) secret key and an IV from a password and a salt value by using the SHA-1 digest algorithm and an iteration count.
         /// </summary>
+        [Obsolete("This mechanism has been deprecated. Use CKM_PBE_SHA1_CAST128_CBC instead.")]
         CKM_PBE_SHA1_CAST5_CBC = 0x000003A5,
 
         /// <summary>
@@ -1084,12 +1169,12 @@ namespace Net.Pkcs11Interop.Common
         /// The CT-KIP key wrap and unwrap mechanism
         /// </summary>
         CKM_KIP_WRAP = 0x00000511,
-        
+
         /// <summary>
         /// The CT-KIP signature (MAC) mechanism
         /// </summary>
         CKM_KIP_MAC = 0x00000512,
-        
+
         /// <summary>
         /// The Camellia key generation mechanism
         /// </summary>
@@ -1119,7 +1204,7 @@ namespace Net.Pkcs11Interop.Common
         /// Camellia-CBC encryption mechanism with cipher-block chaining mode (CBC) and PKCS#7 padding
         /// </summary>
         CKM_CAMELLIA_CBC_PAD = 0x00000555,
-        
+
         /// <summary>
         /// Key derivation mechanism based on Camellia-ECB encryption mechanism with electronic codebook mode (ECB)
         /// </summary>
@@ -1134,7 +1219,7 @@ namespace Net.Pkcs11Interop.Common
         /// Camellia-CTR mechanism for encryption and decryption with CAMELLIA in counter mode
         /// </summary>
         CKM_CAMELLIA_CTR = 0x00000558,
-        
+
         /// <summary>
         /// The ARIA key generation mechanism
         /// </summary>
@@ -1289,7 +1374,7 @@ namespace Net.Pkcs11Interop.Common
         /// The FORTEZZA timestamp mechanism
         /// </summary>
         CKM_FORTEZZA_TIMESTAMP = 0x00001020,
-        
+
         /// <summary>
         /// The BATON key generation mechanism
         /// </summary>
@@ -1324,10 +1409,11 @@ namespace Net.Pkcs11Interop.Common
         /// BATON mechanism for wrapping and unwrapping of secret keys (MEK)
         /// </summary>
         CKM_BATON_WRAP = 0x00001036,
-        
+
         /// <summary>
         /// The EC (also related to ECDSA) key pair generation mechanism
         /// </summary>
+        [Obsolete("This mechanism has been deprecated. Use CKM_EC_KEY_PAIR_GEN instead.")]
         CKM_ECDSA_KEY_PAIR_GEN = 0x00001040,
 
         /// <summary>
@@ -1364,6 +1450,8 @@ namespace Net.Pkcs11Interop.Common
         /// The ECDSA with SHA-512 mechanism
         /// </summary>
         CKM_ECDSA_SHA512 = 0x00001046,
+
+        CKM_EC_KEY_PAIR_GEN_W_EXTRA_BITS = 0x0000140B,
 
         /// <summary>
         /// The elliptic curve Diffie-Hellman (ECDH) key derivation mechanism
@@ -1424,6 +1512,9 @@ namespace Net.Pkcs11Interop.Common
         /// The FASTHASH digesting mechanism
         /// </summary>
         CKM_FASTHASH = 0x00001070,
+
+        CKM_AES_XTS = 0x00001071,
+        CKM_AES_XTS_KEY_GEN = 0x00001072,
 
         /// <summary>
         /// The AES key generation mechanism
@@ -1620,6 +1711,11 @@ namespace Net.Pkcs11Interop.Common
         /// </summary>
         CKM_GOST28147_KEY_WRAP = 0x00001224,
 
+        CKM_CHACHA20_KEY_GEN = 0x00001225,
+        CKM_CHACHA20 = 0x00001226,
+        CKM_POLY1305_KEY_GEN = 0x00001227,
+        CKM_POLY1305 = 0x00001228,
+
         /// <summary>
         /// The DSA domain parameter generation mechanism
         /// </summary>
@@ -1644,6 +1740,8 @@ namespace Net.Pkcs11Interop.Common
         /// The DSA Shawe-Taylor domain parameter generation mechanism based on the DSA defined in Appendix A.1.2 of FIPS PUB 186-4
         /// </summary>
         CKM_DSA_SHAWE_TAYLOR_PARAMETER_GEN = 0x00002004,
+
+        CKM_DSA_FIPS_G_GEN = 0x00002005,
 
         /// <summary>
         /// AES-OFB encryption mechanism with output feedback mode (OFB)
@@ -1680,6 +1778,9 @@ namespace Net.Pkcs11Interop.Common
         /// </summary>
         CKM_AES_KEY_WRAP_PAD = 0x0000210A,
 
+        CKM_AES_KEY_WRAP_KWP = 0x0000210B,
+        CKM_AES_KEY_WRAP_PKCS7 = 0x0000210C,
+
         /// <summary>
         /// Multi-purpose mechanism based on the RSA public-key cryptosystem and the block formats initially defined in PKCS#1 v1.5, with additional formatting rules defined in TCPA TPM Specification Version 1.1b
         /// </summary>
@@ -1689,6 +1790,73 @@ namespace Net.Pkcs11Interop.Common
         /// Multi-purpose mechanism based on the RSA public-key cryptosystem and the OAEP block format defined in PKCS #1, with additional formatting defined in TCPA TPM Specification Version 1.1b
         /// </summary>
         CKM_RSA_PKCS_OAEP_TPM_1_1 = 0x00004002,
+
+        CKM_SHA_1_KEY_GEN = 0x00004003,
+        CKM_SHA224_KEY_GEN = 0x00004004,
+        CKM_SHA256_KEY_GEN = 0x00004005,
+        CKM_SHA384_KEY_GEN = 0x00004006,
+        CKM_SHA512_KEY_GEN = 0x00004007,
+        CKM_SHA512_224_KEY_GEN = 0x00004008,
+        CKM_SHA512_256_KEY_GEN = 0x00004009,
+        CKM_SHA512_T_KEY_GEN = 0x0000400A,
+        CKM_NULL = 0x0000400B,
+        CKM_BLAKE2B_160 = 0x0000400C,
+        CKM_BLAKE2B_160_HMAC = 0x0000400D,
+        CKM_BLAKE2B_160_HMAC_GENERAL = 0x0000400E,
+        CKM_BLAKE2B_160_KEY_DERIVE = 0x0000400F,
+        CKM_BLAKE2B_160_KEY_GEN = 0x00004010,
+        CKM_BLAKE2B_256 = 0x00004011,
+        CKM_BLAKE2B_256_HMAC = 0x00004012,
+        CKM_BLAKE2B_256_HMAC_GENERAL = 0x00004013,
+        CKM_BLAKE2B_256_KEY_DERIVE = 0x00004014,
+        CKM_BLAKE2B_256_KEY_GEN = 0x00004015,
+        CKM_BLAKE2B_384 = 0x00004016,
+        CKM_BLAKE2B_384_HMAC = 0x00004017,
+        CKM_BLAKE2B_384_HMAC_GENERAL = 0x00004018,
+        CKM_BLAKE2B_384_KEY_DERIVE = 0x00004019,
+        CKM_BLAKE2B_384_KEY_GEN = 0x0000401A,
+        CKM_BLAKE2B_512 = 0x0000401B,
+        CKM_BLAKE2B_512_HMAC = 0x0000401C,
+        CKM_BLAKE2B_512_HMAC_GENERAL = 0x0000401D,
+        CKM_BLAKE2B_512_KEY_DERIVE = 0x0000401E,
+        CKM_BLAKE2B_512_KEY_GEN = 0x0000401F,
+        CKM_SALSA20 = 0x00004020,
+        CKM_CHACHA20_POLY1305 = 0x00004021,
+        CKM_SALSA20_POLY1305 = 0x00004022,
+        CKM_X3DH_INITIALIZE = 0x00004023,
+        CKM_X3DH_RESPOND = 0x00004024,
+        CKM_X2RATCHET_INITIALIZE = 0x00004025,
+        CKM_X2RATCHET_RESPOND = 0x00004026,
+        CKM_X2RATCHET_ENCRYPT = 0x00004027,
+        CKM_X2RATCHET_DECRYPT = 0x00004028,
+        CKM_XEDDSA = 0x00004029,
+        CKM_HKDF_DERIVE = 0x0000402A,
+        CKM_HKDF_DATA = 0x0000402B,
+        CKM_HKDF_KEY_GEN = 0x0000402C,
+        CKM_SALSA20_KEY_GEN = 0x0000402D,
+        CKM_ECDSA_SHA3_224 = 0x00001047,
+        CKM_ECDSA_SHA3_256 = 0x00001048,
+        CKM_ECDSA_SHA3_384 = 0x00001049,
+        CKM_ECDSA_SHA3_512 = 0x0000104A,
+        CKM_EC_EDWARDS_KEY_PAIR_GEN = 0x00001055,
+        CKM_EC_MONTGOMERY_KEY_PAIR_GEN = 0x00001056,
+        CKM_EDDSA = 0x00001057,
+        CKM_SP800_108_COUNTER_KDF = 0x000003AC,
+        CKM_SP800_108_FEEDBACK_KDF = 0x000003AD,
+        CKM_SP800_108_DOUBLE_PIPELINE_KDF = 0x000003AE,
+        CKM_IKE2_PRF_PLUS_DERIVE = 0x0000402E,
+        CKM_IKE_PRF_DERIVE = 0x0000402F,
+        CKM_IKE1_PRF_DERIVE = 0x00004030,
+        CKM_IKE1_EXTENDED_DERIVE = 0x00004031,
+        CKM_HSS_KEY_PAIR_GEN = 0x00004032,
+        CKM_HSS = 0x00004033,
+        CKM_XMSS_KEY_PAIR_GEN = 0x00004034,
+        CKM_XMSSMT_KEY_PAIR_GEN = 0x00004035,
+        CKM_XMSS = 0x00004036,
+        CKM_XMSSMT = 0x00004037,
+        CKM_ECDH_X_AES_KEY_WRAP = 0x00004038,
+        CKM_ECDH_COF_AES_KEY_WRAP = 0x00004039,
+        CKM_PUB_KEY_FROM_PRIV_KEY = 0x0000403A,
 
         /// <summary>
         /// Permanently reserved for token vendors

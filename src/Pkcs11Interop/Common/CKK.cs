@@ -23,6 +23,8 @@ using System;
 
 // Note: Code in this file is maintained manually.
 
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or memberz
+
 namespace Net.Pkcs11Interop.Common
 {
     /// <summary>
@@ -44,10 +46,11 @@ namespace Net.Pkcs11Interop.Common
         /// DH (Diffie-Hellman) key
         /// </summary>
         CKK_DH = 0x00000002,
-        
+
         /// <summary>
         /// EC (Elliptic Curve) key
         /// </summary>
+        [Obsolete("This key type has been deprecated. Use CKK_EC instead.")]
         CKK_ECDSA = 0x00000003,
 
         /// <summary>
@@ -94,7 +97,7 @@ namespace Net.Pkcs11Interop.Common
         /// Triple-length DES key
         /// </summary>
         CKK_DES3 = 0x00000015,
-        
+
         /// <summary>
         /// CAST key
         /// </summary>
@@ -108,13 +111,14 @@ namespace Net.Pkcs11Interop.Common
         /// <summary>
         /// CAST128 key
         /// </summary>
+        [Obsolete("This key type has been deprecated. Use CKK_CAST128 instead.")]
         CKK_CAST5 = 0x00000018,
 
         /// <summary>
         /// CAST128 key
         /// </summary>
         CKK_CAST128 = 0x00000018,
-        
+
         /// <summary>
         /// RC5 key
         /// </summary>
@@ -179,7 +183,7 @@ namespace Net.Pkcs11Interop.Common
         /// Camellia key
         /// </summary>
         CKK_CAMELLIA = 0x00000025,
-        
+
         /// <summary>
         /// ARIA key
         /// </summary>
@@ -244,6 +248,32 @@ namespace Net.Pkcs11Interop.Common
         /// GOST 28147-89 key or domain parameter
         /// </summary>
         CKK_GOST28147 = 0x00000032,
+
+        CKK_CHACHA20 = 0x00000033,
+        CKK_POLY1305 = 0x00000034,
+        CKK_AES_XTS = 0x00000035,
+        CKK_SHA3_224_HMAC = 0x00000036,
+        CKK_SHA3_256_HMAC = 0x00000037,
+        CKK_SHA3_384_HMAC = 0x00000038,
+        CKK_SHA3_512_HMAC = 0x00000039,
+        CKK_BLAKE2B_160_HMAC = 0x0000003A,
+        CKK_BLAKE2B_256_HMAC = 0x0000003B,
+        CKK_BLAKE2B_384_HMAC = 0x0000003C,
+        CKK_BLAKE2B_512_HMAC = 0x0000003D,
+        CKK_SALSA20 = 0x0000003E,
+        CKK_X2RATCHET = 0x0000003F,
+        CKK_EC_EDWARDS = 0x00000040,
+        CKK_EC_MONTGOMERY = 0x00000041,
+        CKK_HKDF = 0x00000042,
+        CKK_SHA512_224_HMAC = 0x00000043,
+        CKK_SHA512_256_HMAC = 0x00000044,
+        CKK_SHA512_T_HMAC = 0x00000045,
+        CKK_HSS = 0x00000046,
+        CKK_XMSS = 0x00000047,
+        CKK_XMSSMT = 0x00000048,
+        CKK_ML_KEM = 0x00000049,
+        CKK_ML_DSA = 0x0000004A,
+        CKK_SLH_DSA = 0x0000004B,
 
         /// <summary>
         /// Permanently reserved for token vendors
