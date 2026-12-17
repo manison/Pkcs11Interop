@@ -661,14 +661,12 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
         }
 
         private static unsafe bool IsPkcs11Interface(byte* name)
+            => IsPkcs11Interface(MemoryMarshal.CreateReadOnlySpanFromNullTerminated(name));
+
+        private static bool IsPkcs11Interface(ReadOnlySpan<byte> name)
         {
-            int length = 0;
-            while (name[length] != 0)
-                length++;
-
             ReadOnlySpan<byte> pkcs11InterfaceName = "PKCS 11"u8;
-
-            return new ReadOnlySpan<byte>(name, length).SequenceEqual(pkcs11InterfaceName);
+            return name.SequenceEqual(pkcs11InterfaceName);
         }
 
         private static bool IsVersionSupported(byte major, byte minor)
