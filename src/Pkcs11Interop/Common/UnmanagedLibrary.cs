@@ -20,8 +20,6 @@
  */
 
 using System;
-using System.ComponentModel;
-using System.IO;
 using System.Runtime.InteropServices;
 
 // Note: Code in this file is maintained manually.
@@ -61,6 +59,18 @@ namespace Net.Pkcs11Interop.Common
         public static IntPtr GetFunctionPointer(IntPtr libraryHandle, string function)
         {
             return NativeLibrary.GetExport(libraryHandle, function);
+        }
+
+        /// <summary>
+        /// Gets function pointer for specified unmanaged function
+        /// </summary>
+        /// <param name='libraryHandle'>Dynamic library handle</param>
+        /// <param name='function'>Function name</param>
+        /// <param name='address'>Function address</param>
+        /// <returns>The function pointer for specified unmanaged function</returns>
+        public static bool TryGetFunctionPointer(IntPtr libraryHandle, string function, out IntPtr address)
+        {
+            return NativeLibrary.TryGetExport(libraryHandle, function, out address);
         }
 
         /// <summary>

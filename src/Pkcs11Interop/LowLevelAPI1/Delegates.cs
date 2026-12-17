@@ -597,14 +597,13 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
 
         private void InitializeModern(nint libraryHandle)
         {
-            nint cGetInterfaceListPtr = UnmanagedLibrary.GetFunctionPointer(libraryHandle, "C_GetInterfaceList");
-            if (cGetInterfaceListPtr == 0)
+            if (UnmanagedLibrary.TryGetFunctionPointer(libraryHandle, "C_GetInterfaceList", out nint cGetInterfaceListPtr))
             {
-                InitializeWithGetFunctionList(libraryHandle);
+                InitializeWithGetInterface(libraryHandle, cGetInterfaceListPtr);
             }
             else
             {
-                InitializeWithGetInterface(libraryHandle, cGetInterfaceListPtr);
+                InitializeWithGetFunctionList(libraryHandle);
             }
         }
 
