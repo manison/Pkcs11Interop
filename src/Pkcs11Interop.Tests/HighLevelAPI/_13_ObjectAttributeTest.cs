@@ -103,7 +103,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
             using (IObjectAttribute attr = Settings.Factories.ObjectAttributeFactory.Create(CKA.CKA_CLASS, value))
             {
                 Assert.IsTrue(attr.Type == ConvertUtils.UInt64FromCKA(CKA.CKA_CLASS));
-                Assert.IsTrue(attr.GetValueAsUlong() == value);
+                Assert.IsTrue(attr.GetValueAsULong() == value);
             }
         }
 

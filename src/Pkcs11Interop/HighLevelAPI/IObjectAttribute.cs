@@ -58,7 +58,7 @@ namespace Net.Pkcs11Interop.HighLevelAPI
         /// Reads value of attribute and returns it as ulong
         /// </summary>
         /// <returns>Value of attribute</returns>
-        ulong GetValueAsUlong();
+        ulong GetValueAsULong();
 
         /// <summary>
         /// Reads value of attribute and returns it as bool

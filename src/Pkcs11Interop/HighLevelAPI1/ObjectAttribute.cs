@@ -177,7 +177,7 @@ namespace Net.Pkcs11Interop.HighLevelAPI1
         /// Reads value of attribute and returns it as ulong
         /// </summary>
         /// <returns>Value of attribute</returns>
-        public ulong GetValueAsUlong()
+        public ulong GetValueAsULong()
         {
             if (this._disposed)
                 throw new ObjectDisposedException(this.GetType().FullName);

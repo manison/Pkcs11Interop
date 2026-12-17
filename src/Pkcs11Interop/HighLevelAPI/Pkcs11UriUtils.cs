@@ -117,7 +117,7 @@ namespace Net.Pkcs11Interop.HighLevelAPI
 
                 if (objectAttribute.Type == ckaClassType)
                 {
-                    ckaClassValue = (CKO)Convert.ToUInt32(objectAttribute.GetValueAsUlong());
+                    ckaClassValue = (CKO)Convert.ToUInt32(objectAttribute.GetValueAsULong());
                     ckaClassFound = true;
                 }
                 else if (objectAttribute.Type == ckaLabelType)

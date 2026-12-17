@@ -381,7 +381,7 @@ namespace Net.Pkcs11Interop.Tests.HighLevelAPI
             Assert.IsTrue(attributes.Count == 3);
 
             Assert.IsTrue(attributes[0].Type == ConvertUtils.UInt64FromCKA(CKA.CKA_CLASS));
-            Assert.IsTrue(attributes[0].GetValueAsUlong() == ConvertUtils.UInt64FromCKO(CKO.CKO_PRIVATE_KEY));
+            Assert.IsTrue(attributes[0].GetValueAsULong() == ConvertUtils.UInt64FromCKO(CKO.CKO_PRIVATE_KEY));
 
             Assert.IsTrue(attributes[1].Type == ConvertUtils.UInt64FromCKA(CKA.CKA_LABEL));
             Assert.IsTrue(attributes[1].GetValueAsString() == "foo");

@@ -1,6 +1,7 @@
 Pkcs11Interop 6.2.0 (xxxx-xx-xx)
   - Expose low level library from high level ISession
   - Refactor low level C_Encrypt/Decrypt API to use ReadOnlySpan/Memory
+  - Consolidate ULong naming convention
 
 Pkcs11Interop 6.1.0 (2026-12-04)
  - Migrate to using CULong
