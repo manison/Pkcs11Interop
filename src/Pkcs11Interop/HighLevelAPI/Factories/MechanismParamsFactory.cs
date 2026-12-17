@@ -739,5 +739,9 @@ namespace Net.Pkcs11Interop.HighLevelAPI.Factories
         {
             return _factory.CreateCkX942MqvDeriveParams(kdf, otherInfo, publicData, privateDataLen, privateData, publicData2, publicKey);
         }
+
+        /// <inheritdoc cref="IMechanismParamsFactory.CreateCkObjectHandleParams(IObjectHandle)"/>
+        public ICkObjectHandleParams CreateCkObjectHandleParams(IObjectHandle objectHandle)
+            => _factory.CreateCkObjectHandleParams(objectHandle);
     }
 }

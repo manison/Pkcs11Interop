@@ -554,5 +554,12 @@ namespace Net.Pkcs11Interop.HighLevelAPI.Factories
         /// <param name='publicKey'>Handle to the first party's ephemeral public key</param>
         /// <returns>Parameters for the CKM_X9_42_MQV_DERIVE key derivation mechanism</returns>
         ICkX942MqvDeriveParams CreateCkX942MqvDeriveParams(ulong kdf, byte[] otherInfo, byte[] publicData, ulong privateDataLen, IObjectHandle privateData, byte[] publicData2, IObjectHandle publicKey);
+
+        /// <summary>
+        /// Creates parameters for mechanisms requiring CK_OBJECT_HANDLE.
+        /// </summary>
+        /// <param name="objectHandle">Object handle</param>
+        /// <returns>Parameters for CKM_CONCATENATE_BASE_AND_KEY key derivation mechanism (and possibly other mechanisms requiring CK_OBJECT_HANDLE parameter)</returns>
+        ICkObjectHandleParams CreateCkObjectHandleParams(IObjectHandle objectHandle);
     }
 }

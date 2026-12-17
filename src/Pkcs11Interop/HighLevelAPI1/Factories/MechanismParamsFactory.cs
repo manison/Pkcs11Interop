@@ -726,5 +726,8 @@ namespace Net.Pkcs11Interop.HighLevelAPI1.Factories
         {
             return new CkX942MqvDeriveParams(ConvertUtils.CULongFromUInt64(kdf), otherInfo, publicData, ConvertUtils.CULongFromUInt64(privateDataLen), privateData, publicData2, publicKey);
         }
+
+        /// <inheritdoc cref="IMechanismParamsFactory.CreateCkObjectHandleParams(IObjectHandle)"/>
+        public ICkObjectHandleParams CreateCkObjectHandleParams(IObjectHandle objectHandle) => new CkObjectHandleParams(objectHandle);
     }
 }
