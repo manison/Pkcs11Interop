@@ -166,6 +166,25 @@ namespace Net.Pkcs11Interop.Common
         }
 
         /// <summary>
+        /// Copies content of byte span to unmanaged memory
+        /// </summary>
+        /// <param name="memory">Previously allocated unmanaged memory to copy to</param>
+        /// <param name="content">Byte span to copy from</param>
+        public static void Write(IntPtr memory, ReadOnlySpan<byte> content)
+        {
+            if (memory == IntPtr.Zero)
+                throw new ArgumentNullException("memory");
+
+            Span<byte> destination;
+            unsafe
+            {
+                destination = new Span<byte>((void*)memory, content.Length);
+            }
+
+            content.CopyTo(destination);
+        }
+
+        /// <summary>
         /// Copies content of structure to unmanaged memory
         /// </summary>
         /// <param name="memory">Previously allocated unmanaged memory to copy to</param>

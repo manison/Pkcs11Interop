@@ -2,10 +2,11 @@ Pkcs11Interop 6.2.0 (xxxx-xx-xx)
   - Expose low level library from high level ISession
   - Refactor low level C_Encrypt/Decrypt API to use ReadOnlySpan/Memory
   - Consolidate ULong naming convention
-  - Added ISession utility extension methods
+  - Added ISession and IMechanismParamsFactory utility extension methods
   - Added new definitions from PKCS#11 v3.0 and v3.2
   - Support KEM encapsulation/decapsulation operations
   - Added MechanismParamsFactory.CreateCkObjectHandleParams to support CKM_CONCATENATE_BASE_AND_KEY
+  - Support HKDF derivation mechanism
 
 Pkcs11Interop 6.1.0 (2026-12-04)
  - Migrate to using CULong

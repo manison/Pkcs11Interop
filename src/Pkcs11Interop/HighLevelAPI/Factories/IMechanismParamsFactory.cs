@@ -19,6 +19,7 @@
  *  Jaroslav IMRICH <jimrich@jimrich.sk>
  */
 
+using System;
 using System.Collections.Generic;
 using Net.Pkcs11Interop.HighLevelAPI.MechanismParams;
 
@@ -544,7 +545,7 @@ namespace Net.Pkcs11Interop.HighLevelAPI.Factories
 
         /// <summary>
         /// Creates parameters for the CKM_X9_42_MQV_DERIVE key derivation mechanism
-        /// </summary>>
+        /// </summary>
         /// <param name='kdf'>Key derivation function used on the shared secret value (CKD)</param>
         /// <param name='otherInfo'>Some data shared between the two parties</param>
         /// <param name='publicData'>Other party's first X9.42 Diffie-Hellman public key value</param>
@@ -555,11 +556,29 @@ namespace Net.Pkcs11Interop.HighLevelAPI.Factories
         /// <returns>Parameters for the CKM_X9_42_MQV_DERIVE key derivation mechanism</returns>
         ICkX942MqvDeriveParams CreateCkX942MqvDeriveParams(ulong kdf, byte[] otherInfo, byte[] publicData, ulong privateDataLen, IObjectHandle privateData, byte[] publicData2, IObjectHandle publicKey);
 
+        #nullable enable
+
         /// <summary>
         /// Creates parameters for mechanisms requiring CK_OBJECT_HANDLE.
         /// </summary>
         /// <param name="objectHandle">Object handle</param>
         /// <returns>Parameters for CKM_CONCATENATE_BASE_AND_KEY key derivation mechanism (and possibly other mechanisms requiring CK_OBJECT_HANDLE parameter)</returns>
         ICkObjectHandleParams CreateCkObjectHandleParams(IObjectHandle objectHandle);
+
+
+        /// <summary>
+        /// Creates parameters for the CKM_HKDF key derivation mechanism
+        /// </summary>
+        /// <param name="extract">Execute the extract portion of HKDF</param>
+        /// <param name="expand">Execute the expand portion of HKDF</param>
+        /// <param name="hashMechanism">Base hash used for the HMAC in the underlying HKDF operation (<see cref="Net.Pkcs11Interop.Common.CKM"/>)</param>
+        /// <param name="saltType">Specifies how the salt for the extract portion of the KDF is supplied (one of <see cref="Net.Pkcs11Interop.Common.CKF" />.CKF_HKDF_SALT_xxx value)</param>
+        /// <param name="salt">Salt</param>
+        /// <param name="saltKey">Object handle to the salt key</param>
+        /// <param name="info">Info string for the expand stage</param>
+        /// <returns>Parameters for the CKM_HKDF key derivation mechanism</returns>
+        ICkHkdfParams CreateCkHkdfParams(bool extract, bool expand, ulong hashMechanism, ulong saltType, ReadOnlySpan<byte> salt, IObjectHandle? saltKey, ReadOnlySpan<byte> info);
+
+        #nullable restore
     }
 }

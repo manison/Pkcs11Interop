@@ -19,6 +19,7 @@
  *  Jaroslav IMRICH <jimrich@jimrich.sk>
  */
 
+using System;
 using System.Collections.Generic;
 using Net.Pkcs11Interop.Common;
 using Net.Pkcs11Interop.HighLevelAPI;
@@ -727,7 +728,17 @@ namespace Net.Pkcs11Interop.HighLevelAPI1.Factories
             return new CkX942MqvDeriveParams(ConvertUtils.CULongFromUInt64(kdf), otherInfo, publicData, ConvertUtils.CULongFromUInt64(privateDataLen), privateData, publicData2, publicKey);
         }
 
+        #nullable enable
+
         /// <inheritdoc cref="IMechanismParamsFactory.CreateCkObjectHandleParams(IObjectHandle)"/>
         public ICkObjectHandleParams CreateCkObjectHandleParams(IObjectHandle objectHandle) => new CkObjectHandleParams(objectHandle);
+
+        /// <inheritdoc cref="IMechanismParamsFactory.CreateCkHkdfParams(bool, bool, ulong, ulong, ReadOnlySpan{byte}, IObjectHandle?, ReadOnlySpan{byte})"/>
+        public ICkHkdfParams CreateCkHkdfParams(bool extract, bool expand, ulong hashMechanism, ulong saltType, ReadOnlySpan<byte> salt, IObjectHandle? saltKey, ReadOnlySpan<byte> info)
+        {
+            return new CkHkdfParams(extract, expand, hashMechanism, saltType, salt, saltKey, info);
+        }
+
+        #nullable restore
     }
 }

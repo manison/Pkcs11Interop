@@ -299,5 +299,20 @@ namespace Net.Pkcs11Interop.Common
         /// True if the OTP returned shall be in a form suitable for human consumption
         /// </summary>
         public const uint CKF_USER_FRIENDLY_OTP = 0x00000020;
+
+        /// <summary>
+        /// No salt is supplied
+        /// </summary>
+        public const uint CKF_HKDF_SALT_NULL = 0x00000001;
+
+        /// <summary>
+        /// Salt is supplied as a data
+        /// </summary>
+        public const uint CKF_HKDF_SALT_DATA = 0x00000002;
+
+        /// <summary>
+        /// Salt is supplied as a key
+        /// </summary>
+        public const uint CKF_HKDF_SALT_KEY = 0x00000004;
     }
 }
