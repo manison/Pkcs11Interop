@@ -194,8 +194,7 @@ namespace Net.Pkcs11Interop.LowLevelAPI1
         /// <param name="value">Location that receives attribute value</param>
         public static void ConvertValue(ref CK_ATTRIBUTE attribute, out string value)
         {
-            byte[] bytes = ConvertValue(ref attribute);
-            value = ConvertUtils.BytesToUtf8String(bytes);
+            value = ConvertUtils.BytesToUtf8String(attribute.value, attribute.valueLen);
         }
 
         #endregion

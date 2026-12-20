@@ -20,6 +20,7 @@
  */
 
 using System;
+using System.Runtime.InteropServices;
 using System.Text;
 
 // Note: Code in this file is maintained manually.
@@ -143,6 +144,40 @@ namespace Net.Pkcs11Interop.Common
         {
             return (value == null) ? null : UTF8Encoding.UTF8.GetString(value, index, count);
         }
+
+        #nullable enable
+
+        /// <summary>
+        /// Converts memory buffer (not null terminated) to UTF-8 string
+        /// </summary>
+        /// <param name='ptr'>Pointer to the memory buffer that should be converted</param>
+        /// <param name='length'>Length of the memory buffer</param>
+        /// <returns>String with value from memory buffer</returns>
+        internal static string? BytesToUtf8String(nint ptr, CULong length)
+        {
+            if (ptr == 0)
+                return null;
+
+            ReadOnlySpan<byte> span;
+            unsafe
+            {
+                span = new ReadOnlySpan<byte>((void*)ptr, ConvertUtils.CULongToInt32(length));
+            }
+
+            return BytesToUtf8String(span);
+        }
+
+        /// <summary>
+        /// Converts byte span (not null terminated) to UTF-8 string
+        /// </summary>
+        /// <param name='span'>Byte span that should be converted</param>
+        /// <returns>String with value from byte span</returns>
+        internal static string? BytesToUtf8String(ReadOnlySpan<byte> span)
+        {
+            return Encoding.UTF8.GetString(span);
+        }
+
+        #nullable restore
 
         #endregion
 
