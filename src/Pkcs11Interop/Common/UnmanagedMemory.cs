@@ -82,8 +82,10 @@ namespace Net.Pkcs11Interop.Common
 
             // Allocate memory and fill it with zeros
             // Note: new byte array is automaticaly filled with zeros
-            memory = Marshal.AllocHGlobal(size);
-            Write(memory, new byte[size]);
+            unsafe
+            {
+                memory = (nint)NativeMemory.AllocZeroed((nuint)size);
+            }
 
             if (_debugModeEnabled)
             {
@@ -132,7 +134,10 @@ namespace Net.Pkcs11Interop.Common
                 }
             }
 
-            Marshal.FreeHGlobal(memory);
+            unsafe
+            {
+                NativeMemory.Free((void*)memory);
+            }
             memory = IntPtr.Zero;
         }
 
