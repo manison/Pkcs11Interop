@@ -24,7 +24,7 @@
 namespace Net.Pkcs11Interop.HighLevelAPI.MechanismParams
 {
     /// <summary>
-    /// Parameters for the CKM_CONCATENATE_BASE_AND_KEY mechanism
+    /// Parameters for CKM_HKDF key derivation mechanism
     /// </summary>
     public interface ICkHkdfParams : IMechanismParams
     {

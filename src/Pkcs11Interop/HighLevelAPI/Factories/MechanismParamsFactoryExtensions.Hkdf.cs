@@ -31,15 +31,15 @@ namespace Net.Pkcs11Interop.HighLevelAPI.Factories;
 
 partial class MechanismParamsFactoryExtensions
 {
-    /// <inheritdoc cref="IMechanismParamsFactory.CreateCkHkdfParams(bool, bool, ulong, ulong, ReadOnlySpan{byte}, IObjectHandle?, ReadOnlySpan{byte})"/>
-    public static ICkHkdfParams CreateCkHkdfParams(this IMechanismParamsFactory factory, bool extract, bool expand, CKM hashMechanism, ReadOnlySpan<byte> info = default)
-        => factory.CreateCkHkdfParams(extract, expand, ConvertUtils.UInt64FromCKM(hashMechanism), CKF.CKF_HKDF_SALT_NULL, ReadOnlySpan<byte>.Empty, null, info);
+    /// <inheritdoc cref="IMechanismParamsFactory.CreateCkHkdfParams(HkdfMode, ulong, ulong, ReadOnlySpan{byte}, IObjectHandle?, ReadOnlySpan{byte})"/>
+    public static ICkHkdfParams CreateCkHkdfParams(this IMechanismParamsFactory factory, HkdfMode mode, CKM hashMechanism, ReadOnlySpan<byte> info = default)
+        => factory.CreateCkHkdfParams(mode, ConvertUtils.UInt64FromCKM(hashMechanism), CKF.CKF_HKDF_SALT_NULL, ReadOnlySpan<byte>.Empty, null, info);
 
-    /// <inheritdoc cref="IMechanismParamsFactory.CreateCkHkdfParams(bool, bool, ulong, ulong, ReadOnlySpan{byte}, IObjectHandle?, ReadOnlySpan{byte})"/>
-    public static ICkHkdfParams CreateCkHkdfParams(this IMechanismParamsFactory factory, bool extract, bool expand, CKM hashMechanism, ReadOnlySpan<byte> salt = default, ReadOnlySpan<byte> info = default)
-        => factory.CreateCkHkdfParams(extract, expand, ConvertUtils.UInt64FromCKM(hashMechanism), CKF.CKF_HKDF_SALT_DATA, salt, null, info);
+    /// <inheritdoc cref="IMechanismParamsFactory.CreateCkHkdfParams(HkdfMode, ulong, ulong, ReadOnlySpan{byte}, IObjectHandle?, ReadOnlySpan{byte})"/>
+    public static ICkHkdfParams CreateCkHkdfParams(this IMechanismParamsFactory factory, HkdfMode mode, CKM hashMechanism, ReadOnlySpan<byte> salt = default, ReadOnlySpan<byte> info = default)
+        => factory.CreateCkHkdfParams(mode, ConvertUtils.UInt64FromCKM(hashMechanism), CKF.CKF_HKDF_SALT_DATA, salt, null, info);
 
-    /// <inheritdoc cref="IMechanismParamsFactory.CreateCkHkdfParams(bool, bool, ulong, ulong, ReadOnlySpan{byte}, IObjectHandle?, ReadOnlySpan{byte})"/>
-    public static ICkHkdfParams CreateCkHkdfParams(this IMechanismParamsFactory factory, bool extract, bool expand, CKM hashMechanism, IObjectHandle? saltKey = null, ReadOnlySpan<byte> info = default)
-        => factory.CreateCkHkdfParams(extract, expand, ConvertUtils.UInt64FromCKM(hashMechanism), CKF.CKF_HKDF_SALT_KEY, ReadOnlySpan<byte>.Empty, saltKey, info);
+    /// <inheritdoc cref="IMechanismParamsFactory.CreateCkHkdfParams(HkdfMode, ulong, ulong, ReadOnlySpan{byte}, IObjectHandle?, ReadOnlySpan{byte})"/>
+    public static ICkHkdfParams CreateCkHkdfParams(this IMechanismParamsFactory factory, HkdfMode mode, CKM hashMechanism, IObjectHandle? saltKey = null, ReadOnlySpan<byte> info = default)
+        => factory.CreateCkHkdfParams(mode, ConvertUtils.UInt64FromCKM(hashMechanism), CKF.CKF_HKDF_SALT_KEY, ReadOnlySpan<byte>.Empty, saltKey, info);
 }

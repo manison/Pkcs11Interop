@@ -1,4 +1,7 @@
-Pkcs11Interop 6.2.0 (xxxx-xx-xx)
+Pkcs11Interop 6.3.0 (xxxx-xx-xx)
+  - Improved high level HKDF interface
+
+Pkcs11Interop 6.2.0 (2026-12-17)
   - Expose low level library from high level ISession
   - Refactor low level C_Encrypt/Decrypt API to use ReadOnlySpan/Memory
   - Consolidate ULong naming convention

@@ -747,9 +747,9 @@ namespace Net.Pkcs11Interop.HighLevelAPI.Factories
         public ICkObjectHandleParams CreateCkObjectHandleParams(IObjectHandle objectHandle)
             => _factory.CreateCkObjectHandleParams(objectHandle);
 
-        /// <inheritdoc cref="IMechanismParamsFactory.CreateCkHkdfParams(bool, bool, ulong, ulong, ReadOnlySpan{byte}, IObjectHandle?, ReadOnlySpan{byte})"/>
-        public ICkHkdfParams CreateCkHkdfParams(bool extract, bool expand, ulong hash, ulong saltType, ReadOnlySpan<byte> salt, IObjectHandle? saltKey, ReadOnlySpan<byte> info)
-            => _factory.CreateCkHkdfParams(extract, expand, hash, saltType, salt, saltKey, info);
+        /// <inheritdoc cref="IMechanismParamsFactory.CreateCkHkdfParams(HkdfMode, ulong, ulong, ReadOnlySpan{byte}, IObjectHandle?, ReadOnlySpan{byte})"/>
+        public ICkHkdfParams CreateCkHkdfParams(HkdfMode mode, ulong hashMechanism, ulong saltType, ReadOnlySpan<byte> salt, IObjectHandle? saltKey, ReadOnlySpan<byte> info)
+            => _factory.CreateCkHkdfParams(mode, hashMechanism, saltType, salt, saltKey, info);
 
         #nullable restore
     }

@@ -50,10 +50,26 @@ namespace Net.Pkcs11Interop.HighLevelAPI1.MechanismParams
         /// <summary>
         /// Initializes a new instance of the CkObjectHandleParams class.
         /// </summary>
-        public CkHkdfParams(bool extract, bool expand, ulong hashMechanism, ulong saltType, ReadOnlySpan<byte> salt, IObjectHandle? saltKey, ReadOnlySpan<byte> info)
+        public CkHkdfParams(HkdfMode mode, ulong hashMechanism, ulong saltType, ReadOnlySpan<byte> salt, IObjectHandle? saltKey, ReadOnlySpan<byte> info)
         {
-            _lowLevelStruct.Extract = extract;
-            _lowLevelStruct.Expand = expand;
+            switch (mode)
+            {
+                case HkdfMode.ExtractAndExpand:
+                    _lowLevelStruct.Extract = true;
+                    _lowLevelStruct.Expand = true;
+                    break;
+                case HkdfMode.ExtractOnly:
+                    _lowLevelStruct.Extract = true;
+                    _lowLevelStruct.Expand = false;
+                    break;
+                case HkdfMode.ExpandOnly:
+                    _lowLevelStruct.Extract = false;
+                    _lowLevelStruct.Expand = true;
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException("Invalid HKDF mode specified.");
+            }
+
             _lowLevelStruct.HashMechanism = ConvertUtils.CULongFromUInt64(hashMechanism);
             _lowLevelStruct.SaltType = ConvertUtils.CULongFromUInt64(saltType);
             _lowLevelStruct.Salt = 0;
@@ -62,12 +78,12 @@ namespace Net.Pkcs11Interop.HighLevelAPI1.MechanismParams
             _lowLevelStruct.Info = 0;
             _lowLevelStruct.InfoLen = new CULong(0);
 
-            if (!extract && salt.Length > 0)
+            if (!_lowLevelStruct.Extract && salt.Length > 0)
             {
                 throw new ArgumentException("Salt is ignored when extract stage is skipped.");
             }
 
-            if (!expand && info.Length > 0)
+            if (!_lowLevelStruct.Expand && info.Length > 0)
             {
                 throw new ArgumentException("Info is ignored when expand stage is skipped.");
             }

@@ -565,19 +565,17 @@ namespace Net.Pkcs11Interop.HighLevelAPI.Factories
         /// <returns>Parameters for CKM_CONCATENATE_BASE_AND_KEY key derivation mechanism (and possibly other mechanisms requiring CK_OBJECT_HANDLE parameter)</returns>
         ICkObjectHandleParams CreateCkObjectHandleParams(IObjectHandle objectHandle);
 
-
         /// <summary>
         /// Creates parameters for the CKM_HKDF key derivation mechanism
         /// </summary>
-        /// <param name="extract">Execute the extract portion of HKDF</param>
-        /// <param name="expand">Execute the expand portion of HKDF</param>
+        /// <param name="mode">Mode of operation for the HKDF</param>
         /// <param name="hashMechanism">Base hash used for the HMAC in the underlying HKDF operation (<see cref="Net.Pkcs11Interop.Common.CKM"/>)</param>
         /// <param name="saltType">Specifies how the salt for the extract portion of the KDF is supplied (one of <see cref="Net.Pkcs11Interop.Common.CKF" />.CKF_HKDF_SALT_xxx value)</param>
         /// <param name="salt">Salt</param>
         /// <param name="saltKey">Object handle to the salt key</param>
         /// <param name="info">Info string for the expand stage</param>
         /// <returns>Parameters for the CKM_HKDF key derivation mechanism</returns>
-        ICkHkdfParams CreateCkHkdfParams(bool extract, bool expand, ulong hashMechanism, ulong saltType, ReadOnlySpan<byte> salt, IObjectHandle? saltKey, ReadOnlySpan<byte> info);
+        ICkHkdfParams CreateCkHkdfParams(HkdfMode mode, ulong hashMechanism, ulong saltType, ReadOnlySpan<byte> salt, IObjectHandle? saltKey, ReadOnlySpan<byte> info);
 
         #nullable restore
     }
